@@ -223,6 +223,19 @@ html:not(.dark) .fpLog{color:#334155}
 
 
 
+
+/* ---------- EDITOR BERM HULU ---------- */
+.benchEd{position:fixed;z-index:125;display:none;width:198px;background:rgba(4,15,28,.97);border:1.3px solid rgba(251,191,36,.55);border-radius:11px;padding:9px;box-shadow:0 14px 40px rgba(0,0,0,.65);backdrop-filter:blur(10px)}
+.benchEd.on{display:block;animation:fpIn .18s ease}
+.benchEdHead{font-family:'JetBrains Mono',monospace;font-size:8.4px;color:#fcd34d;font-weight:800;display:flex;gap:5px;align-items:center;margin-bottom:6px;letter-spacing:.06em}
+.benchEdRow{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:8.4px;color:#94a3b8}
+.benchEdRow .inp{flex:1;padding:5px 7px;font-size:11px;text-align:right;font-family:'JetBrains Mono',monospace}
+.benchEdBtns{display:flex;gap:5px;margin-top:7px}
+.benchEdBtns button{flex:1;padding:5px 6px;font-size:8.6px}
+.benchEdNote{margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:7.2px;color:#475569;text-align:center}
+html:not(.dark) .benchEd{background:rgba(255,255,255,.98);border-color:#f59e0b}
+html:not(.dark) .benchEdRow{color:#475569}
+
 /* ---------- IMPOR GAMBAR / CAD ---------- */
 .runFab.imp{background:linear-gradient(135deg,#0e7490,#155e75);border-color:rgba(103,232,249,.55);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px rgba(34,211,238,.3)}
 .runFab.imp .runRing{border-color:rgba(103,232,249,.5)}
@@ -714,6 +727,15 @@ html:not(.dark) .fpLog{color:#334155}
           <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-weight:800">LEBAR BERM</span><span id="lblBenchW" class="badge b-vi">6,0 m</span></div>
           <input type="range" id="simBenchW" min="0" max="16" step="0.5" value="6" oninput="simSet('benchW',this.value)">
         </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-weight:800">JUMLAH BERM HULU</span><span id="lblBenchU" class="badge b-vi">0</span></div>
+          <input type="range" id="simBenchU" min="0" max="3" step="1" value="0" oninput="simSet('nBenchU',this.value)">
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-weight:800">LEBAR BERM HULU</span><span id="lblBenchUW" class="badge b-vi">4,0 m</span></div>
+          <input type="range" id="simBenchUW" min="0" max="12" step="0.5" value="4" oninput="simSet('benchWU',this.value)">
+        </div>
+        <div class="hint" id="lblBenchE" style="font-size:8px;line-height:1.5;color:#7dd3fc;border-left:2px solid rgba(251,191,36,.6);padding-left:6px">Klik label <b>EL</b> pada berm hulu atau hilir di gambar untuk mengubah elevasinya.</div>
       </div>
 
       <div class="hint" style="font-weight:900;color:#67e8f9;margin:9px 0 5px;border-top:1px solid rgba(30,41,59,.9);padding-top:7px;letter-spacing:.05em">② MUKA AIR</div>
@@ -906,6 +928,10 @@ html:not(.dark) .fpLog{color:#334155}
         <div><label class="hint" style="font-weight:800">KEMIRINGAN HILIR (1:m)</label><input class="inp" id="gMDn" type="number" step="0.05" value="2.25"></div>
         <div><label class="hint" style="font-weight:800">JUMLAH BERM HILIR</label><input class="inp" id="gBench" type="number" step="1" min="0" max="6" value="2"></div>
         <div><label class="hint" style="font-weight:800">LEBAR BERM (m)</label><input class="inp" id="gBenchW" type="number" step="0.5" value="6"></div>
+        <div><label class="hint" style="font-weight:800">ELEVASI BERM HILIR (m)</label><input class="inp" id="gBenchE" placeholder="92,3; 83,7" title="Pisahkan dengan titik koma atau spasi"></div>
+        <div><label class="hint" style="font-weight:800">JUMLAH BERM HULU</label><input class="inp" id="gBenchU" type="number" step="1" min="0" max="3" value="0"></div>
+        <div><label class="hint" style="font-weight:800">LEBAR BERM HULU (m)</label><input class="inp" id="gBenchUW" type="number" step="0.5" value="4"></div>
+        <div><label class="hint" style="font-weight:800">ELEVASI BERM HULU (m)</label><input class="inp" id="gBenchUE" placeholder="92,3; 83,7" title="Pisahkan dengan titik koma atau spasi"></div>
         <div><label class="hint" style="font-weight:800">LEBAR INTI PUNCAK (m)</label><input class="inp" id="gCoreW" type="number" step="0.5" value="6"></div>
         <div><label class="hint" style="font-weight:800">SISI INTI (1:m)</label><input class="inp" id="gCoreS" type="number" step="0.05" value="0.35"></div>
         <div><label class="hint" style="font-weight:800">FILTER HALUS t (m)</label><input class="inp" id="gFF" type="number" step="0.1" value="1.2"></div>
@@ -1563,6 +1589,13 @@ html:not(.dark) .fpLog{color:#334155}
     </div>
   </div>
 </div>
+<!-- ============ EDITOR ELEVASI BERM HULU ============ -->
+<div id="benchEd" class="benchEd" role="dialog" aria-label="Ubah elevasi berm hulu">
+  <div class="benchEdHead"><i class="fa-solid fa-layer-group"></i> <span id="benchEdTitle">Berm hulu</span> <b id="benchEdNo">1</b></div>
+  <div class="benchEdRow"><label>Elevasi</label><input id="benchEdVal" type="number" step="0.1" class="inp"><span>m</span></div>
+  <div class="benchEdBtns"><button class="btn btn-s" onclick="benchEdClose()">Batal</button><button class="btn btn-p" onclick="benchEdApply()">Terapkan</button></div>
+  <div class="benchEdNote">dasar <span id="benchEdBase">75,00</span> · puncak <span id="benchEdTop">101,00</span></div>
+</div>
 <!-- ======================= DOCK MELAYANG + CHAT + MUSIK ======================= -->
 <div class="fabDock" id="fabDock">
   <button class="fabTog" id="fabTog" onclick="dockToggle()" title="Sembunyikan / tampilkan tombol"><i class="fa-solid fa-chevron-down" id="fabTogIcon"></i></button>
@@ -1657,6 +1690,7 @@ const S = {
   slices: 36,
   mats: JSON.parse(JSON.stringify(ZONE_DEF)),
   preset: 'zoned',
+  nBenchU: 0, benchWU: 4, benchUElev: [], benchDElev: [],
   scen: 'down',
   showSlices: true, showFlow: true, showLabels: true,
   selZone: 'inti',
@@ -1676,33 +1710,97 @@ const SCEN = {
 function buildDam(st) {
   st = st || S;
   const H = Math.max(3, st.ELc - st.ELf);
-  const xcu = Math.max(2, st.mUp * H);
+  const nU = Math.max(0, Math.min(3, Math.round(st.nBenchU || 0)));
+  const wU = Math.max(0, Math.min(16, st.benchWU || 0));
+  const ueRaw = (Array.isArray(st.benchUElev) ? st.benchUElev : []).map(v => +v).filter(v => isFinite(v)).sort((a, b) => b - a);
+  const upAbs = [];
+  let prevE = st.ELc;
+  for (const e of ueRaw) {
+    if (upAbs.length >= nU) break;
+    const v = Math.min(st.ELc - 1.5, Math.max(st.ELf + 1.5, e));
+    if (prevE - v >= 1.5) { upAbs.push(v); prevE = v; }
+  }
+  const xcu = Math.max(2, st.mUp * H + upAbs.length * wU);
   const xcd = xcu + st.crestW;
-  const n = Math.max(0, Math.round(st.nBench));
+  const n = Math.max(0, Math.min(6, Math.round(st.nBench || 0)));
+  const wD = Math.max(0, st.benchW || 0);
+  const deRaw = (Array.isArray(st.benchDElev) ? st.benchDElev : []).map(v => +v).filter(v => isFinite(v)).sort((a, b) => b - a);
+  const deValid = [];
+  let prevD = st.ELc;
+  for (const e of deRaw) {
+    if (deValid.length >= n) break;
+    const v = Math.min(st.ELc - 1.5, Math.max(st.ELf + 1.5, e));
+    if (prevD - v >= 1.5) { deValid.push(v); prevD = v; }
+  }
+  const dnElevs = [];
+  for (let i = 0; i < n; i++) dnElevs.push(deValid[i] !== undefined ? deValid[i] : +(st.ELf + H * (i + 1) / (n + 1)).toFixed(2));
+  dnElevs.sort((a, b) => b - a);
   const dn = [{ x: xcd, y: H }];
   const benches = [];
-  let x = xcd;
-  const segs = n + 1, segH = H / segs;
-  for (let i = 1; i <= segs; i++) {
-    const y2 = H - segH * i;
-    x += st.mDn * segH;
-    dn.push({ x, y: y2 });
-    if (i <= n && st.benchW > 0) {
-      benches.push({ x0: x, x1: x + st.benchW, y: y2, i });
-      x += st.benchW;
-      dn.push({ x, y: y2 });
+  let x = xcd, yPrevD = H;
+  for (const e of dnElevs) {
+    const y = e - st.ELf;
+    x += st.mDn * (yPrevD - y);
+    dn.push({ x, y });
+    if (wD > 0) {
+      benches.push({ x0: x, x1: x + wD, y, el: e, i: benches.length + 1 });
+      x += wD;
+      dn.push({ x, y });
     }
+    yPrevD = y;
   }
+  x += st.mDn * yPrevD;
+  dn.push({ x, y: 0 });
   const toeX = x;
-  const geo = { H, xcu, xcd, xc0: (xcu + xcd) / 2, toeX, dn, benches, st, crestY: H };
+  const up = [{ x: xcu, y: H }];
+  const upBenches = [];
+  let ux = xcu, uyPrev = H;
+  for (const e of upAbs) {
+    const y = e - st.ELf;
+    ux -= st.mUp * (uyPrev - y);
+    const xIn = ux;
+    ux -= wU;
+    up.push({ x: xIn, y }, { x: ux, y });
+    upBenches.push({ x0: ux, x1: xIn, y, el: e, i: upBenches.length + 1 });
+    uyPrev = y;
+  }
+  ux -= st.mUp * uyPrev;
+  up.push({ x: Math.max(0, ux), y: 0 });
+  const geo = { H, xcu, xcd, xc0: (xcu + xcd) / 2, toeX, dn, benches, dnElevs, st, crestY: H, up, upBenches, upAbs, nU, wU };
   geo.phreatic = phreaticLine(st, geo);
   geo.ywt = (x) => ywtAt(x, geo.phreatic);
   return geo;
 }
 
+function xUpAt(y, geo) {
+  const up = geo.up || [];
+  for (let i = 0; i < up.length - 1; i++) {
+    const a = up[i], b = up[i + 1];
+    const lo = Math.min(a.y, b.y), hi = Math.max(a.y, b.y);
+    if (y >= lo - 1e-9 && y <= hi + 1e-9) {
+      if (Math.abs(a.y - b.y) < 1e-9) return Math.min(a.x, b.x);
+      const t = (y - a.y) / (b.y - a.y);
+      return a.x + (b.x - a.x) * t;
+    }
+  }
+  return y >= geo.H ? geo.xcu : 0;
+}
+
 function groundY(x, geo) {
   if (x <= 0 || x >= geo.toeX) return 0;
-  if (x <= geo.xcu) return geo.H * x / geo.xcu;
+  if (x <= geo.xcu) {
+    const up = geo.up || [];
+    for (let i = 0; i < up.length - 1; i++) {
+      const a = up[i], b = up[i + 1];
+      const lo = Math.min(a.x, b.x), hi = Math.max(a.x, b.x);
+      if (x >= lo - 1e-9 && x <= hi + 1e-9) {
+        if (Math.abs(a.x - b.x) < 1e-9) return Math.max(a.y, b.y);
+        const t = (x - a.x) / (b.x - a.x);
+        return a.y + (b.y - a.y) * t;
+      }
+    }
+    return 0;
+  }
   if (x <= geo.xcd) return geo.H;
   const dn = geo.dn;
   for (let i = 0; i < dn.length - 1; i++) {
@@ -1768,7 +1866,9 @@ function zonePolys(geo) {
   out.fkL = band(st.fF, st.fF + st.fC); out.fkR = bandR(st.fF, st.fF + st.fC);
 
   // badan total
-  const body = [[0, 0], [geo.xcu, H], [geo.xcd, H]];
+  const body = [];
+  for (let i = (geo.up || []).length - 1; i >= 0; i--) body.push([geo.up[i].x, geo.up[i].y]);
+  body.push([geo.xcd, H]);
   for (const p of geo.dn.slice(1)) body.push([p.x, p.y]);
   body.push([geo.toeX, 0]);
   out.body = body;
@@ -1790,7 +1890,7 @@ function dnXAt(y, geo) {
   return best;
 }
 function widthAt(y, geo) {
-  return Math.max(0, dnXAt(y, geo) - (y / geo.H) * geo.xcu);
+  return Math.max(0, dnXAt(y, geo) - xUpAt(y, geo));
 }
 function areaBelow(y, geo) {
   let A = 0; const n = Math.max(8, Math.ceil(y / 0.5));
@@ -1837,7 +1937,7 @@ function phreaticLine(st, geo) {
   const wl = clamp(st.ELnwl - st.ELf, 0, H);
   const tw = clamp(st.ELtw - st.ELf, 0, H);
   const hwAt = (y) => coreHalf(y, st, geo);
-  const xIn = wl / H * geo.xcu;
+  const xIn = xUpAt(wl, geo);
   const xCoreUp = geo.xc0 - hwAt(wl);
   const fac = st.drain === 'chimney' ? 0.06 : st.drain === 'blanket' ? 0.10 : st.drain === 'none' ? 0.45 : 0.12;
   const hc = tw + fac * Math.max(0, wl - tw);
@@ -2193,7 +2293,7 @@ function statusAll(geo, res) {
 }
 function st_fs(geo) { return geo.st.fsMin; }
 
-if (typeof module !== 'undefined') module.exports = { S, SCEN, ZONE_DEF, buildDam, groundY, matAt, zonePolys, zoneVolumes, phreaticLine, sliceModel, bishop, fellenius, janbu, swedish, searchCritical, analyzeScen, analyzeAll, seepageCalc, freeboardCalc, statusAll, clamp, fmt };
+if (typeof module !== 'undefined') module.exports = { S, SCEN, ZONE_DEF, buildDam, groundY, xUpAt, matAt, zonePolys, zoneVolumes, phreaticLine, sliceModel, bishop, fellenius, janbu, swedish, searchCritical, analyzeScen, analyzeAll, seepageCalc, freeboardCalc, statusAll, clamp, fmt };
 </script>
 <script>
 /* ============================================================
@@ -2228,6 +2328,8 @@ function syncGeomForm() {
   set('gProject', S.project);
   set('gELc', S.ELc); set('gELf', S.ELf); set('gCrestW', S.crestW); set('gLen', S.damLen);
   set('gMUp', S.mUp); set('gMDn', S.mDn); set('gBench', S.nBench); set('gBenchW', S.benchW);
+  if (typeof benchElevStr === 'function') { set('gBenchE', benchElevStr(S.benchDElev, S.nBench)); set('gBenchUE', benchElevStr(S.benchUElev, S.nBenchU)); }
+  set('gBenchU', S.nBenchU || 0); set('gBenchUW', S.benchWU || 4);
   set('gCoreW', S.coreTopW); set('gCoreS', S.coreSlope); set('gFF', S.fF); set('gFC', S.fC);
   set('gNWL', S.ELnwl); set('gFld', S.ELfld); set('gTW', S.ELtw); set('gDD', S.ELdd);
   set('gWind', S.windU); set('gFetch', S.fetch); set('gEq', S.eqAllow);
@@ -2239,6 +2341,21 @@ function applyGeom() {
   S.crestW = g('gCrestW', S.crestW); S.damLen = g('gLen', S.damLen);
   S.mUp = g('gMUp', S.mUp); S.mDn = g('gMDn', S.mDn);
   S.nBench = Math.round(g('gBench', S.nBench)); S.benchW = g('gBenchW', S.benchW);
+  const cntOf = (el) => { const e = $(el); return e ? String(e.value || '').split(/[;\s]+/).filter(x => x.trim()).length : 0; };
+  let nDg = Math.round(g('gBench', S.nBench));
+  if (nDg === 0 && cntOf('gBenchE') > 0) nDg = Math.min(6, cntOf('gBenchE'));
+  S.nBench = Math.max(0, Math.min(6, nDg));
+  let nUg = Math.max(0, Math.min(3, Math.round(g('gBenchU', S.nBenchU || 0))));
+  if (nUg === 0 && cntOf('gBenchUE') > 0) nUg = Math.min(3, cntOf('gBenchUE'));
+  const nU = nUg;
+  if (nU !== (S.nBenchU || 0)) { S.nBenchU = nU; if (typeof benchDefaultElevs === 'function') S.benchUElev = benchDefaultElevs(nU); }
+  else S.nBenchU = nU;
+  S.benchWU = clamp(g('gBenchUW', S.benchWU || 4), 0, 12);
+  if (typeof parseElevList === 'function') {
+    const eD = $('gBenchE'), eU = $('gBenchUE');
+    S.benchDElev = parseElevList(eD ? eD.value : '', S.nBench, benchDefaultElevs);
+    S.benchUElev = parseElevList(eU ? eU.value : '', S.nBenchU, benchDefaultElevs);
+  }
   S.coreTopW = g('gCoreW', S.coreTopW); S.coreSlope = g('gCoreS', S.coreSlope);
   S.fF = g('gFF', S.fF); S.fC = g('gFC', S.fC);
   S.ELnwl = clamp(g('gNWL', S.ELnwl), S.ELf + 1, S.ELc - 0.5);
@@ -2253,6 +2370,7 @@ function syncUI() {
   const set = (id, v) => { const e = $(id); if (e) e.value = v; };
   set('simELc', S.ELc); set('simELf', S.ELf); set('simCrestW', S.crestW);
   set('simMUp', S.mUp); set('simMDn', S.mDn); set('simBench', S.nBench); set('simBenchW', S.benchW);
+  set('simBenchU', S.nBenchU || 0); set('simBenchUW', S.benchWU || 4);
   set('simNWL', S.ELnwl); set('simFld', S.ELfld); set('simTW', S.ELtw); set('simDD', S.ELdd);
   set('simCoreW', S.coreTopW); set('simCoreS', S.coreSlope); set('simFF', S.fF); set('simFC', S.fC);
   set('simKh', S.kh); set('simRu', S.ruCore); set('simLen', S.damLen);
@@ -2273,6 +2391,13 @@ function syncLabels() {
   L('lblCrestW', fmt(S.crestW, 1) + ' m');
   L('lblMUp', '1 : ' + fmt(S.mUp, 2)); L('lblMDn', '1 : ' + fmt(S.mDn, 2));
   L('lblBench', S.nBench); L('lblBenchW', fmt(S.benchW, 1) + ' m');
+  L('lblBenchU', S.nBenchU || 0); L('lblBenchUW', fmt(S.benchWU || 0, 1) + ' m');
+  const be = $('lblBenchE');
+  if (be && typeof benchElevStr === 'function') {
+    const d = S.nBench ? benchElevStr(S.benchDElev, S.nBench) : '\u2014';
+    const u = S.nBenchU ? benchElevStr(S.benchUElev, S.nBenchU) : '\u2014';
+    be.innerHTML = 'Hilir: <b>' + d + '</b> \u00b7 Hulu: <b>' + u + '</b> m \u00b7 klik label <b>EL</b> di gambar untuk ubah.';
+  }
   L('lblNWL', fmt(S.ELnwl, 1) + ' m'); L('lblFld', fmt(S.ELfld, 1) + ' m');
   L('lblTW', fmt(S.ELtw, 1) + ' m'); L('lblDD', fmt(S.ELdd, 1) + ' m');
   L('lblCoreW', fmt(S.coreTopW, 1) + ' m'); L('lblCoreS', '1 : ' + fmt(S.coreSlope, 2));
@@ -2295,6 +2420,8 @@ function simSet(key, val) {
   if (key === 'ELdd') S.ELdd = clamp(S.ELdd, S.ELf, S.ELnwl);
   if (key === 'ELtw') S.ELtw = clamp(S.ELtw, S.ELf, S.ELc);
   if (key === 'nBench') S.nBench = Math.round(S.nBench);
+  if (key === 'nBenchU') { S.nBenchU = Math.max(0, Math.min(3, Math.round(S.nBenchU))); if (typeof benchDefaultElevs === 'function') S.benchUElev = benchDefaultElevs(S.nBenchU); }
+  if (key === 'benchWU') S.benchWU = clamp(S.benchWU, 0, 12);
   syncLabels();
   schedule();
 }
@@ -2833,7 +2960,11 @@ function drawBody(ctx, f, geo) {
   [zp.inti, zp.fhL, zp.fhR, zp.fkL, zp.fkR].forEach(p => { polyPath(ctx, f, p); ctx.stroke(); });
   // garis permukaan
   ctx.strokeStyle = 'rgba(52,211,153,.95)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(f.X(0), f.Y(0)); ctx.lineTo(f.X(geo.xcu), f.Y(geo.H)); ctx.lineTo(f.X(geo.xcd), f.Y(geo.H));
+  const ups = geo.up || [{ x: 0, y: 0 }, { x: geo.xcu, y: geo.H }];
+  ctx.beginPath();
+  ctx.moveTo(f.X(ups[ups.length - 1].x), f.Y(ups[ups.length - 1].y));
+  for (let i = ups.length - 2; i >= 0; i--) ctx.lineTo(f.X(ups[i].x), f.Y(ups[i].y));
+  ctx.lineTo(f.X(geo.xcd), f.Y(geo.H));
   geo.dn.slice(1).forEach(p => ctx.lineTo(f.X(p.x), f.Y(p.y)));
   ctx.stroke();
   ctx.restore();
@@ -2843,14 +2974,16 @@ function drawWater(ctx, f, geo) {
   const st = geo.st;
   const wl = clamp(st.ELnwl - st.ELf, 0, geo.H);
   const tw = clamp(st.ELtw - st.ELf, 0, geo.H);
-  const xIn = wl / geo.H * geo.xcu;
+  const xIn = (typeof xUpAt === 'function') ? xUpAt(wl, geo) : wl / geo.H * geo.xcu;
   ctx.save();
   // hulu
   const g1 = ctx.createLinearGradient(0, f.Y(wl), 0, f.Y(0));
   g1.addColorStop(0, 'rgba(34,211,238,.42)'); g1.addColorStop(1, 'rgba(3,105,161,.28)');
   ctx.beginPath();
   ctx.moveTo(f.X(f.xmin), f.Y(0)); ctx.lineTo(f.X(f.xmin), f.Y(wl));
-  ctx.lineTo(f.X(xIn), f.Y(wl)); ctx.lineTo(f.X(0), f.Y(0)); ctx.closePath();
+  ctx.lineTo(f.X(xIn), f.Y(wl));
+  for (let i = 1; i < (geo.up || []).length; i++) { const p = geo.up[i]; if (p.y < wl - 0.01) ctx.lineTo(f.X(p.x), f.Y(p.y)); }
+  ctx.lineTo(f.X(0), f.Y(0)); ctx.closePath();
   ctx.fillStyle = g1; ctx.fill();
   ctx.strokeStyle = 'rgba(103,232,249,.85)'; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(f.X(f.xmin), f.Y(wl)); ctx.lineTo(f.X(xIn), f.Y(wl)); ctx.stroke();
@@ -2915,7 +3048,7 @@ function drawDims(ctx, f, geo) {
   ctx.fillText(fmt(st.crestW, 1) + ' m', f.X((geo.xcu + geo.xcd) / 2), yC - 4);
   // kemiringan
   ctx.fillStyle = '#6ee7b7'; ctx.textAlign = 'left';
-  ctx.save(); ctx.translate(f.X(geo.xcu * 0.52), f.Y(geo.H * 0.52)); ctx.rotate(-Math.atan2(geo.H, geo.xcu));
+  ctx.save(); ctx.translate(f.X(geo.xcu * 0.52), f.Y(geo.H * 0.52)); ctx.rotate(-Math.atan2(geo.H, Math.max(0.1, st.mUp * geo.H)));
   ctx.fillText('1 : ' + fmt(st.mUp, 2), 0, -4); ctx.restore();
   ctx.save(); ctx.translate(f.X((geo.xcd + geo.toeX) / 2), f.Y(geo.H * 0.42)); ctx.rotate(Math.atan2(geo.H, geo.toeX - geo.xcd));
   ctx.fillText('1 : ' + fmt(st.mDn, 2), 0, -4); ctx.restore();
@@ -3107,6 +3240,7 @@ function paintMain() {
   drawDims(ctx, f, GEO);
   if (typeof drawImportRef === 'function') drawImportRef(ctx, f);
   drawZoneLabels(ctx, f, GEO);
+  if (typeof drawBenchLabels === 'function') drawBenchLabels(ctx, f, GEO);
   drawFkPanel(ctx, f, gov);
   // judul
   ctx.save();
@@ -3300,7 +3434,8 @@ function initCanvasInteract() {
   cv.addEventListener('click', (e) => {
     const p = toCv(e);
     const hit = HITS.find(h => p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h);
-    if (hit && hit.key) openLayer(hit.key);
+    if (hit && hit.benchSide !== undefined && typeof openBenchEd === 'function') openBenchEd(hit.benchSide, hit.benchIdx);
+    else if (hit && hit.key) openLayer(hit.key);
   });
   // zoom roda
   cv.addEventListener('wheel', (e) => {
@@ -3478,7 +3613,10 @@ function chapterHTML(i) {
       ['Elevasi dasar', fmt(S.ELf, 1), 'm'], ['Elevasi puncak', fmt(S.ELc, 1), 'm'],
       ['Tinggi H', fmt(H, 1), 'm'], ['Lebar puncak', fmt(S.crestW, 1), 'm'],
       ['Kemiringan hulu', '1 : ' + fmt(S.mUp, 2), '-'], ['Kemiringan hilir', '1 : ' + fmt(S.mDn, 2), '-'],
-      ['Jumlah berm hilir', S.nBench, 'buah'], ['Lebar berm', fmt(S.benchW, 1), 'm'],
+      ['Jumlah berm hilir', S.nBench, 'buah'], ['Lebar berm hilir', fmt(S.benchW, 1), 'm'],
+      ['Elevasi berm hilir', (S.benchDElev || []).slice(0, S.nBench).map(v => fmt(v, 2)).join(' / ') || '-', 'm'],
+      ['Jumlah berm hulu', S.nBenchU || 0, 'buah'], ['Lebar berm hulu', fmt(S.benchWU || 0, 1), 'm'],
+      ['Elevasi berm hulu', (S.benchUElev || []).length ? S.benchUElev.map(v => fmt(v, 2)).join(' / ') : '-', 'm'],
       ['Lebar dasar', fmt(GEO.toeX, 1), 'm'], ['Panjang bendungan', fmt0(S.damLen), 'm'],
       ['NWL', fmt(S.ELnwl, 1), 'm'], ['Muka air banjir', fmt(S.ELfld, 1), 'm'],
       ['Muka air hilir', fmt(S.ELtw, 1), 'm'], ['Target penurunan', fmt(S.ELdd, 1), 'm']
@@ -3916,6 +4054,17 @@ const KB = [
       <li><b>Gambar</b> JPG, PNG, BMP, WEBP, atau SVG ditampilkan sebagai lapisan referensi; TIFF sering tidak didukung browser.</li></ul>
       <p>Setelah diimpor, atur <b>lebar referensi</b> (meter), <b>geser X</b>, <b>geser Y</b>, dan <b>opasitas</b>, lalu klik Terapkan ke Gambar. Referensi digambar di atas penampang dengan garis kuning dan bingkai putus-putus, disimpan di perangkat, dan bisa dihapus kapan saja.</p>
       <p><b>Kesimpulan:</b> referensi CAD membantu membandingkan geometri rencana dengan model, tetapi hasil analisis tetap memakai parameter dan geometri aplikasi.</p>${srcHTML([SRC.wikiDam, SRC.usace])}`,
+  }
+,
+  {
+    id: 'bermhulu', keys: ['berm hulu', 'upstream berm', 'berm', 'elevasi berm', 'edit berm', 'berm hilir'],
+    title: 'Berm hulu dan edit elevasi langsung',
+    body: () => `<p>Berm kini bisa dipasang di <b>hulu</b> seperti di hilir. Panel dasbor punya slider <b>Jumlah berm hulu</b> (0-3) dan <b>Lebar berm hulu</b> (0-12 m); tab Geometri juga punya isian yang sama.</p>
+      <ul><li>Elevasi awal dibagi rata antara dasar dan puncak.</li>
+      <li>Klik label <b>EL</b> pada gambar untuk mengubah elevasi berm hulu; masukkan nilai lalu Terapkan atau tekan Enter.</li>
+      <li>Berm hulu menambah lebar dasar (xcu) dan volume, serta mengubah bidang gelincir dan muka air.</li></ul>
+      <p>Pada model ini: ${S.nBenchU || 0} berm hulu, lebar ${fmt(S.benchWU || 0, 1)} m, elevasi ${(S.benchUElev || []).length ? S.benchUElev.map(v => fmt(v, 2)).join(' / ') : '-'} m. FK penentu ${fmt(RES.gov.F, 2)} pada ${RES.gov.res.short}.</p>
+      <p><b>Kesimpulan:</b> berm hulu memperbaiki stabilitas lereng hulu, tetapi menambah volume; gunakan tombol OPTIMALKAN untuk mencari kombinasi paling efisien.</p>${srcHTML([SRC.sni, SRC.usace])}`,
   }
 ];
 
@@ -6085,6 +6234,124 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const m = $('impModal'); if (m && m.classList.contains('on')) impClose(); }
 });
 impRestore();
+/* ============================================================
+   BERM HULU · elevasi dapat diedit langsung di gambar
+   ============================================================ */
+let benchEdIdx = -1, benchEdSide = 'u';
+
+function parseElevList(str, n, defFn) {
+  n = Math.max(0, Math.min(6, Math.round(n || 0)));
+  if (!n) return [];
+  const parts = String(str || '').split(/[;\s]+/).map(x => x.trim().replace(',', '.')).filter(Boolean).map(Number).filter(v => isFinite(v));
+  const out = parts.length ? parts.slice(0, n) : (typeof defFn === 'function' ? defFn(n) : []);
+  return out.sort((a, b) => b - a);
+}
+function benchElevStr(arr, n) {
+  const k = Math.max(0, Math.round(n || 0));
+  let a = (Array.isArray(arr) ? arr : []).filter(v => isFinite(v));
+  if (!a.length && k > 0 && typeof benchDefaultElevs === 'function') a = benchDefaultElevs(k);
+  a = a.sort((x, y) => y - x).slice(0, k);
+  return a.map(v => fmt(v, 2)).join('; ');
+}
+
+
+function benchDefaultElevs(n) {
+  const H = Math.max(3, S.ELc - S.ELf);
+  const out = [];
+  for (let i = 1; i <= n; i++) out.push(+(S.ELf + H * i / (n + 1)).toFixed(2));
+  return out.sort((a, b) => b - a);
+}
+
+function drawBenchLabels(ctx, f, geo) {
+  const groups = [
+    { key: 'u', list: geo.upBenches || [], w: geo.wU || 0, name: 'Berm hulu' },
+    { key: 'd', list: geo.benches || [], w: geo.st.benchW || 0, name: 'Berm hilir' }
+  ];
+  ctx.save();
+  groups.forEach(g => {
+    g.list.forEach((b, idx) => {
+      if (b.el === undefined) return;
+      const px = f.X((b.x0 + b.x1) / 2), py = f.Y(b.y);
+      const label = 'EL ' + fmt(b.el, 2);
+      ctx.font = 'bold 8px JetBrains Mono,monospace';
+      ctx.textAlign = 'left';
+      const w = ctx.measureText(label).width + 18;
+      const x = px - w / 2, y = py + 7;
+      ctx.fillStyle = 'rgba(2,10,22,.92)';
+      ctx.strokeStyle = g.key === 'u' ? 'rgba(251,191,36,.9)' : 'rgba(56,189,248,.9)';
+      ctx.lineWidth = 1;
+      roundRect(ctx, x, y, w, 15, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = g.key === 'u' ? '#fcd34d' : '#7dd3fc';
+      ctx.font = 'bold 8px JetBrains Mono,monospace';
+      ctx.fillText(label, x + 4, y + 10.6);
+      ctx.fillStyle = g.key === 'u' ? 'rgba(251,191,36,.95)' : 'rgba(56,189,248,.95)';
+      ctx.font = '8px sans-serif';
+      ctx.fillText('\u270e', x + w - 10, y + 10.6);
+      HITS.push({ x, y, w, h: 15, benchSide: g.key, benchIdx: idx, tip: `<span class="tt">${g.name} ${b.i}</span>Elevasi ${fmt(b.el, 2)} m \u00b7 lebar ${fmt(g.w, 1)} m<br><b>klik untuk ubah elevasi</b>` });
+    });
+  });
+  ctx.restore();
+}
+
+function openBenchEd(side, i) {
+  if (typeof side === 'number') { i = side; side = 'u'; }
+  const list = side === 'd' ? (GEO && GEO.benches) : (GEO && GEO.upBenches);
+  if (!list || !list[i]) return;
+  benchEdIdx = i;
+  benchEdSide = side;
+  const b = list[i];
+  const no = $('benchEdNo'), val = $('benchEdVal'), base = $('benchEdBase'), top = $('benchEdTop');
+  const hd = $('benchEdTitle'); if (hd) hd.textContent = benchEdSide === 'd' ? 'Berm hilir' : 'Berm hulu';
+  if (no) no.textContent = b.i;
+  if (val) val.value = String(+b.el.toFixed(2));
+  if (base) base.textContent = fmt(S.ELf, 2);
+  if (top) top.textContent = fmt(S.ELc, 2);
+  const cv = $('cvMain'), ed = $('benchEd');
+  if (cv && ed) {
+    const r = cv.getBoundingClientRect();
+    const f = frameOf(cv, GEO, ZOOM, PANX, PANY);
+    const px = r.left + f.X((b.x0 + b.x1) / 2) * r.width / cv.width;
+    const py = r.top + f.Y(b.y) * r.height / cv.height;
+    ed.style.left = Math.max(8, Math.min(window.innerWidth - 210, px - 96)) + 'px';
+    ed.style.top = Math.max(8, Math.min(window.innerHeight - 150, py + 22)) + 'px';
+  }
+  if (ed) ed.classList.add('on');
+  setTimeout(() => { const inp = $('benchEdVal'); if (inp) { inp.focus(); inp.select(); } }, 40);
+}
+
+function benchEdClose() {
+  const e = $('benchEd'); if (e) e.classList.remove('on');
+  benchEdIdx = -1;
+}
+
+function benchEdApply() {
+  const i = benchEdIdx;
+  if (i < 0 || !GEO) return;
+  let v = N($('benchEdVal').value);
+  if (!isFinite(v)) return;
+  v = clamp(v, S.ELf + 1.5, S.ELc - 1.5);
+  const key = benchEdSide === 'd' ? 'benchDElev' : 'benchUElev';
+  const cnt = benchEdSide === 'd' ? (S.nBench || 0) : (S.nBenchU || 0);
+  const arr = (Array.isArray(S[key]) ? S[key].slice() : []);
+  while (arr.length < cnt) arr.push(benchDefaultElevs(cnt)[arr.length]);
+  arr[i] = +v.toFixed(2);
+  S[key] = arr;
+  benchEdClose();
+  recalc();
+  if (typeof syncLabels === 'function') syncLabels();
+  if (typeof syncGeomForm === 'function') syncGeomForm();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') benchEdClose();
+  if (e.key === 'Enter' && benchEdIdx >= 0) benchEdApply();
+});
+document.addEventListener('mousedown', e => {
+  const ed = $('benchEd');
+  if (!ed || !ed.classList.contains('on')) return;
+  if (e.target.closest('#benchEd') || e.target.closest('#cvMain')) return;
+  benchEdClose();
+});
 </script>
 </body>
 </html>
