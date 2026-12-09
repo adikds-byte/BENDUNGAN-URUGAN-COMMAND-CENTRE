@@ -222,6 +222,39 @@ html:not(.dark) .fpLog{color:#334155}
 .flChk{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:calc(8.6px*var(--ts));color:#94a3b8;min-width:auto!important}
 
 
+
+/* ---------- IMPOR GAMBAR / CAD ---------- */
+.runFab.imp{background:linear-gradient(135deg,#0e7490,#155e75);border-color:rgba(103,232,249,.55);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px rgba(34,211,238,.3)}
+.runFab.imp .runRing{border-color:rgba(103,232,249,.5)}
+.runFab.imp.has::after{content:'';position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf24;border:1px solid #020617}
+#impModal{position:fixed;inset:0;z-index:280;display:none}
+#impModal.on{display:block}
+.impBack{position:absolute;inset:0;background:rgba(2,6,23,.84);backdrop-filter:blur(6px)}
+.impCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,95vw);max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#061423,#020a15);border:1.4px solid rgba(34,211,238,.35);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.75);animation:apIn .28s ease;overflow:hidden}
+.impHead{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid rgba(30,41,59,.9);background:linear-gradient(90deg,rgba(14,116,144,.3),rgba(6,78,59,.15),transparent)}
+.impIc{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0e7490,#065f46);border:1px solid rgba(103,232,249,.5);color:#ecfeff;font-size:16px}
+.impKick{font-family:'JetBrains Mono';font-size:8px;letter-spacing:.2em;color:#67e8f9;font-weight:800}
+.impTitle{font-family:'Orbitron';font-size:clamp(14px,2vw,18px);color:#f8fafc;margin:2px 0 0}
+.impX{width:26px;height:26px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:transparent;color:#94a3b8;cursor:pointer}
+.impBody{flex:1;overflow:auto;padding:12px 16px}
+.impDrop{border:1.6px dashed rgba(34,211,238,.45);border-radius:12px;padding:16px;text-align:center;cursor:pointer;background:rgba(2,10,22,.5);transition:.2s}
+.impDrop:hover,.impDrop.on{border-color:#22d3ee;background:rgba(6,26,38,.8)}
+.impDrop i{font-size:22px;color:#67e8f9;display:block;margin-bottom:4px}
+.impDrop b{display:block;font-size:11px;color:#e2e8f0}
+.impDrop span{display:block;font-family:'JetBrains Mono';font-size:8px;color:#64748b;margin-top:3px}
+.impInfo{margin-top:8px;font-family:'JetBrains Mono';font-size:8.6px;color:#94a3b8;min-height:14px;line-height:1.5}
+.impInfo.bad{color:#fda4af}
+.impInfo b{color:#a7f3d0}
+.impPrevWrap{margin-top:8px;border:1px solid rgba(51,65,85,.8);border-radius:10px;overflow:hidden;background:#020a15}
+#impPrev{width:100%;height:auto;display:block;aspect-ratio:720/340}
+.impCtl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.impCtl label{display:flex;flex-direction:column;gap:2px;font-family:'JetBrains Mono';font-size:8px;color:#94a3b8}
+.impCtl label b{color:#67e8f9;font-size:8.6px}
+.impCtl input[type=range]{width:100%}
+.impNote{margin-top:10px;font-family:'JetBrains Mono';font-size:7.6px;color:#475569;line-height:1.6}
+.impFoot{display:flex;gap:6px;justify-content:flex-end;padding:10px 16px;border-top:1px solid rgba(30,41,59,.9);background:rgba(2,10,22,.5);flex-wrap:wrap}
+@media(max-width:620px){.impCard{width:96vw;max-height:94vh}.impBody{padding:10px}.impCtl{grid-template-columns:1fr}.impFoot button{flex:1}}
+
 /* ---------- BOOT BUMI 3D ---------- */
 #boot{position:fixed;inset:0;z-index:300;background:radial-gradient(900px 600px at 50% 45%,#062a3a,#020617 72%);overflow:hidden;transition:opacity .7s ease}
 #bootGlobeWrap,#ssGlobeWrap{position:absolute;inset:0;overflow:hidden}
@@ -788,6 +821,11 @@ html:not(.dark) .fpLog{color:#334155}
         <canvas id="cvMain" width="1200" height="620" style="aspect-ratio:1200/620"></canvas>
         <div class="runScan" id="runScan"></div>
         <div class="runTools">
+          <button id="impBtn" class="runFab imp" onclick="impOpen()" title="Impor gambar atau CAD (DXF, DWG, JPG, PNG, TIF)">
+            <span class="runRing"></span>
+            <i class="fa-solid fa-file-import"></i>
+            <span class="runTxt">IMPOR</span>
+          </button>
           <button id="optBtn" class="runFab opt" onclick="optimizeDesign()" title="Optimalkan geometri untuk desain ideal">
             <span class="runRing"></span>
             <i class="fa-solid fa-wand-magic-sparkles" id="optIcon"></i>
@@ -1486,6 +1524,42 @@ html:not(.dark) .fpLog{color:#334155}
       <button class="btn btn-s" onclick="optWord()"><i class="fa-solid fa-file-word"></i> Unduh Word</button>
       <button class="btn btn-s" onclick="optClose()">Tutup</button>
       <button class="btn btn-p" onclick="optApply()"><i class="fa-solid fa-check"></i> Terapkan Desain Optimal</button>
+    </div>
+  </div>
+</div>
+<!-- ================= IMPOR GAMBAR / CAD ================= -->
+<div id="impModal" aria-hidden="true">
+  <div class="impBack" onclick="impClose()"></div>
+  <div class="impCard" role="dialog" aria-modal="true" aria-label="Impor gambar atau CAD">
+    <div class="impHead">
+      <div class="impIc"><i class="fa-solid fa-file-import"></i></div>
+      <div style="min-width:0;flex:1">
+        <div class="impKick">IMPOR GAMBAR &amp; CAD</div>
+        <h3 class="impTitle">Referensi Geometri</h3>
+      </div>
+      <button class="impX" onclick="impClose()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="impBody">
+      <div class="impDrop" id="impDrop" onclick="document.getElementById('impFile').click()">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <b>Letakkan berkas di sini atau klik untuk memilih</b>
+        <span>DXF · DWG · JPG · PNG · TIF · BMP · WEBP · SVG</span>
+        <input id="impFile" type="file" accept=".dxf,.dwg,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,.svg" hidden onchange="impPick(this.files)">
+      </div>
+      <div class="impInfo" id="impInfo">Belum ada berkas diimpor.</div>
+      <div class="impPrevWrap"><canvas id="impPrev" width="720" height="340"></canvas></div>
+      <div class="impCtl">
+        <label>Opasitas <b id="impOpVal">55%</b><input id="impOp" type="range" min="10" max="100" value="55" oninput="impSet('opacity',this.value)"></label>
+        <label>Lebar referensi <b id="impWVal">175 m</b><input id="impW" type="range" min="20" max="400" step="1" value="175" oninput="impSet('widthM',this.value)"></label>
+        <label>Geser X <b id="impXVal">0 m</b><input id="impX" type="range" min="-120" max="120" step="1" value="0" oninput="impSet('ox',this.value)"></label>
+        <label>Geser Y <b id="impYVal">0 m</b><input id="impY" type="range" min="-30" max="60" step="1" value="0" oninput="impSet('oy',this.value)"></label>
+      </div>
+      <div class="impNote">DXF dibaca sebagai vektor (garis, polyline, lingkaran, busur, teks). DWG biner perlu diekspor ke DXF lebih dulu. Gambar dipakai sebagai referensi yang bisa digeser dan diskalakan agar sesuai penampang.</div>
+    </div>
+    <div class="impFoot">
+      <button class="btn btn-s" onclick="impRemove()"><i class="fa-solid fa-trash-can"></i> Hapus</button>
+      <button class="btn btn-s" onclick="impClose()">Tutup</button>
+      <button class="btn btn-p" onclick="impApply()"><i class="fa-solid fa-check"></i> Terapkan ke Gambar</button>
     </div>
   </div>
 </div>
@@ -3031,6 +3105,7 @@ function paintMain() {
   const gov = RES && RES.gov ? RES.gov.res : null;
   if (gov) { drawSlices(ctx, f, GEO, gov); drawCircle(ctx, f, GEO, gov, statusColor(gov.F, gov.crit), true); }
   drawDims(ctx, f, GEO);
+  if (typeof drawImportRef === 'function') drawImportRef(ctx, f);
   drawZoneLabels(ctx, f, GEO);
   drawFkPanel(ctx, f, gov);
   // judul
@@ -3830,6 +3905,17 @@ const KB = [
       <li>Volume ${fmt(zoneVolumes(GEO).total * S.damLen / 1e6, 3)} juta m³, FK penentu ${fmt(RES.gov.F, 2)}, FS piping ${fmt(STAT.seep.fsPip, 2)}, freeboard ${fmt(STAT.free.fb, 2)} m.</li>
       <li>Laporan lengkap berisi metrik, risalah teknis, saran, dan kesimpulan muncul setelah proses selesai, dan bisa diunduh ke Word.</li></ul>
       <p><b>Kesimpulan:</b> optimasi mempertahankan faktor keamanan di atas kriteria sambil menekan volume tubuh bendungan; hasilnya tetap perlu diverifikasi dengan analisis detail dan uji laboratorium.</p>${srcHTML([SRC.sni, SRC.usace])}`,
+  }
+,
+  {
+    id: 'impor', keys: ['impor', 'import', 'dxf', 'dwg', 'cad', 'gambar referensi', 'jpg', 'png', 'tif', 'trace'],
+    title: 'Impor gambar dan CAD',
+    body: () => `<p>Tombol <b>IMPOR</b> pada gambar penampang menerima berkas CAD dan gambar untuk dipakai sebagai referensi geometri.</p>
+      <ul><li><b>DXF</b> dibaca sebagai vektor: LINE, LWPOLYLINE, POLYLINE, CIRCLE, ARC, SPLINE, POINT, dan TEXT.</li>
+      <li><b>DWG</b> biner belum bisa dibaca langsung; ekspor ke DXF lebih dulu.</li>
+      <li><b>Gambar</b> JPG, PNG, BMP, WEBP, atau SVG ditampilkan sebagai lapisan referensi; TIFF sering tidak didukung browser.</li></ul>
+      <p>Setelah diimpor, atur <b>lebar referensi</b> (meter), <b>geser X</b>, <b>geser Y</b>, dan <b>opasitas</b>, lalu klik Terapkan ke Gambar. Referensi digambar di atas penampang dengan garis kuning dan bingkai putus-putus, disimpan di perangkat, dan bisa dihapus kapan saja.</p>
+      <p><b>Kesimpulan:</b> referensi CAD membantu membandingkan geometri rencana dengan model, tetapi hasil analisis tetap memakai parameter dan geometri aplikasi.</p>${srcHTML([SRC.wikiDam, SRC.usace])}`,
   }
 ];
 
@@ -5700,6 +5786,305 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   const m = $('optModal'); if (m && m.classList.contains('on')) optClose();
 });
+/* ============================================================
+   IMPOR GAMBAR / CAD (DXF, DWG, JPG, PNG, TIF, ...)
+   ============================================================ */
+const IMP = { mode: null, name: '', src: '', ents: null, img: null, dataUrl: '', bbox: null,
+  widthM: 175, ox: 0, oy: 0, opacity: 0.55, visible: false };
+
+function impEsc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function impMsg(t, bad) {
+  const el = $('impInfo'); if (!el) return;
+  el.textContent = t; el.classList.toggle('bad', !!bad);
+}
+
+function impOpen() {
+  const m = $('impModal'); if (!m) return;
+  m.classList.add('on'); impSync(); impUpdateInfo(); impPreview();
+  setTimeout(() => { const d = $('impDrop'); if (d) d.classList.add('on'); }, 30);
+}
+function impClose() { const m = $('impModal'); if (m) m.classList.remove('on'); }
+
+function impSync() {
+  const set = (id, v) => { const e = $(id); if (e) e.value = v; };
+  set('impOp', Math.round(IMP.opacity * 100));
+  set('impW', IMP.widthM); set('impX', IMP.ox); set('impY', IMP.oy);
+  const lbl = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+  lbl('impOpVal', Math.round(IMP.opacity * 100) + '%');
+  lbl('impWVal', fmt(IMP.widthM, 0) + ' m');
+  lbl('impXVal', fmt(IMP.ox, 0) + ' m');
+  lbl('impYVal', fmt(IMP.oy, 0) + ' m');
+}
+
+function impSet(k, v) {
+  const n = +v;
+  if (k === 'opacity') IMP.opacity = clamp(n / 100, 0.05, 1);
+  else if (k === 'widthM') IMP.widthM = clamp(n, 5, 1000);
+  else if (k === 'ox') IMP.ox = clamp(n, -500, 500);
+  else if (k === 'oy') IMP.oy = clamp(n, -100, 200);
+  impSync(); impPreview();
+  if (IMP.visible) paintMain();
+}
+
+/* ---------------- parser DXF ---------------- */
+function dxfParse(txt) {
+  const raw = txt.split(/\r\n|\r|\n/);
+  const pairs = [];
+  for (let i = 0; i + 1 < raw.length; i += 2) {
+    const c = parseInt(raw[i].trim(), 10);
+    if (!isFinite(c)) continue;
+    pairs.push([c, raw[i + 1]]);
+  }
+  let start = -1, end = pairs.length;
+  for (let i = 0; i < pairs.length; i++) {
+    const c = pairs[i][0], v = String(pairs[i][1]).trim();
+    if (c === 0 && v === 'SECTION' && pairs[i + 1] && pairs[i + 1][0] === 2 && String(pairs[i + 1][1]).trim() === 'ENTITIES') start = i + 2;
+    else if (start >= 0 && c === 0 && v === 'ENDSEC') { end = i; break; }
+  }
+  if (start < 0) start = 0;
+  const ents = []; let cur = null;
+  const flush = () => { if (cur && cur.type) ents.push(cur); cur = null; };
+  for (let i = start; i < end; i++) {
+    const c = pairs[i][0], v = pairs[i][1];
+    if (c === 0) { flush(); cur = { type: String(v).trim(), d: {} }; }
+    else if (cur) { (cur.d[c] = cur.d[c] || []).push(String(v).trim()); }
+  }
+  flush();
+
+  const out = []; const pts = [];
+  let poly = null;
+  const num = (d, c, i) => { const a = d[c]; if (!a) return NaN; const v = parseFloat(a[i || 0]); return isFinite(v) ? v : NaN; };
+  for (const e of ents) {
+    const d = e.d, t = e.type;
+    if (t === 'LINE') {
+      const x1 = num(d, 10), y1 = num(d, 20), x2 = num(d, 11), y2 = num(d, 21);
+      if ([x1, y1, x2, y2].every(isFinite)) { out.push({ t: 'p', pts: [[x1, y1], [x2, y2]] }); pts.push([x1, y1], [x2, y2]); }
+    } else if (t === 'LWPOLYLINE') {
+      const xs = (d[10] || []).map(Number), ys = (d[20] || []).map(Number);
+      const p = [];
+      for (let k = 0; k < Math.min(xs.length, ys.length); k++) if (isFinite(xs[k]) && isFinite(ys[k])) p.push([xs[k], ys[k]]);
+      if (d[70] && (parseInt(d[70][0], 10) & 1) && p.length) p.push(p[0]);
+      if (p.length > 1) { out.push({ t: 'p', pts: p }); p.forEach(q => pts.push(q)); }
+    } else if (t === 'POLYLINE') { poly = []; }
+    else if (t === 'VERTEX' && poly) { const x = num(d, 10), y = num(d, 20); if (isFinite(x) && isFinite(y)) poly.push([x, y]); }
+    else if (t === 'SEQEND' && poly) { if (poly.length > 1) { out.push({ t: 'p', pts: poly }); poly.forEach(q => pts.push(q)); } poly = null; }
+    else if (t === 'CIRCLE') {
+      const cx = num(d, 10), cy = num(d, 20), r = num(d, 40);
+      if ([cx, cy, r].every(isFinite) && r > 0) { const p = []; for (let k = 0; k <= 48; k++) { const a = k / 48 * Math.PI * 2; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } out.push({ t: 'p', pts: p }); pts.push([cx, cy]); }
+    } else if (t === 'ARC') {
+      const cx = num(d, 10), cy = num(d, 20), r = num(d, 40), a0 = (num(d, 50) || 0) * Math.PI / 180, a1 = (num(d, 51) || 360) * Math.PI / 180;
+      if ([cx, cy, r].every(isFinite) && r > 0) {
+        let span = a1 - a0; if (span <= 0) span += Math.PI * 2;
+        const p = []; for (let k = 0; k <= 36; k++) { const a = a0 + span * k / 36; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+        out.push({ t: 'p', pts: p }); pts.push([cx, cy]);
+      }
+    } else if (t === 'SPLINE') {
+      const xs = (d[10] || []).map(Number), ys = (d[20] || []).map(Number);
+      const p = []; for (let k = 0; k < Math.min(xs.length, ys.length); k++) p.push([xs[k], ys[k]]);
+      if (p.length > 1) { out.push({ t: 'p', pts: p }); p.forEach(q => pts.push(q)); }
+    } else if (t === 'POINT') {
+      const x = num(d, 10), y = num(d, 20);
+      if (isFinite(x) && isFinite(y)) { out.push({ t: 'p', pts: [[x - 0.5, y], [x + 0.5, y]] }); pts.push([x, y]); }
+    } else if (t === 'TEXT' || t === 'MTEXT') {
+      const x = num(d, 10), y = num(d, 20), s = String((d[1] || [''])[0] || '').replace(/\\P/g, ' ').slice(0, 60);
+      if (isFinite(x) && isFinite(y) && s) { out.push({ t: 't', x, y, s }); pts.push([x, y]); }
+    }
+  }
+  if (!out.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  pts.forEach(p => { const x = p[0], y = p[1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; });
+  if (!isFinite(x0)) return null;
+  const w = x1 - x0, h = y1 - y0;
+  if (w <= 0 && h <= 0) return null;
+  return { ents: out.slice(0, 8000), bbox: { x0, y0, x1, y1, w: Math.max(w, 1e-6), h: Math.max(h, 1e-6) } };
+}
+
+/* ---------------- muat berkas ---------------- */
+async function impPick(files) {
+  if (!files || !files.length) return;
+  const f = files[0];
+  const low = (f.name || '').toLowerCase();
+  const isImg = /\.(png|jpe?g|tiff?|bmp|webp|svg)$/i.test(low);
+  if (isImg) { await impLoadImage(f); return; }
+  let buf;
+  try { buf = await f.arrayBuffer(); } catch (e) { impMsg('Berkas tidak bisa dibaca.', true); return; }
+  const head4 = new TextDecoder().decode(buf.slice(0, 4));
+  if (head4.indexOf('AC10') === 0) {
+    impMsg('Berkas DWG biner belum bisa dibaca langsung. Buka di CAD, pilih Save As / Ekspor ke DXF, lalu impor berkas DXF-nya.', true);
+    return;
+  }
+  let txt = '';
+  try { txt = new TextDecoder('utf-8', { fatal: false }).decode(buf); } catch (e) { txt = ''; }
+  if (txt.indexOf('SECTION') < 0 && txt.indexOf('ENTITIES') < 0) { impMsg('Berkas ini bukan DXF teks yang dikenali. Ekspor ulang sebagai DXF ASCII (R12/R2000).', true); return; }
+  const parsed = dxfParse(txt);
+  if (!parsed) { impMsg('Tidak ada entitas gambar yang terbaca (LINE, POLYLINE, CIRCLE, ARC, TEXT).', true); return; }
+  IMP.mode = 'dxf'; IMP.name = f.name; IMP.src = txt; IMP.ents = parsed.ents; IMP.bbox = parsed.bbox;
+  IMP.widthM = GEO ? Math.round(GEO.toeX) : 175; IMP.ox = 0; IMP.oy = 0;
+  IMP.img = null; IMP.dataUrl = '';
+  IMP.visible = false;
+  impUpdateInfo(); impPreview(); impSync(); impBadge();
+  impMsg('DXF terbaca: ' + parsed.ents.length + ' entitas, ' + fmt(parsed.bbox.w, 1) + ' × ' + fmt(parsed.bbox.h, 1) + ' unit. Atur lebar dan geser, lalu Terapkan.', false);
+}
+
+function impLoadImage(f) {
+  return new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        IMP.mode = 'img'; IMP.name = f.name; IMP.img = img; IMP.dataUrl = fr.result; IMP.ents = null;
+        IMP.widthM = GEO ? Math.round(GEO.toeX) : 175; IMP.ox = 0; IMP.oy = 0;
+        IMP.bbox = { x0: 0, y0: 0, x1: img.width, y1: img.height, w: img.width, h: img.height };
+        IMP.visible = false;
+        impUpdateInfo(); impPreview(); impSync(); impBadge();
+        impMsg('Gambar terbaca: ' + img.width + ' × ' + img.height + ' piksel. Atur lebar dan geser agar sesuai penampang.', false);
+        res();
+      };
+      img.onerror = () => {
+        impMsg('Format gambar ini tidak didukung browser (TIFF sering tidak terbaca). Konversi ke PNG atau JPG lalu impor ulang.', true);
+        res();
+      };
+      img.src = fr.result;
+    };
+    fr.onerror = () => { impMsg('Gambar gagal dibaca.', true); res(); };
+    fr.readAsDataURL(f);
+  });
+}
+
+function impUpdateInfo() {
+  const el = $('impInfo'); if (!el) return;
+  el.classList.remove('bad');
+  if (!IMP.mode) { el.textContent = 'Belum ada berkas diimpor.'; return; }
+  if (IMP.mode === 'dxf') el.innerHTML = '<b>' + impEsc(IMP.name) + '</b> · ' + IMP.ents.length + ' entitas · ' + fmt(IMP.bbox.w, 1) + ' × ' + fmt(IMP.bbox.h, 1) + ' unit · ' + (IMP.visible ? 'aktif di gambar' : 'belum diterapkan');
+  else el.innerHTML = '<b>' + impEsc(IMP.name) + '</b> · ' + IMP.img.width + ' × ' + IMP.img.height + ' px · ' + (IMP.visible ? 'aktif di gambar' : 'belum diterapkan');
+}
+
+/* ---------------- pratinjau ---------------- */
+function impPreview() {
+  const cv = $('impPrev'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#020a15'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(30,41,59,.9)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  if (!IMP.mode) {
+    ctx.fillStyle = '#475569'; ctx.font = '12px JetBrains Mono,monospace'; ctx.textAlign = 'center';
+    ctx.fillText('Belum ada berkas', W / 2, H / 2); return;
+  }
+  const b = IMP.bbox, pad = 26;
+  const sc = Math.min((W - pad * 2) / Math.max(1, b.w), (H - pad * 2) / Math.max(1, b.h));
+  const ox = (W - b.w * sc) / 2 - b.x0 * sc;
+  const oy = (H + b.h * sc) / 2 + b.y0 * sc;
+  const X = x => ox + x * sc, Y = y => oy - y * sc;
+  if (IMP.mode === 'img') {
+    ctx.drawImage(IMP.img, X(b.x0), Y(b.y1), b.w * sc, b.h * sc);
+  } else {
+    ctx.strokeStyle = '#67e8f9'; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    for (const e of IMP.ents) {
+      if (e.t === 'p') { ctx.beginPath(); e.pts.forEach((p, i) => { i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])); }); ctx.stroke(); }
+      else if (e.t === 't') { ctx.fillStyle = 'rgba(253,230,138,.85)'; ctx.font = '8px JetBrains Mono,monospace'; ctx.fillText(e.s, X(e.x), Y(e.y)); }
+    }
+  }
+  ctx.strokeStyle = 'rgba(251,191,36,.55)'; ctx.setLineDash([5, 5]);
+  ctx.strokeRect(X(b.x0), Y(b.y1), b.w * sc, b.h * sc); ctx.setLineDash([]);
+}
+
+/* ---------------- terapkan ke gambar utama ---------------- */
+function impMapModel() {
+  if (!IMP.bbox || !GEO) return null;
+  const b = IMP.bbox;
+  const sc = IMP.widthM / Math.max(1e-6, b.w);
+  const ox = IMP.ox + (GEO.toeX - IMP.widthM) / 2;
+  const oy = IMP.oy;
+  return { sc, ox, oy, b };
+}
+
+function drawImportRef(ctx, f) {
+  if (!IMP.visible || !IMP.mode) return;
+  const m = impMapModel(); if (!m) return;
+  const b = m.b, sc = m.sc, ox = m.ox, oy = m.oy;
+  ctx.save();
+  ctx.globalAlpha = IMP.opacity;
+  if (IMP.mode === 'img' && IMP.img) {
+    const x = f.X(ox), yTop = f.Y(oy + b.h * sc), w = b.w * sc * f.s, h = b.h * sc * f.sy;
+    ctx.drawImage(IMP.img, x, yTop, w, h);
+  } else if (IMP.ents) {
+    const X = x => f.X(ox + (x - b.x0) * sc), Y = y => f.Y(oy + (y - b.y0) * sc);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    for (const e of IMP.ents) {
+      if (e.t === 'p') { ctx.beginPath(); e.pts.forEach((p, i) => { i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])); }); ctx.stroke(); }
+      else if (e.t === 't') { ctx.fillStyle = '#fde68a'; ctx.font = '8px JetBrains Mono,monospace'; ctx.fillText(e.s, X(e.x), Y(e.y)); }
+    }
+  }
+  ctx.strokeStyle = 'rgba(251,191,36,.45)'; ctx.setLineDash([5, 5]);
+  ctx.strokeRect(f.X(ox), f.Y(oy + b.h * sc), b.w * sc * f.s, b.h * sc * f.sy);
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(251,191,36,.9)'; ctx.font = 'bold 8px JetBrains Mono,monospace';
+  ctx.fillText('REF · ' + IMP.name.slice(0, 28), f.X(ox) + 3, f.Y(oy + b.h * sc) + 10);
+  ctx.restore();
+}
+
+function impBadge() {
+  const b = $('impBtn'); if (!b) return;
+  b.classList.toggle('has', !!(IMP.mode && IMP.visible));
+}
+
+function impApply() {
+  if (!IMP.mode) { impMsg('Impor berkas dulu sebelum menerapkan.', true); return; }
+  IMP.visible = true;
+  impSave(); impBadge(); impUpdateInfo(); impClose();
+  paintMain();
+  const hs = $('hStatus'); if (hs) hs.textContent = 'REFERENSI DITERAPKAN · ' + IMP.name;
+}
+
+function impRemove() {
+  IMP.mode = null; IMP.ents = null; IMP.img = null; IMP.dataUrl = ''; IMP.src = ''; IMP.bbox = null; IMP.visible = false;
+  try { localStorage.removeItem('dam_imp_ref'); } catch (e) {}
+  impBadge(); impUpdateInfo(); impPreview();
+  paintMain();
+  impMsg('Referensi dihapus.', false);
+}
+
+/* ---------------- simpan / pulihkan ---------------- */
+function impSave() {
+  try {
+    const rec = { mode: IMP.mode, name: IMP.name, widthM: IMP.widthM, ox: IMP.ox, oy: IMP.oy, opacity: IMP.opacity, visible: IMP.visible, src: IMP.mode === 'dxf' ? IMP.src : IMP.dataUrl };
+    if (!rec.src || rec.src.length > 1800000) { localStorage.removeItem('dam_imp_ref'); return; }
+    localStorage.setItem('dam_imp_ref', JSON.stringify(rec));
+  } catch (e) { try { localStorage.removeItem('dam_imp_ref'); } catch (_) {} }
+}
+
+function impRestore() {
+  let rec = null;
+  try { rec = JSON.parse(localStorage.getItem('dam_imp_ref') || 'null'); } catch (e) {}
+  if (!rec || !rec.src || !rec.mode) return;
+  if (rec.mode === 'dxf') {
+    const p = dxfParse(rec.src); if (!p) return;
+    IMP.mode = 'dxf'; IMP.name = rec.name || 'DXF'; IMP.src = rec.src; IMP.ents = p.ents; IMP.bbox = p.bbox;
+    impRestoreApply(rec);
+  } else {
+    const img = new Image();
+    img.onload = () => {
+      IMP.mode = 'img'; IMP.name = rec.name || 'Gambar'; IMP.img = img; IMP.dataUrl = rec.src;
+      IMP.bbox = { x0: 0, y0: 0, x1: img.width, y1: img.height, w: img.width, h: img.height };
+      impRestoreApply(rec);
+    };
+    img.src = rec.src;
+  }
+}
+function impRestoreApply(rec) {
+  IMP.widthM = rec.widthM || 175; IMP.ox = rec.ox || 0; IMP.oy = rec.oy || 0;
+  IMP.opacity = rec.opacity || 0.55; IMP.visible = !!rec.visible;
+  impSync(); impBadge(); impUpdateInfo(); impPreview();
+  if (IMP.visible) paintMain();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const m = $('impModal'); if (m && m.classList.contains('on')) impClose(); }
+});
+impRestore();
 </script>
 </body>
 </html>
