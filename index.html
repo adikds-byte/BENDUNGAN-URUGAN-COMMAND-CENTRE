@@ -406,6 +406,49 @@ html:not(.dark) .fpLog{color:#334155}
 @media(max-width:640px){.ssWalker{width:62px;right:10px;bottom:auto;top:172px;opacity:.9}}
 @media(max-width:560px){.devHero{gap:10px}.devWalk{width:86px}.devStats{gap:8px}.devStats b{font-size:13px}.devCard{padding:15px}}
 
+
+/* ---------- OPTIMASI GEOMETRI ---------- */
+.runTools{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;gap:6px;align-items:center}
+.runTools .runFab{position:relative;right:auto;bottom:auto}
+.runFab.opt{background:linear-gradient(135deg,#b45309,#ca8a04);border-color:rgba(252,211,77,.6);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px rgba(251,191,36,.3)}
+.runFab.opt .runRing{border-color:rgba(252,211,77,.55)}
+.runFab.opt.on{background:linear-gradient(135deg,#7f1d1d,#b45309)}
+.runFab.opt.on #optIcon{animation:runSpin 1.1s linear infinite}
+.runScan.opt::before{background:linear-gradient(90deg,transparent,rgba(251,191,36,.14),rgba(251,191,36,.45),rgba(251,191,36,.14),transparent)}
+.runHud.opt{border-color:rgba(252,211,77,.4)}
+.runHud.opt #runHudFill{background:linear-gradient(90deg,#b45309,#fbbf24)}
+#optModal{position:fixed;inset:0;z-index:275;display:none}
+#optModal.on{display:block}
+.optBack{position:absolute;inset:0;background:rgba(2,6,23,.84);backdrop-filter:blur(6px)}
+.optCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,95vw);max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#061423,#020a15);border:1.4px solid rgba(252,211,77,.35);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.75);animation:apIn .28s ease;overflow:hidden}
+.optHead{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid rgba(30,41,59,.9);background:linear-gradient(90deg,rgba(180,83,9,.32),rgba(14,116,144,.16),transparent)}
+.optIc{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#b45309,#0891b2);border:1px solid rgba(252,211,77,.5);color:#fffbeb;font-size:16px}
+.optKick{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.2em;color:#fcd34d;font-weight:800}
+.optTitle{font-family:'Orbitron',sans-serif;font-size:clamp(14px,2vw,18px);font-weight:900;color:#f8fafc;margin:2px 0 0}
+.optX{width:28px;height:28px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:transparent;color:#94a3b8;cursor:pointer}
+.optX:hover{color:#fb7185;border-color:rgba(251,113,133,.5)}
+.optBody{flex:1;overflow:auto;padding:12px 16px}
+.optMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:6px}
+.optMetric{border:1px solid rgba(51,65,85,.8);border-radius:10px;padding:7px 9px;background:rgba(2,10,22,.6)}
+.optMetric span{display:block;font-family:'JetBrains Mono',monospace;font-size:7.2px;color:#64748b;text-transform:uppercase;letter-spacing:.08em}
+.optMetric b{display:block;font-family:'Orbitron',sans-serif;font-size:14px;color:#6ee7b7;margin-top:2px}
+.optMetric i{font-style:normal;font-size:7.4px;color:#94a3b8;font-family:'JetBrains Mono',monospace;display:block;margin-top:1px}
+.optTblWrap{margin-top:10px;overflow:auto;border:1px solid rgba(51,65,85,.7);border-radius:10px}
+.optTbl{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:8.2px}
+.optTbl th{background:rgba(6,78,59,.35);color:#a7f3d0;text-align:left;padding:5px 8px;font-size:7.4px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid rgba(51,65,85,.8);white-space:nowrap}
+.optTbl td{padding:5px 8px;border-bottom:1px solid rgba(30,41,59,.7);color:#cbd5e1;white-space:nowrap}
+.optTbl tr:last-child td{border-bottom:0}
+.optTbl td.good{color:#6ee7b7;font-weight:800}
+.optTbl td.bad{color:#fda4af;font-weight:800}
+.optSec{margin-top:12px}
+.optSec h4{font-family:'Orbitron',sans-serif;font-size:9px;color:#fcd34d;letter-spacing:.1em;margin:0 0 5px;display:flex;gap:6px;align-items:center}
+.optSec p{font-size:10.4px;line-height:1.65;color:#cbd5e1;margin:0 0 6px;text-align:justify}
+.optSec ul{margin:0;padding-left:16px;color:#cbd5e1;font-size:10px;line-height:1.6}
+.optSec li{margin-bottom:4px}
+.optSec li b{color:#fcd34d}
+.optFoot{display:flex;gap:6px;justify-content:flex-end;padding:10px 16px;border-top:1px solid rgba(30,41,59,.9);background:rgba(2,10,22,.5);flex-wrap:wrap}
+@media(max-width:620px){.optCard{width:96vw;max-height:94vh}.optBody{padding:10px}.optFoot button{flex:1}}
+
 /* ---------- layout responsif ---------- */
 @media(max-width:1023px){#dashGrid > .card:nth-child(2){order:-1}}
 @media(min-width:900px){
@@ -744,17 +787,24 @@ html:not(.dark) .fpLog{color:#334155}
       <div class="cvwrap" id="mainWrap">
         <canvas id="cvMain" width="1200" height="620" style="aspect-ratio:1200/620"></canvas>
         <div class="runScan" id="runScan"></div>
-        <button id="runBtn" class="runFab" onclick="runAnalysis()" title="Jalankan analisis lengkap dengan animasi">
-          <span class="runRing"></span>
-          <i class="fa-solid fa-play" id="runIcon"></i>
-          <span class="runTxt">RUN ANALISIS</span>
-        </button>
+        <div class="runTools">
+          <button id="optBtn" class="runFab opt" onclick="optimizeDesign()" title="Optimalkan geometri untuk desain ideal">
+            <span class="runRing"></span>
+            <i class="fa-solid fa-wand-magic-sparkles" id="optIcon"></i>
+            <span class="runTxt">OPTIMALKAN</span>
+          </button>
+          <button id="runBtn" class="runFab" onclick="runAnalysis()" title="Jalankan analisis lengkap dengan animasi">
+            <span class="runRing"></span>
+            <i class="fa-solid fa-play" id="runIcon"></i>
+            <span class="runTxt">RUN ANALISIS</span>
+          </button>
+        </div>
         <div id="runHud" class="runHud">
           <div class="runHudTop"><span id="runHudStage">Menyiapkan…</span><b id="runHudPct">0%</b></div>
           <div class="runHudBar"><i id="runHudFill"></i></div>
           <div class="runHudRow">
             <span>FK <b id="runHudFk">–</b></span>
-            <span>q <b id="runHudQ">–</b></span>
+            <span><i id="runHudLq">q</i> <b id="runHudQ">–</b></span>
             <span>Status <b id="runHudStat">–</b></span>
           </div>
         </div>
@@ -1401,6 +1451,42 @@ html:not(.dark) .fpLog{color:#334155}
       <button class="gBtn gBtnT" onclick="guardTest()"><i class="fa-solid fa-bolt"></i> Uji proteksi</button>
     </div>
     <div class="gNote">Proteksi aktif selama sesi ini · log tersimpan lokal di perangkat</div>
+  </div>
+</div>
+<!-- ================= HASIL OPTIMASI GEOMETRI ================= -->
+<div id="optModal" aria-hidden="true">
+  <div class="optBack" onclick="optClose()"></div>
+  <div class="optCard" role="dialog" aria-modal="true" aria-label="Hasil optimasi geometri">
+    <div class="optHead">
+      <div class="optIc"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div style="min-width:0;flex:1">
+        <div class="optKick">OPTIMASI GEOMETRI · DESAIN IDEAL</div>
+        <h3 class="optTitle" id="optTitle">Hasil Optimasi</h3>
+      </div>
+      <span id="optBadge" class="badge b-em">AMAN</span>
+      <button class="optX" onclick="optClose()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="optBody">
+      <div class="optMetrics" id="optMetrics"></div>
+      <div class="optTblWrap" id="optTable"></div>
+      <div class="optSec">
+        <h4><i class="fa-solid fa-file-signature"></i> RISALAH TEKNIS</h4>
+        <div id="optRisalah"></div>
+      </div>
+      <div class="optSec">
+        <h4><i class="fa-solid fa-lightbulb"></i> SARAN TEKNIS</h4>
+        <div id="optSaran"></div>
+      </div>
+      <div class="optSec">
+        <h4><i class="fa-solid fa-flag-checkered"></i> KESIMPULAN</h4>
+        <div id="optKesimpulan"></div>
+      </div>
+    </div>
+    <div class="optFoot">
+      <button class="btn btn-s" onclick="optWord()"><i class="fa-solid fa-file-word"></i> Unduh Word</button>
+      <button class="btn btn-s" onclick="optClose()">Tutup</button>
+      <button class="btn btn-p" onclick="optApply()"><i class="fa-solid fa-check"></i> Terapkan Desain Optimal</button>
+    </div>
   </div>
 </div>
 <!-- ======================= DOCK MELAYANG + CHAT + MUSIK ======================= -->
@@ -3731,6 +3817,19 @@ const KB = [
       <li>Tombol <b>GUARD</b> di dock membuka panel status proteksi dan tombol uji.</li>
       <li>Klik kanan dan penyalinan tetap diizinkan di kolom input serta kotak chat agar konsultasi tetap nyaman.</li></ul>
       <p><b>Kesimpulan:</b> proteksi bersifat sisi klien untuk mencegah pengambilan konten secara sengaja, bukan pengganti keamanan server.</p>${srcHTML([SRC.sni])}`,
+  },
+  {
+    id: 'optimasi', keys: ['optimasi', 'optimal', 'optimum', 'desain ideal', 'optimalkan', 'efisiensi geometri', 'hemat volume'],
+    title: 'Optimasi geometri dan desain ideal',
+    body: () => `<p>Tombol <b>OPTIMALKAN</b> di gambar penampang mencari geometri dengan volume terkecil yang masih memenuhi seluruh kriteria: lima skenario stabilitas, FS piping, dan freeboard.</p>
+      <h4>Yang divariasikan</h4><ul>
+      <li>Kemiringan lereng hulu dan hilir, lebar puncak, jumlah dan lebar berm, serta dimensi inti.</li>
+      <li>Setiap kandidat dihitung penuh dengan Bishop, Fellenius, dan Janbu.</li>
+      <li>Bila desain awal belum aman, kedua lereng diperlebar lebih dulu sampai layak.</li></ul>
+      <h4>Hasil pada model ini</h4><ul>
+      <li>Volume ${fmt(zoneVolumes(GEO).total * S.damLen / 1e6, 3)} juta m³, FK penentu ${fmt(RES.gov.F, 2)}, FS piping ${fmt(STAT.seep.fsPip, 2)}, freeboard ${fmt(STAT.free.fb, 2)} m.</li>
+      <li>Laporan lengkap berisi metrik, risalah teknis, saran, dan kesimpulan muncul setelah proses selesai, dan bisa diunduh ke Word.</li></ul>
+      <p><b>Kesimpulan:</b> optimasi mempertahankan faktor keamanan di atas kriteria sambil menekan volume tubuh bendungan; hasilnya tetap perlu diverifikasi dengan analisis detail dan uji laboratorium.</p>${srcHTML([SRC.sni, SRC.usace])}`,
   }
 ];
 
@@ -5111,6 +5210,8 @@ async function runAnalysis() {
   const btn = $('runBtn'), hud = $('runHud'), scan = $('runScan');
   const stage = $('runHudStage'), pct = $('runHudPct'), fill = $('runHudFill');
   const fk = $('runHudFk'), q = $('runHudQ'), st = $('runHudStat');
+  const lq = $('runHudLq'); if (lq) lq.textContent = 'q';
+  const hd = $('runHud'); if (hd) hd.classList.remove('opt');
   if (btn) btn.classList.add('on');
   if (hud) hud.classList.add('on');
   if (scan) scan.classList.add('on');
@@ -5354,6 +5455,251 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) walkerPause(); });
 walkerBind();
+/* ============================================================
+   OPTIMASI GEOMETRI · desain ideal
+   ============================================================ */
+const OPT = { busy: false, base: null, best: null, evals: 0 };
+const optSleep = ms => new Promise(r => setTimeout(r, ms));
+const optOV = v => fmt(v / 1e6, 3);
+
+function optClone(st) { return { ...st, mats: JSON.parse(JSON.stringify(st.mats)) }; }
+
+function optEval(st) {
+  const geo = buildDam(st);
+  const res = analyzeAll(geo);
+  const sp = seepageCalc(geo);
+  const fb = freeboardCalc(geo);
+  const stat = statusAll(geo, res);
+  const vol = zoneVolumes(geo).total * st.damLen;
+  let minR = 1e9, govKey = 'up';
+  for (const k in res.all) {
+    const a = res.all[k]; if (!a) continue;
+    const r = a.F / a.crit;
+    if (r < minR) { minR = r; govKey = k; }
+  }
+  const ok = minR >= 1.02 && sp.fsPip >= st.fsMin && fb.fb >= 1.0;
+  return { st, geo, res, sp, fb, stat, vol, minR, govKey, ok, F: res.all[govKey].F, crit: res.all[govKey].crit, fs: sp.fsPip, fbVal: fb.fb, status: stat.status };
+}
+
+async function optimizeDesign() {
+  if (OPT.busy) return;
+  if (typeof RUN !== 'undefined' && RUN.busy) return;
+  OPT.busy = true; OPT.evals = 0;
+  const btn = $('optBtn'), hud = $('runHud'), scan = $('runScan');
+  const stage = $('runHudStage'), pctEl = $('runHudPct'), fill = $('runHudFill');
+  const fkEl = $('runHudFk'), qEl = $('runHudQ'), stEl = $('runHudStat'), lq = $('runHudLq');
+  if (btn) btn.classList.add('on');
+  if (hud) { hud.classList.add('on'); hud.classList.add('opt'); }
+  if (scan) { scan.classList.add('on'); scan.classList.add('opt'); }
+  if (lq) lq.textContent = 'VOL';
+  const setHud = (label, pct, r) => {
+    if (stage) stage.textContent = label;
+    if (pctEl) pctEl.textContent = Math.round(Math.min(100, pct)) + '%';
+    if (fill) fill.style.width = Math.min(100, pct) + '%';
+    if (r) {
+      if (fkEl) { fkEl.textContent = fmt(r.F, 2); fkEl.style.color = r.ok ? '#6ee7b7' : '#fda4af'; }
+      if (qEl) qEl.textContent = optOV(r.vol);
+      if (stEl) { stEl.textContent = r.ok ? 'LAYAK' : 'TIDAK LAYAK'; stEl.style.color = r.ok ? '#6ee7b7' : '#fda4af'; }
+    }
+  };
+
+  setHud('Membaca geometri dan parameter awal…', 5, null);
+  await optSleep(260);
+  const base = optEval(optClone(S)); OPT.base = base;
+  let cur = optClone(S), best = base;
+  setHud('Mengukur volume, rembesan, dan stabilitas awal…', 11, best);
+  await optSleep(200);
+
+  if (!base.ok) {
+    let fixed = false;
+    for (let f = 2.0; f <= 4.5 && !fixed; f += 0.25) {
+      const cand = optClone(cur);
+      cand.mDn = Math.max(cur.mDn, +f.toFixed(2));
+      cand.mUp = Math.max(cur.mUp, +f.toFixed(2));
+      setHud('Memperbaiki kedua lereng menjadi 1 : ' + f.toFixed(2), 16, null);
+      const r = optEval(cand); OPT.evals++;
+      setHud('Menguji perbaikan geometri…', 12 + OPT.evals * 4, r);
+      await optSleep(55);
+      if (r.ok) { cur = cand; best = r; fixed = true; }
+    }
+    if (!fixed) {
+      for (const key of ['mDn', 'mUp']) {
+        for (let v = cur[key] + 0.25; v <= 4.5; v += 0.25) {
+          const cand = optClone(cur); cand[key] = +v.toFixed(2);
+          const r = optEval(cand); OPT.evals++;
+          setHud('Menguji perbaikan geometri…', 12 + OPT.evals * 4, r);
+          await optSleep(50);
+          if (r.ok) { cur = cand; best = r; break; }
+        }
+      }
+    }
+  }
+
+  const tryVar = async (key, vals, label) => {
+    for (const v of vals) {
+      if (v < 0.15) break;
+      if (key === 'crestW' && v < 8) break;
+      if (key === 'benchW' && v < 2) break;
+      const cand = optClone(cur); cand[key] = v;
+      setHud(label + ' ' + fmt(v, 2), 14 + OPT.evals * 4.5, null);
+      const r = optEval(cand); OPT.evals++;
+      setHud(label + ' ' + fmt(v, 2), 14 + OPT.evals * 4.5, r);
+      await optSleep(55);
+      if (r.ok && r.vol < best.vol - 1) { cur = cand; best = r; }
+      else if (!r.ok) break;
+    }
+  };
+
+  const dnVals = []; for (let v = cur.mDn - 0.25; v >= 1.6; v -= 0.25) dnVals.push(+v.toFixed(2));
+  await tryVar('mDn', dnVals, 'Menguji lereng hilir 1 :');
+  const upVals = []; for (let v = cur.mUp - 0.25; v >= 1.7; v -= 0.25) upVals.push(+v.toFixed(2));
+  await tryVar('mUp', upVals, 'Menguji lereng hulu 1 :');
+  if (cur.nBench > 0) await tryVar('benchW', [cur.benchW - 2, cur.benchW - 4], 'Menguji lebar berm');
+  await tryVar('nBench', [Math.max(0, cur.nBench - 1)], 'Menguji jumlah berm');
+  await tryVar('crestW', [cur.crestW - 2, cur.crestW - 4], 'Menguji lebar puncak');
+  await tryVar('coreTopW', [cur.coreTopW - 1, cur.coreTopW - 2], 'Menguji lebar inti');
+  await tryVar('coreSlope', [+(cur.coreSlope - 0.05).toFixed(2), +(cur.coreSlope - 0.10).toFixed(2)], 'Menguji kemiringan inti');
+
+  setHud('Menyusun metrik, risalah, dan kesimpulan…', 97, best);
+  await optSleep(420);
+  setHud('Selesai · volume ' + optOV(base.vol) + ' → ' + optOV(best.vol) + ' juta m³', 100, best);
+  await optSleep(850);
+  if (btn) btn.classList.remove('on');
+  if (hud) { hud.classList.remove('on'); hud.classList.remove('opt'); }
+  if (scan) { scan.classList.remove('on'); scan.classList.remove('opt'); }
+  if (lq) lq.textContent = 'q';
+  OPT.best = best;
+  optShow(base, best);
+  OPT.busy = false;
+}
+
+/* ---------------- tampilan hasil ---------------- */
+function optShow(base, best) {
+  const save = 100 * (1 - best.vol / base.vol);
+  const H = best.st.ELc - best.st.ELf;
+  const gb = base.res.all[base.govKey], gs = best.res.all[best.govKey];
+  const badge = $('optBadge');
+  if (badge) {
+    badge.textContent = best.status;
+    badge.className = 'badge ' + (best.status === 'AMAN' ? 'b-em' : best.status === 'MARGINAL' ? 'b-am' : 'b-rs');
+  }
+  const t = $('optTitle');
+  if (t) t.textContent = 'Volume ' + optOV(base.vol) + ' → ' + optOV(best.vol) + ' juta m³';
+
+  const met = [
+    ['Volume tubuh', optOV(best.vol) + ' juta m³', 'awal ' + optOV(base.vol) + ' · ' + (save >= 0 ? '−' : '+') + fmt(Math.abs(save), 1) + '%'],
+    ['FK minimum', fmt(best.F, 2), SCEN[best.govKey].short + ' · kriteria ' + fmt(best.crit, 2)],
+    ['FS piping', fmt(best.fs, 2), 'batas ≥ ' + fmt(best.st.fsMin, 2)],
+    ['Freeboard', fmt(best.fbVal, 2) + ' m', 'batas ≥ 1,00 m'],
+    ['Status', best.status, OPT.evals + ' kandidat diuji'],
+    ['Tinggi / panjang', fmt(H, 1) + ' m / ' + fmt0(best.st.damLen) + ' m', 'elevasi puncak ' + fmt(best.st.ELc, 2)]
+  ];
+  const mEl = $('optMetrics');
+  if (mEl) mEl.innerHTML = met.map(m => `<div class="optMetric"><span>${m[0]}</span><b>${m[1]}</b><i>${m[2]}</i></div>`).join('');
+
+  const rows = [
+    ['Lereng hulu (1 : m)', fmt(base.st.mUp, 2), fmt(best.st.mUp, 2), optDelta(best.st.mUp - base.st.mUp, 2)],
+    ['Lereng hilir (1 : m)', fmt(base.st.mDn, 2), fmt(best.st.mDn, 2), optDelta(best.st.mDn - base.st.mDn, 2)],
+    ['Lebar puncak (m)', fmt(base.st.crestW, 1), fmt(best.st.crestW, 1), optDelta(best.st.crestW - base.st.crestW, 1)],
+    ['Jumlah berm', fmt0(base.st.nBench), fmt0(best.st.nBench), optDelta(best.st.nBench - base.st.nBench, 0)],
+    ['Lebar berm (m)', fmt(base.st.benchW, 1), fmt(best.st.benchW, 1), optDelta(best.st.benchW - base.st.benchW, 1)],
+    ['Lebar inti atas (m)', fmt(base.st.coreTopW, 1), fmt(best.st.coreTopW, 1), optDelta(best.st.coreTopW - base.st.coreTopW, 1)],
+    ['Kemiringan inti (1 : m)', fmt(base.st.coreSlope, 2), fmt(best.st.coreSlope, 2), optDelta(best.st.coreSlope - base.st.coreSlope, 2)],
+    ['Volume tubuh (juta m³)', optOV(base.vol), optOV(best.vol), (save >= 0 ? '−' : '+') + fmt(Math.abs(save), 1) + '%'],
+    ['FK minimum', fmt(base.F, 2) + ' (' + SCEN[base.govKey].short + ')', fmt(best.F, 2) + ' (' + SCEN[best.govKey].short + ')', fmt(best.F - base.F, 2)],
+    ['FS piping', fmt(base.fs, 2), fmt(best.fs, 2), optDelta(best.fs - base.fs, 2)],
+    ['Freeboard (m)', fmt(base.fbVal, 2), fmt(best.fbVal, 2), optDelta(best.fbVal - base.fbVal, 2)],
+    ['Status', base.status, best.status, best.status === base.status ? 'tetap' : 'berubah']
+  ];
+  const tEl = $('optTable');
+  if (tEl) tEl.innerHTML = `<table class="optTbl"><thead><tr><th>Parameter</th><th>Awal</th><th>Optimal</th><th>Perubahan</th></tr></thead><tbody>${
+    rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[0] === 'Status' ? 'good' : ''}">${r[2]}</td><td>${r[3]}</td></tr>`).join('')
+  }</tbody></table>`;
+
+  const binds = [];
+  if (best.minR < 1.05) binds.push('stabilitas lereng (rasio FK ' + fmt(best.minR, 2) + ' terhadap kriteria)');
+  if (best.fs < best.st.fsMin * 1.06) binds.push('gradien keluar (FS piping ' + fmt(best.fs, 2) + ')');
+  if (best.fbVal < 1.25) binds.push('freeboard efektif ' + fmt(best.fbVal, 2) + ' m');
+
+  const ris = [
+    `Optimasi dilakukan pada penampang bendungan urugan setinggi ${fmt(H, 1)} m dan panjang ${fmt0(best.st.damLen)} m. Desain awal memiliki volume tubuh ${optOV(base.vol)} juta m³, faktor keamanan minimum ${fmt(base.F, 2)} pada skenario ${SCEN[base.govKey].label}, FS piping ${fmt(base.fs, 2)}, dan freeboard ${fmt(base.fbVal, 2)} m dengan status ${base.status}. Tujuan optimasi adalah memperkecil volume tubuh bendungan tanpa menurunkan tingkat keamanan di bawah kriteria.`,
+    `Batasan yang dipakai adalah lima skenario stabilitas (rembesan tunak hilir, muka air normal hulu, penurunan cepat, akhir konstruksi, dan gempa pseudo-statik) dengan FK ≥ kriteria masing-masing, FS piping ≥ ${fmt(best.st.fsMin, 2)}, serta freeboard ≥ 1,00 m. Variabel yang divariasikan adalah kemiringan lereng hulu dan hilir, lebar puncak, jumlah dan lebar berm, serta dimensi inti. Sebanyak ${OPT.evals} kandidat dihitung penuh dengan mesin Bishop, Fellenius, dan Janbu, kemudian kandidat dengan volume terkecil yang masih memenuhi semua batasan dipilih.`,
+    `Hasil optimasi mengubah lereng hulu dari 1 : ${fmt(base.st.mUp, 2)} menjadi 1 : ${fmt(best.st.mUp, 2)} dan lereng hilir dari 1 : ${fmt(base.st.mDn, 2)} menjadi 1 : ${fmt(best.st.mDn, 2)}. Lebar puncak ${fmt(best.st.crestW, 1)} m, ${fmt0(best.st.nBench)} berm selebar ${fmt(best.st.benchW, 1)} m, inti selebar ${fmt(best.st.coreTopW, 1)} m dengan kemiringan 1 : ${fmt(best.st.coreSlope, 2)}. Volume tubuh turun menjadi ${optOV(best.vol)} juta m³ atau berkurang ${fmt(Math.abs(save), 1)}% (${fmt(Math.abs(base.vol - best.vol) / 1e3, 0)} ribu m³). FK minimum menjadi ${fmt(best.F, 2)} pada ${SCEN[best.govKey].short}, FS piping ${fmt(best.fs, 2)}, dan freeboard ${fmt(best.fbVal, 2)} m.`,
+    `Faktor yang mengikat desain optimal adalah ${binds.length ? binds.join(', ') : 'kombinasi volume dan stabilitas'}. Karena itu, penajaman geometri lebih lanjut tidak lagi memberi penghematan berarti tanpa melanggar batasan. Angka ini berasal dari model limit equilibrium 2D dengan parameter material yang sedang aktif; verifikasi detail dengan metode Spencer atau Morgenstern-Price, uji geser langsung, dan penyesuaian muka air banjir tetap diperlukan sebelum gambar konstruksi dikunci.`
+  ];
+  const rEl = $('optRisalah');
+  if (rEl) rEl.innerHTML = ris.map(p => `<p>${p}</p>`).join('');
+
+  const saran = [
+    `<b>P1 · Adopsi dan verifikasi.</b> Gunakan geometri hasil optimasi (hulu 1 : ${fmt(best.st.mUp, 2)}, hilir 1 : ${fmt(best.st.mDn, 2)}, puncak ${fmt(best.st.crestW, 1)} m) sebagai desain kerja, lalu verifikasi dengan analisis Spencer atau Morgenstern-Price dan parameter hasil uji laboratorium.`,
+    `<b>P2 · Pertahankan kendali rembesan.</b> FS piping ${fmt(best.fs, 2)} masih di atas batas ${fmt(best.st.fsMin, 2)}, tetapi margin menyusut. Jaga ketebalan filter halus ${fmt(best.st.fF, 1)} m, filter kasar ${fmt(best.st.fC, 1)} m, dan drainase kaki; jangan mengurangi lebar berm tanpa menghitung ulang gradien keluar.`,
+    `<b>P3 · Dokumen dan pemantauan.</b> Perbarui gambar, BoQ, dan volume galian/timbunan; pasang piezometer dan patok penurunan pada puncak serta kaki hilir, dengan ambang muka air dan deformasi yang disepakati.`,
+    `<b>P4 · Konstruksi.</b> Pertahankan kepadatan lapis demi lapis pada inti, kadar air mendekati optimum, dan perlindungan lereng terhadap erosi serta hujan ekstrem selama masa konstruksi.`
+  ];
+  const sEl = $('optSaran');
+  if (sEl) sEl.innerHTML = `<ul>${saran.map(x => `<li>${x}</li>`).join('')}</ul>`;
+
+  const kon = `<p>Desain hasil optimasi ${best.status === 'AMAN' ? 'memenuhi seluruh kriteria yang ditinjau' : 'belum sepenuhnya memenuhi kriteria'} dengan volume ${optOV(best.vol)} juta m³, ${save >= 0 ? 'lebih kecil' : 'lebih besar'} ${fmt(Math.abs(save), 1)}% dari desain awal, FK minimum ${fmt(best.F, 2)}, FS piping ${fmt(best.fs, 2)}, dan freeboard ${fmt(best.fbVal, 2)} m. Geometri ini dapat dipakai sebagai desain ideal tahap perencanaan, dengan catatan verifikasi detail dan pengendalian mutu pelaksanaan tetap dilakukan.</p>`;
+  const kEl = $('optKesimpulan');
+  if (kEl) kEl.innerHTML = kon;
+
+  const m = $('optModal');
+  if (m) { m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); }
+}
+
+function optDelta(d, dec) {
+  if (Math.abs(d) < Math.pow(10, -dec) / 2) return 'tetap';
+  return (d > 0 ? '+' : '−') + fmt(Math.abs(d), dec);
+}
+
+function optClose() {
+  const m = $('optModal'); if (!m) return;
+  m.classList.remove('on'); m.setAttribute('aria-hidden', 'true');
+}
+
+function optApply() {
+  const b = OPT.best; if (!b) return;
+  ['mUp', 'mDn', 'nBench', 'benchW', 'crestW', 'coreTopW', 'coreSlope', 'fF', 'fC'].forEach(k => { S[k] = b.st[k]; });
+  syncUI(); recalc();
+  const hs = $('hStatus');
+  if (hs) hs.textContent = 'DESAIN OPTIMAL DITERAPKAN · volume ' + optOV(b.vol) + ' juta m³';
+  optClose();
+}
+
+function optWord() {
+  const b = OPT.best, base = OPT.base;
+  if (!b || !base) return;
+  const save = 100 * (1 - b.vol / base.vol);
+  const rows = [
+    ['Lereng hulu (1:m)', fmt(base.st.mUp, 2), fmt(b.st.mUp, 2)],
+    ['Lereng hilir (1:m)', fmt(base.st.mDn, 2), fmt(b.st.mDn, 2)],
+    ['Lebar puncak (m)', fmt(base.st.crestW, 1), fmt(b.st.crestW, 1)],
+    ['Jumlah berm', fmt0(base.st.nBench), fmt0(b.st.nBench)],
+    ['Lebar berm (m)', fmt(base.st.benchW, 1), fmt(b.st.benchW, 1)],
+    ['Lebar inti atas (m)', fmt(base.st.coreTopW, 1), fmt(b.st.coreTopW, 1)],
+    ['Kemiringan inti (1:m)', fmt(base.st.coreSlope, 2), fmt(b.st.coreSlope, 2)],
+    ['Volume (juta m³)', optOV(base.vol), optOV(b.vol)],
+    ['FK minimum', fmt(base.F, 2), fmt(b.F, 2)],
+    ['FS piping', fmt(base.fs, 2), fmt(b.fs, 2)],
+    ['Freeboard (m)', fmt(base.fbVal, 2), fmt(b.fbVal, 2)],
+    ['Status', base.status, b.status]
+  ];
+  const body = `<h1>Laporan Optimasi Geometri Bendungan Urugan</h1>
+    <p><b>${S.project}</b> · STA 0+${fmt0(S.damLen)} · ${fmt(b.st.ELc - b.st.ELf, 1)} m</p>
+    <p>Volume awal ${optOV(base.vol)} juta m³, volume optimal ${optOV(b.vol)} juta m³, penghematan ${fmt(Math.abs(save), 1)}%. FK minimum ${fmt(b.F, 2)} pada ${SCEN[b.govKey].short}, FS piping ${fmt(b.fs, 2)}, freeboard ${fmt(b.fbVal, 2)} m, status ${b.status}.</p>
+    <h2>Metrik desain</h2>
+    <table border="1" cellspacing="0" cellpadding="4"><tr><th>Parameter</th><th>Awal</th><th>Optimal</th></tr>${
+      rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+    <h2>Risalah teknis</h2>${$('optRisalah').innerHTML}
+    <h2>Saran teknis</h2>${$('optSaran').innerHTML}
+    <h2>Kesimpulan</h2>${$('optKesimpulan').innerHTML}`;
+  if (typeof wordDoc === 'function') wordDoc('Optimasi_Geometri_Bendungan', body);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const m = $('optModal'); if (m && m.classList.contains('on')) optClose();
+});
 </script>
 </body>
 </html>
