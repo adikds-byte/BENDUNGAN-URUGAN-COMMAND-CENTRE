@@ -873,6 +873,7 @@ html:not(.dark) .benchEdRow{color:#475569}
         <button class="btn btn-s" onclick="zAdj(-0.2)" title="Zoom keluar"><i class="fa-solid fa-minus"></i></button>
         <button class="btn btn-s" onclick="zReset()" id="zLbl">100%</button>
         <button class="btn btn-s" onclick="zAdj(0.2)" title="Zoom masuk"><i class="fa-solid fa-plus"></i></button>
+        <button class="btn btn-s on" id="geditBtn" onclick="geditToggle()" title="Edit geometri: tarik titik pada gambar"><i class="fa-solid fa-up-down-left-right"></i></button>
         <button class="btn btn-s" onclick="toggleSlices()" id="btnSlices"><i class="fa-solid fa-chart-simple"></i> Irisan</button>
         <button class="btn btn-s" onclick="toggleFlow()" id="btnFlow"><i class="fa-solid fa-wind"></i> Flow net</button>
         <button class="btn btn-s" onclick="toggleLabels()" id="btnLabels"><i class="fa-solid fa-tag"></i> Label</button>
@@ -2396,7 +2397,7 @@ function syncLabels() {
   if (be && typeof benchElevStr === 'function') {
     const d = S.nBench ? benchElevStr(S.benchDElev, S.nBench) : '\u2014';
     const u = S.nBenchU ? benchElevStr(S.benchUElev, S.nBenchU) : '\u2014';
-    be.innerHTML = 'Hilir: <b>' + d + '</b> \u00b7 Hulu: <b>' + u + '</b> m \u00b7 klik label <b>EL</b> di gambar untuk ubah.';
+    be.innerHTML = 'Hilir: <b>' + d + '</b> \u00b7 Hulu: <b>' + u + '</b> m \u00b7 tarik titik atau klik label <b>EL</b> di gambar untuk ubah.';
   }
   L('lblNWL', fmt(S.ELnwl, 1) + ' m'); L('lblFld', fmt(S.ELfld, 1) + ' m');
   L('lblTW', fmt(S.ELtw, 1) + ' m'); L('lblDD', fmt(S.ELdd, 1) + ' m');
@@ -3241,6 +3242,7 @@ function paintMain() {
   if (typeof drawImportRef === 'function') drawImportRef(ctx, f);
   drawZoneLabels(ctx, f, GEO);
   if (typeof drawBenchLabels === 'function') drawBenchLabels(ctx, f, GEO);
+  if (typeof drawGeomHandles === 'function') drawGeomHandles(ctx, f, GEO);
   drawFkPanel(ctx, f, gov);
   // judul
   ctx.save();
@@ -3414,6 +3416,16 @@ function initCanvasInteract() {
   };
   cv.addEventListener('mousemove', (e) => {
     const p = toCv(e);
+    const gh = (typeof geomHandleAt === 'function') ? geomHandleAt(p) : null;
+    if (gh) {
+      const tip = $('tip');
+      tip.innerHTML = '<span class="tt">Edit geometri</span>' + gh.tip + '<br><b>tarik untuk mengubah</b>';
+      tip.style.display = 'block';
+      tip.style.left = Math.min(window.innerWidth - 240, e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY - 10) + 'px';
+      cv.style.cursor = 'grab';
+      return;
+    }
     const hit = HITS.find(h => p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h);
     const tip = $('tip');
     if (hit) {
@@ -3432,6 +3444,7 @@ function initCanvasInteract() {
   });
   cv.addEventListener('mouseleave', () => { $('tip').style.display = 'none'; });
   cv.addEventListener('click', (e) => {
+    if (typeof GEDIT !== 'undefined' && GEDIT.moved) { GEDIT.moved = false; return; }
     const p = toCv(e);
     const hit = HITS.find(h => p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h);
     if (hit && hit.benchSide !== undefined && typeof openBenchEd === 'function') openBenchEd(hit.benchSide, hit.benchIdx);
@@ -3446,8 +3459,16 @@ function initCanvasInteract() {
   }, { passive: false });
   // pan
   let drag = null;
-  cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, px: PANX, py: PANY }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointerdown', (e) => {
+    const p = toCv(e);
+    const gh = (typeof geomHandleAt === 'function') ? geomHandleAt(p) : null;
+    if (gh) { geomDragStart(gh, p, cv); cv.setPointerCapture(e.pointerId); return; }
+    drag = { x: e.clientX, y: e.clientY, px: PANX, py: PANY };
+    cv.setPointerCapture(e.pointerId);
+    cv.style.cursor = 'grabbing';
+  });
   cv.addEventListener('pointermove', (e) => {
+    if (typeof GEDIT !== 'undefined' && GEDIT.drag) { geomDragMove(toCv(e)); return; }
     if (!drag) return;
     const r = cv.getBoundingClientRect();
     const k = cv.width / r.width;
@@ -3455,7 +3476,11 @@ function initCanvasInteract() {
     PANY = drag.py + (e.clientY - drag.y) * k;
     paintMain();
   });
-  cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
+  cv.addEventListener('pointerup', () => {
+    if (typeof GEDIT !== 'undefined' && GEDIT.drag) geomDragEnd();
+    drag = null;
+    cv.style.cursor = 'grab';
+  });
   // pinch
   let pinch = null;
   cv.addEventListener('touchmove', (e) => {
@@ -6234,6 +6259,131 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const m = $('impModal'); if (m && m.classList.contains('on')) impClose(); }
 });
 impRestore();
+/* ============================================================
+   EDIT GEOMETRI DI GAMBAR · tarik titik (drag)
+   ============================================================ */
+const GEDIT = { on: true, drag: null, moved: false };
+let GHITS = [];
+
+function geditToggle() {
+  GEDIT.on = !GEDIT.on;
+  const b = $('geditBtn');
+  if (b) b.classList.toggle('on', GEDIT.on);
+  paintMain();
+  const hs = $('hStatus');
+  if (hs) hs.textContent = GEDIT.on ? 'EDIT GEOMETRI AKTIF · tarik titik pada gambar' : 'EDIT GEOMETRI NONAKTIF';
+}
+
+function drawGeomHandles(ctx, f, geo) {
+  GHITS = [];
+  if (!GEDIT.on || !geo) return;
+  const H = geo.H;
+  const add = (id, x, y, tip) => {
+    const px = f.X(x), py = f.Y(y);
+    if (px < 5 || px > f.W - 5 || py < 5 || py > f.Hc - 5) return;
+    GHITS.push({ id, x: px - 7, y: py - 7, w: 14, h: 14, tip });
+    const on = GEDIT.drag && GEDIT.drag.id === id;
+    ctx.save();
+    ctx.fillStyle = 'rgba(2,10,22,.92)';
+    ctx.strokeStyle = on ? '#fbbf24' : '#67e8f9';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.rect(px - 4.5, py - 4.5, 9, 9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = on ? '#fbbf24' : '#a5f3fc';
+    ctx.fillRect(px - 1.7, py - 1.7, 3.4, 3.4);
+    ctx.restore();
+  };
+  add('crestL', geo.xcu, H, 'Puncak kiri · geser X untuk lereng hulu, Y untuk elevasi puncak');
+  add('crestR', geo.xcd, H, 'Puncak kanan · geser X untuk lebar puncak, Y untuk elevasi puncak');
+  add('toeD', geo.toeX, 0, 'Kaki hilir · geser X untuk lereng hilir');
+  add('toeU', 0, 0, 'Kaki hulu · geser Y untuk elevasi dasar');
+  (geo.benches || []).forEach((b, i) => add('db' + i, b.x1, b.y, 'Berm hilir ' + (i + 1) + ' · geser X lebar, Y elevasi'));
+  (geo.upBenches || []).forEach((b, i) => add('ub' + i, b.x0, b.y, 'Berm hulu ' + (i + 1) + ' · geser X lebar, Y elevasi'));
+}
+
+function geomHandleAt(p) {
+  if (!GEDIT.on || !GHITS.length) return null;
+  let best = null, bd = 16;
+  for (const h of GHITS) {
+    const d = Math.hypot(p.x - (h.x + h.w / 2), p.y - (h.y + h.h / 2));
+    if (d < bd) { bd = d; best = h; }
+  }
+  return best;
+}
+
+function geomDragStart(h, p, cv) {
+  const f = frameOf(cv, GEO, ZOOM, PANX, PANY);
+  GEDIT.drag = { id: h.id, px: p.x, py: p.y, s: f.s, sy: f.sy, start: JSON.parse(JSON.stringify(S)),
+    benchEls: (GEO.benches || []).map(b => b.el), benchUEls: (GEO.upBenches || []).map(b => b.el) };
+  GEDIT.moved = false;
+  cv.style.cursor = 'grabbing';
+  const tip = $('tip'); if (tip) tip.style.display = 'none';
+}
+
+function geomDragMove(p) {
+  const d = GEDIT.drag;
+  if (!d || !GEO) return;
+  const dx = (p.x - d.px) / d.s;
+  const dy = -(p.y - d.py) / d.sy;
+  const st = d.start;
+  const H0 = Math.max(3, st.ELc - st.ELf);
+  S.mUp = st.mUp; S.mDn = st.mDn; S.crestW = st.crestW;
+  S.ELc = st.ELc; S.ELf = st.ELf;
+  S.benchW = st.benchW; S.benchWU = st.benchWU;
+  S.nBench = st.nBench; S.nBenchU = st.nBenchU;
+  S.benchDElev = (st.benchDElev || []).slice();
+  S.benchUElev = (st.benchUElev || []).slice();
+
+  const topLimit = Math.max(st.ELf + 3, st.ELnwl + 0.5, st.ELfld + 0.5);
+
+  if (d.id === 'crestL') {
+    S.mUp = clamp((st.mUp * H0 + dx) / H0, 1.5, 5);
+    if (Math.abs(dy) > 0.02) S.ELc = clamp(st.ELc + dy, topLimit, st.ELf + 60);
+  } else if (d.id === 'crestR') {
+    S.crestW = clamp(st.crestW + dx, 6, 24);
+    if (Math.abs(dy) > 0.02) S.ELc = clamp(st.ELc + dy, topLimit, st.ELf + 60);
+  } else if (d.id === 'toeD') {
+    S.mDn = clamp((st.mDn * H0 + dx) / H0, 1.5, 5);
+  } else if (d.id === 'toeU') {
+    if (Math.abs(dy) > 0.02) S.ELf = clamp(st.ELf + dy, st.ELc - 60, Math.min(st.ELc - 3, st.ELnwl - 2, st.ELfld - 2));
+  } else if (d.id[0] === 'd') {
+    const i = +d.id.slice(2);
+    S.benchW = clamp(st.benchW + dx, 0, 16);
+    const els = (st.benchDElev && st.benchDElev.length ? st.benchDElev.slice() : (d.benchEls || []).slice()).sort((a, b) => b - a);
+    if (els[i] !== undefined && Math.abs(dy) > 0.05) {
+      const hi = i > 0 ? els[i - 1] - 1.5 : st.ELc - 1.5;
+      const lo = i < els.length - 1 ? els[i + 1] + 1.5 : st.ELf + 1.5;
+      els[i] = clamp(els[i] + dy, lo, hi);
+      S.benchDElev = els;
+    }
+  } else if (d.id[0] === 'u') {
+    const i = +d.id.slice(2);
+    S.benchWU = clamp(st.benchWU - dx, 0, 12);
+    const els = (st.benchUElev && st.benchUElev.length ? st.benchUElev.slice() : (d.benchUEls || []).slice()).sort((a, b) => b - a);
+    if (els[i] !== undefined && Math.abs(dy) > 0.05) {
+      const hi = i > 0 ? els[i - 1] - 1.5 : st.ELc - 1.5;
+      const lo = i < els.length - 1 ? els[i + 1] + 1.5 : st.ELf + 1.5;
+      els[i] = clamp(els[i] + dy, lo, hi);
+      S.benchUElev = els;
+    }
+  }
+
+  if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) GEDIT.moved = true;
+  GEO = buildDam(S);
+  paintMain();
+}
+
+function geomDragEnd() {
+  const d = GEDIT.drag;
+  GEDIT.drag = null;
+  const cv = $('cvMain');
+  if (cv) cv.style.cursor = 'grab';
+  if (!d || !GEDIT.moved) { paintMain(); return; }
+  recalc();
+  if (typeof syncLabels === 'function') syncLabels();
+  if (typeof syncGeomForm === 'function') syncGeomForm();
+  const hs = $('hStatus');
+  if (hs) hs.textContent = 'GEOMETRI DIUBAH · tarik titik lain atau klik label EL untuk elevasi';
+}
 /* ============================================================
    BERM HULU · elevasi dapat diedit langsung di gambar
    ============================================================ */
