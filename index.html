@@ -224,6 +224,9 @@ html:not(.dark) .fpLog{color:#334155}
 
 
 
+#resetBtn{color:#fca5a5;border-color:rgba(248,113,113,.45)}
+#resetBtn:hover{background:rgba(127,29,29,.55);color:#fecaca;border-color:#f87171}
+
 /* ---------- EDITOR BERM HULU ---------- */
 .benchEd{position:fixed;z-index:125;display:none;width:198px;background:rgba(4,15,28,.97);border:1.3px solid rgba(251,191,36,.55);border-radius:11px;padding:9px;box-shadow:0 14px 40px rgba(0,0,0,.65);backdrop-filter:blur(10px)}
 .benchEd.on{display:block;animation:fpIn .18s ease}
@@ -874,6 +877,7 @@ html:not(.dark) .benchEdRow{color:#475569}
         <button class="btn btn-s" onclick="zReset()" id="zLbl">100%</button>
         <button class="btn btn-s" onclick="zAdj(0.2)" title="Zoom masuk"><i class="fa-solid fa-plus"></i></button>
         <button class="btn btn-s on" id="geditBtn" onclick="geditToggle()" title="Edit geometri: tarik titik pada gambar"><i class="fa-solid fa-up-down-left-right"></i></button>
+        <button class="btn btn-s" id="resetBtn" onclick="resetGeom()" title="Reset geometri dan hapus gambar impor"><i class="fa-solid fa-rotate-left"></i></button>
         <button class="btn btn-s" onclick="toggleSlices()" id="btnSlices"><i class="fa-solid fa-chart-simple"></i> Irisan</button>
         <button class="btn btn-s" onclick="toggleFlow()" id="btnFlow"><i class="fa-solid fa-wind"></i> Flow net</button>
         <button class="btn btn-s" onclick="toggleLabels()" id="btnLabels"><i class="fa-solid fa-tag"></i> Label</button>
@@ -6383,6 +6387,45 @@ function geomDragEnd() {
   if (typeof syncGeomForm === 'function') syncGeomForm();
   const hs = $('hStatus');
   if (hs) hs.textContent = 'GEOMETRI DIUBAH · tarik titik lain atau klik label EL untuk elevasi';
+}
+/* ============================================================
+   RESET GEOMETRI & GAMBAR IMPOR
+   ============================================================ */
+const S_DEFAULT = JSON.parse(JSON.stringify(S));
+
+function resetGeom() {
+  if (!confirm('Reset geometri ke desain awal dan hapus gambar impor?')) return;
+
+  const keepProject = S.project;
+  const keepMats = JSON.parse(JSON.stringify(S.mats || {}));
+
+  Object.keys(S).forEach(k => { delete S[k]; });
+  Object.assign(S, JSON.parse(JSON.stringify(S_DEFAULT)));
+  if (keepProject) S.project = keepProject;
+  if (keepMats && Object.keys(keepMats).length) S.mats = keepMats;
+
+  if (typeof IMP !== 'undefined') {
+    IMP.mode = null; IMP.name = ''; IMP.src = ''; IMP.ents = null; IMP.img = null;
+    IMP.dataUrl = ''; IMP.bbox = null; IMP.visible = false;
+    try { localStorage.removeItem('dam_imp_ref'); } catch (e) {}
+    if (typeof impBadge === 'function') impBadge();
+    if (typeof impUpdateInfo === 'function') impUpdateInfo();
+    if (typeof impPreview === 'function') impPreview();
+  }
+  if (typeof benchEdClose === 'function') benchEdClose();
+  if (typeof GEDIT !== 'undefined') { GEDIT.drag = null; GEDIT.moved = false; }
+
+  ZOOM = 1; PANX = 0; PANY = 0;
+  const zl = $('zLbl'); if (zl) zl.textContent = '100%';
+
+  syncUI();
+  if (typeof syncLabels === 'function') syncLabels();
+  if (typeof syncGeomForm === 'function') syncGeomForm();
+  recalc();
+  paintMain();
+
+  const hs = $('hStatus');
+  if (hs) hs.textContent = 'GEOMETRI DIRESET · desain awal dipulihkan';
 }
 /* ============================================================
    BERM HULU · elevasi dapat diedit langsung di gambar
