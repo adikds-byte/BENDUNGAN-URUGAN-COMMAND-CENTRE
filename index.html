@@ -227,6 +227,51 @@ html:not(.dark) .fpLog{color:#334155}
 #resetBtn{color:#fca5a5;border-color:rgba(248,113,113,.45)}
 #resetBtn:hover{background:rgba(127,29,29,.55);color:#fecaca;border-color:#f87171}
 
+
+/* ---------- CHATBOT AI · KARTU JAWABAN ---------- */
+.ai-card{position:relative;margin:7px 0;border-radius:14px;padding:1.4px;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c1));background-size:220% 220%;animation:aiFlow 9s linear infinite;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ai-in{background:linear-gradient(180deg,rgba(4,15,28,.97),rgba(2,10,20,.98));border-radius:12.6px;padding:10px 11px;color:#e2e8f0}
+.ai-head{display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.ai-badge{font-family:'JetBrains Mono',monospace;font-size:7.6px;font-weight:800;letter-spacing:.1em;color:#04121e;background:linear-gradient(135deg,var(--c1),var(--c2));padding:3px 8px;border-radius:99px}
+.ai-live{font-family:'JetBrains Mono',monospace;font-size:6.8px;font-weight:700;letter-spacing:.08em;color:var(--c1);border:1px solid rgba(148,163,184,.3);border-radius:99px;padding:2px 6px}
+.ai-title{font-family:'Orbitron',sans-serif;font-size:12.5px;font-weight:800;color:#f0fdfa;margin:2px 0 6px;line-height:1.25}
+.ai-sec{margin-top:7px;animation:aiUp .4s ease both;animation-delay:var(--d,0s)}
+.ai-k{font-family:'JetBrains Mono',monospace;font-size:7.2px;font-weight:800;letter-spacing:.14em;color:var(--c1);margin-bottom:3px}
+.ai-lead{font-size:10px;line-height:1.55;color:#cbd5e1}
+.ai-scroll{max-height:190px;overflow:auto;font-size:9.6px;line-height:1.55;color:#cbd5e1;padding-right:4px}
+.ai-scroll p{margin:0 0 5px}
+.ai-scroll ul,.ai-ul{margin:4px 0 4px 14px;font-size:9.4px;line-height:1.5}
+.ai-ul li{margin-bottom:2px}
+.ai-visual{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ai-vbox{position:relative;border:1px solid rgba(51,65,85,.8);border-radius:8px;overflow:hidden;background:#020a15;min-height:84px;display:flex;align-items:center;justify-content:center}
+.ai-vbox img{width:100%;height:112px;object-fit:cover;display:block}
+.ai-vtag{position:absolute;left:4px;bottom:4px;font-family:'JetBrains Mono',monospace;font-size:5.8px;font-weight:700;color:#a5f3fc;background:rgba(2,10,22,.85);padding:2px 5px;border-radius:4px;letter-spacing:.05em}
+.ai-vbox-svg{padding:4px}
+.ai-vbox-svg svg{width:100%;height:auto;max-height:112px}
+.ai-saran-in{font-size:9.4px;line-height:1.55;color:#d1fae5;border-left:2px solid var(--c1);padding-left:6px}
+.ai-kes-in{font-size:9.4px;line-height:1.55;color:#fef3c7;background:rgba(120,53,15,.18);border:1px solid rgba(251,191,36,.25);border-radius:7px;padding:5px 7px}
+.ai-acts{display:flex;gap:5px;margin-top:8px}
+.ai-act{flex:1;font-family:'JetBrains Mono',monospace;font-size:7.4px;font-weight:700;padding:5px 4px;border-radius:6px;border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.7);color:#a7f3d0;cursor:pointer}
+.ai-act:hover{border-color:var(--c1);color:#f0fdfa}
+.ai-src{display:flex;flex-wrap:wrap;gap:4px}
+.ai-src a{font-family:'JetBrains Mono',monospace;font-size:7.2px;font-weight:600;color:#7dd3fc;border:1px solid rgba(56,189,248,.3);border-radius:5px;padding:3px 6px;text-decoration:none;background:rgba(2,12,24,.6)}
+.ai-src a:hover{border-color:#38bdf8;color:#e0f2fe}
+.ai-note{font-size:8.2px;color:#64748b;font-style:italic}
+.ai-typing{display:flex;gap:4px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:8px;color:#67e8f9;padding:5px 2px}
+.ai-typing .mbot-dot{width:4px;height:4px;border-radius:50%;background:#22d3ee;animation:aiDot 1s infinite}
+.ai-typing .mbot-dot:nth-child(2){animation-delay:.15s}
+.ai-typing .mbot-dot:nth-child(3){animation-delay:.3s}
+.ai-card .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.ai-card .link-src{display:block;text-align:center;font-family:'JetBrains Mono',monospace;font-size:6.8px;font-weight:700;letter-spacing:.02em;padding:4px 3px;border:1px solid;border-radius:5px;text-decoration:none;line-height:1.2}
+.ai-card .link-src:hover{filter:brightness(1.25)}
+#fcLog .ai-card .grid{grid-template-columns:1fr 1fr}
+@keyframes aiFlow{to{background-position:220% 0}}
+@keyframes aiUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes aiDot{0%,100%{opacity:.3}50%{opacity:1}}
+#fcLog .ai-visual{grid-template-columns:1fr}
+#fcLog .ai-title{font-size:11px}
+#fcLog .ai-scroll{max-height:150px}
+
 /* ---------- EDITOR BERM HULU ---------- */
 .benchEd{position:fixed;z-index:125;display:none;width:198px;background:rgba(4,15,28,.97);border:1.3px solid rgba(251,191,36,.55);border-radius:11px;padding:9px;box-shadow:0 14px 40px rgba(0,0,0,.65);backdrop-filter:blur(10px)}
 .benchEd.on{display:block;animation:fpIn .18s ease}
@@ -6427,6 +6472,492 @@ function resetGeom() {
   const hs = $('hStatus');
   if (hs) hs.textContent = 'GEOMETRI DIRESET · desain awal dipulihkan';
 }
+
+/* =========================================================================
+   JARVIS AI · MESIN JAWABAN SERBA BISA (v1.6)
+   Alur: deteksi maksud -> hitung/analisis lokal -> Wikipedia ID/EN (live)
+   Setiap jawaban: ringkasan, penjelasan lengkap, visual gambar, saran teknis,
+   kesimpulan, animasi + warna per kategori, dan 10 tautan sumber.
+   ========================================================================= */
+
+const AICAT = {
+  geoteknik: { n: 'GEOTEKNIK', c1: '#34d399', c2: '#0ea5e9' },
+  struktur:  { n: 'STRUKTUR', c1: '#fbbf24', c2: '#f97316' },
+  hidrologi: { n: 'HIDROLOGI', c1: '#22d3ee', c2: '#3b82f6' },
+  geologi:   { n: 'GEOLOGI', c1: '#fb923c', c2: '#f43f5e' },
+  teknologi: { n: 'TEKNOLOGI & AI', c1: '#a78bfa', c2: '#22d3ee' },
+  sains:     { n: 'SAINS', c1: '#38bdf8', c2: '#818cf8' },
+  kesehatan: { n: 'KESEHATAN', c1: '#fb7185', c2: '#f472b6' },
+  ekonomi:   { n: 'EKONOMI & BISNIS', c1: '#a3e635', c2: '#22c55e' },
+  sosial:    { n: 'SOSIAL & BUDAYA', c1: '#f0abfc', c2: '#c084fc' },
+  umum:      { n: 'PENGETAHUAN UMUM', c1: '#67e8f9', c2: '#34d399' }
+};
+
+const AIBROAD = ['gempa', 'air'];
+
+const AIKW = {
+  geoteknik: ['lereng', 'tanah', 'longsor', 'geoteknik', 'fondasi', 'pondasi', 'boring', 'spt', 'sondir', 'konsolidasi', 'geser', 'bishop', 'fellenius', 'janbu', 'mohr', 'kohesi', 'pori', 'rembesan', 'drainase', 'berm', 'galian', 'timbunan', 'retaining', 'dinding penahan', 'spt', 'cpt', 'triaxial'],
+  struktur: ['beton', 'baja', 'struktur', 'kolom', 'balok', 'plat', 'pelat', 'fondasi dalam', 'tulangan', 'momen', 'lentur', 'geser', 'sn i', 'sni', 'beban', 'jembatan', 'bangunan', 'k3'],
+  hidrologi: ['hujan', 'banjir', 'debit', 'daerah aliran', 'das', 'hidrologi', 'sungai', 'irigasi', 'bendung', 'embung', 'waduk', 'genangan', 'infiltrasi', 'limpasan', 'evapotranspirasi'],
+  geologi: ['geologi', 'batuan', 'mineral', 'sesar', 'patahan', 'lipatan', 'vulkanik', 'magma', 'sedimen', 'batubara', 'emas', 'tambang', 'stratigrafi', 'gempa', 'tektonik', 'lempeng'],
+  teknologi: ['ai', 'kecerdasan buatan', 'machine learning', 'komputer', 'internet', 'aplikasi', 'software', 'program', 'data', 'algoritma', 'robot', 'blockchain', 'kripto', 'jaringan', 'server', 'python', 'javascript'],
+  sains: ['fisika', 'kimia', 'biologi', 'matematika', 'alam', 'energi', 'atom', 'listrik', 'magnet', 'cahaya', 'gravitasi', 'fotosintesis', 'sel', 'dna', 'planet', 'tata surya', 'bintang'],
+  kesehatan: ['kesehatan', 'penyakit', 'obat', 'vitamin', 'gizi', 'olahraga', 'tidur', 'darah', 'jantung', 'diabetes', 'kanker', 'virus', 'bakteri', 'imun', 'diet'],
+  ekonomi: ['ekonomi', 'bisnis', 'keuangan', 'investasi', 'saham', 'pajak', 'inflasi', 'bank', 'kredit', 'umkm', 'marketing', 'pemasaran', 'wirausaha', 'harga'],
+  sosial: ['sejarah', 'budaya', 'hukum', 'pendidikan', 'politik', 'agama', 'filsafat', 'psikologi', 'sosiologi', 'bahasa', 'seni', 'musik']
+};
+
+function aiCatOf(q, title) {
+  const t = (q + ' ' + (title || '')).toLowerCase();
+  let best = 'umum', bestN = 0;
+  Object.keys(AIKW).forEach(k => {
+    let n = 0;
+    AIKW[k].forEach(w => { if (t.indexOf(w) >= 0) n += w.length > 5 ? 2 : 1; });
+    if (n > bestN) { bestN = n; best = k; }
+  });
+  return best;
+}
+
+function aiFetchJson(url, ms) {
+  return new Promise((resolve, reject) => {
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const to = setTimeout(() => { if (ctl) ctl.abort(); reject(new Error('timeout')); }, ms || 7000);
+    fetch(url, ctl ? { signal: ctl.signal } : {})
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+      .then(j => { clearTimeout(to); resolve(j); })
+      .catch(e => { clearTimeout(to); reject(e); });
+  });
+}
+
+function aiCleanQuery(q) {
+  let s = String(q).toLowerCase();
+  s = s.replace(/^(tolong|mohon|coba|bisakah|bisa|please)\s+/g, '');
+  s = s.replace(/^(jelaskan|terangkan|uraikan|definisikan|sebutkan|berikan|carikan|ceritakan|apa itu|apa yang dimaksud dengan|apa yang dimaksud|apakah|siapa|bagaimana|mengapa|kenapa|kapan|di mana|berapa)\s+/g, '');
+  s = s.replace(/\b(dong|ya|nih|sih|kak|pak|bu|gan|min)\b/g, ' ');
+  s = s.replace(/[?!.]+$/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  return s || String(q).trim();
+}
+
+/* ---------------- Wikipedia live ---------------- */
+function aiWikiPage(lang, title, words) {
+  return aiFetchJson(`https://${lang}.wikipedia.org/w/api.php?action=query&prop=extracts|pageimages|pageprops|info&inprop=url&explaintext=1&pithumbsize=720&titles=${encodeURIComponent(title)}&format=json&origin=*`)
+    .then(p => {
+      const page = p && p.query && p.query.pages ? p.query.pages[Object.keys(p.query.pages)[0]] : null;
+      if (!page || !page.extract || page.missing !== undefined) return null;
+      const disamb = !!(page.pageprops && page.pageprops.disambiguation !== undefined);
+      const paras = String(page.extract).split(/\n+/).map(x => x.trim()).filter(x => x && x.length > 40);
+      const secs = String(page.extract).split('\n').filter(l => /^==[^=]/.test(l.trim())).length;
+      return {
+        lang: lang, title: page.title,
+        url: page.fullurl || ('https://' + lang + '.wikipedia.org/wiki/' + encodeURIComponent(page.title)),
+        thumb: page.thumbnail && page.thumbnail.source ? page.thumbnail.source : '',
+        paras: paras, words: words || 0, secs: secs, chars: String(page.extract).length, disamb: disamb
+      };
+    })
+    .catch(() => null);
+}
+
+async function aiWiki(q) {
+  const term = aiCleanQuery(q);
+  if (!term) return null;
+  const langs = ['id', 'en'];
+  for (let i = 0; i < langs.length; i++) {
+    const lang = langs[i];
+    // a) judul persis lebih dulu agar tidak tertukar dengan artikel peristiwa
+    const exact = await aiWikiPage(lang, term);
+    if (exact && !exact.disamb) return exact;
+    // b) pencarian bebas
+    try {
+      const s = await aiFetchJson(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&srlimit=1&format=json&origin=*`);
+      const hit = s && s.query && s.query.search && s.query.search[0];
+      if (!hit) continue;
+      const page = await aiWikiPage(lang, hit.title, hit.wordcount);
+      if (page) return page;
+    } catch (e) { /* coba bahasa berikutnya */ }
+  }
+  return null;
+}
+
+/* gambar tambahan untuk jawaban basis pengetahuan (non-blocking) */
+function aiEnrichImage(cardEl, title) {
+  if (!cardEl || !title) return;
+  title = String(title).replace(/\s*[·&|].*$/, '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  aiFetchJson(`https://id.wikipedia.org/w/api.php?action=query&prop=pageimages&pithumbsize=720&titles=${encodeURIComponent(title)}&format=json&origin=*`, 6000)
+    .then(p => {
+      const page = p && p.query && p.query.pages ? p.query.pages[Object.keys(p.query.pages)[0]] : null;
+      const src = page && page.thumbnail && page.thumbnail.source;
+      if (!src) return;
+      const vis = cardEl.querySelector('.ai-visual');
+      if (!vis || vis.querySelector('.ai-vbox-img')) return;
+      vis.insertAdjacentHTML('afterbegin', `<div class="ai-vbox ai-vbox-img"><img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ai-vtag">SUMBER GAMBAR · WIKIPEDIA</span></div>`);
+    })
+    .catch(() => {});
+}
+
+/* ---------------- komponen visual ---------------- */
+function aiSvgProfile(w, label) {
+  const rows = [
+    ['Uraian', Math.min(100, Math.round((w.chars || 0) / 60))],
+    ['Paragraf', Math.min(100, (w.paras ? w.paras.length : 0) * 12)],
+    ['Bagian', Math.min(100, (w.secs || 0) * 14)],
+    ['Rincian kata', Math.min(100, Math.round((w.words || 0) / 90))]
+  ];
+  let s = `<svg viewBox="0 0 300 96" style="width:100%;height:auto;display:block">
+    <text x="0" y="9" fill="#67e8f9" font-size="7.5" font-family="monospace" font-weight="bold">PROFIL URAIAN · ${esc(label || '')}</text>`;
+  rows.forEach((r, i) => {
+    const y = 18 + i * 19;
+    const bw = Math.max(3, r[1] * 2.1);
+    const col = ['#34d399', '#22d3ee', '#a78bfa', '#fbbf24'][i];
+    s += `<text x="0" y="${y + 7}" fill="#94a3b8" font-size="7" font-family="monospace">${r[0]}</text>
+      <rect x="58" y="${y}" width="205" height="8" rx="4" fill="rgba(148,163,184,.18)"/>
+      <rect x="58" y="${y}" height="8" rx="4" fill="${col}" opacity=".9">
+        <animate attributeName="width" from="0" to="${bw.toFixed(1)}" dur="0.9s" begin="${(i * 0.12).toFixed(2)}s" fill="freeze"/>
+      </rect>
+      <text x="270" y="${y + 7}" fill="${col}" font-size="7" font-family="monospace">${r[1]}%</text>`;
+  });
+  s += `</svg>`;
+  return s;
+}
+
+function aiSvgCategory(cat) {
+  const C = AICAT[cat] || AICAT.umum;
+  let s = `<svg viewBox="0 0 300 84" style="width:100%;height:auto;display:block">
+    <defs><linearGradient id="aig${cat}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${C.c1}"/><stop offset="1" stop-color="${C.c2}"/></linearGradient></defs>`;
+  for (let i = 0; i < 5; i++) {
+    s += `<circle cx="${40 + i * 55}" cy="42" r="${9 + i * 2}" fill="none" stroke="url(#aig${cat})" stroke-width="1.1" opacity=".8">
+      <animate attributeName="r" values="${9 + i * 2};${14 + i * 2};${9 + i * 2}" dur="${2.4 + i * 0.3}s" repeatCount="indefinite"/></circle>`;
+  }
+  s += `<text x="150" y="46" fill="${C.c1}" font-size="9" font-family="monospace" text-anchor="middle" font-weight="bold">${C.n}</text>`;
+  s += `<text x="150" y="72" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">alur penjelasan: ringkasan › uraian › visual › saran › kesimpulan</text>`;
+  s += `</svg>`;
+  return s;
+}
+
+function aiSources(title, extra) {
+  const enc = encodeURIComponent(title || '');
+  const L = (href, label, bg, bd, col) => `<a class="link-src" style="background:${bg};border-color:${bd};color:${col}" target="_blank" rel="noopener" href="${href}">${label}</a>`;
+  return `<div class="grid grid-cols-3 gap-1">
+    ${extra && extra.url ? L(extra.url, 'WIKIPEDIA · ARTIKEL', 'rgba(6,78,59,.85)', 'rgba(16,185,129,.6)', '#6ee7b7') : ''}
+    ${L('https://id.wikipedia.org/w/index.php?search=' + enc, 'WIKIPEDIA ID', 'rgba(6,78,59,.7)', 'rgba(16,185,129,.5)', '#6ee7b7')}
+    ${L('https://en.wikipedia.org/w/index.php?search=' + enc, 'WIKIPEDIA EN', 'rgba(6,78,59,.7)', 'rgba(16,185,129,.5)', '#6ee7b7')}
+    ${L('https://www.google.com/search?q=' + enc, 'GOOGLE', 'rgba(8,51,68,.7)', 'rgba(34,211,238,.5)', '#67e8f9')}
+    ${L('https://www.google.com/search?tbm=isch&q=' + enc, 'GOOGLE GAMBAR', 'rgba(8,51,68,.7)', 'rgba(34,211,238,.5)', '#67e8f9')}
+    ${L('https://scholar.google.com/scholar?q=' + enc, 'GOOGLE SCHOLAR', 'rgba(69,26,3,.7)', 'rgba(245,158,11,.5)', '#fcd34d')}
+    ${L('https://www.bing.com/search?q=' + enc, 'BING', 'rgba(8,47,73,.75)', 'rgba(56,189,248,.5)', '#bae6fd')}
+    ${L('https://chat.openai.com/', 'CHATGPT', 'rgba(15,23,42,.8)', 'rgba(148,163,184,.45)', '#cbd5e1')}
+    ${L('https://gemini.google.com/app', 'GEMINI', 'rgba(30,27,75,.75)', 'rgba(129,140,248,.5)', '#c7d2fe')}
+    ${L('https://claude.ai/new', 'CLAUDE', 'rgba(67,20,7,.7)', 'rgba(251,146,60,.5)', '#fed7aa')}
+    ${L('https://www.perplexity.ai/', 'PERPLEXITY', 'rgba(8,47,73,.75)', 'rgba(56,189,248,.5)', '#bae6fd')}
+    ${L('https://www.youtube.com/results?search_query=' + enc, 'VIDEO', 'rgba(69,10,10,.75)', 'rgba(248,113,113,.5)', '#fecaca')}
+  </div>`;
+}
+
+function aiAdvice(cat, title) {
+  const A = {
+    geoteknik: 'Periksa parameter tanah dari penyelidikan lapangan (SPT, CPT, triaxial) sebelum memakai angka desain. Bandingkan minimal dua metode kesetimbangan batas dan satu analisis numerik untuk kasus kritis. Jaga muka air di bawah bidang gelincir, dan verifikasi dengan instrumentasi (inclinometer, piezometer).',
+    struktur: 'Gunakan kombinasi beban sesuai SNI 1726/1727 dan SNI 2847 untuk beton atau SNI 1729 untuk baja. Periksa kembali kapasitas lentur, geser, dan lendutan, lalu cocokkan dengan detailing penulangan di gambar kerja.',
+    hidrologi: 'Pakai data hujan minimal 10 tahun dari stasiun terdekat, uji konsistensi (double mass curve), lalu pilih periode ulang sesuai risiko. Kalibrasi model debit dengan data pengamatan sebelum dipakai untuk desain bangunan air.',
+    geologi: 'Cocokkan peta geologi regional dengan data lapangan (inti bor, strike/dip, pelapukan). Untuk batuan, lakukan analisis kinematik (planar, wedge, toppling) selain analisis tanah. Catat ketidakpastian struktur geologi sebagai asumsi desain.',
+    teknologi: 'Verifikasi informasi dari sumber primer (dokumentasi resmi, paper, repositori kode). Untuk keputusan produksi, uji pada data sendiri dan siapkan skenario kegagalan serta cadangan manual.',
+    sains: 'Bedakan penjelasan konsep dan angka terukur. Untuk perhitungan, tuliskan satuan di setiap langkah dan cek orde besarnya dengan perkiraan kasar.',
+    kesehatan: 'Informasi ini bersifat edukatif, bukan pengganti pemeriksaan dokter. Untuk keluhan nyata, konsultasikan ke tenaga medis dengan data pemeriksaan yang lengkap.',
+    ekonomi: 'Pisahkan asumsi dari angka historis. Uji sensitivitas terhadap variabel utama (harga, biaya, kurs) dan siapkan skenario optimis, dasar, dan pesimis sebelum mengambil keputusan.',
+    sosial: 'Perhatikan konteks waktu dan tempat karena banyak istilah berubah makna antar generasi. Bandingkan minimal dua sumber dan catat perbedaan tafsirnya.',
+    umum: 'Pastikan pertanyaan dipecah menjadi bagian yang lebih spesifik agar jawaban makin tajam. Gunakan tautan sumber di bawah untuk memverifikasi angka dan istilah kunci.'
+  };
+  return A[cat] || A.umum;
+}
+
+function aiConclusionFrom(text) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  const cut = t.split(/(?<=[.!?])\s/)[0];
+  return cut.length > 8 ? cut : t.slice(0, 220);
+}
+
+function aiBullets(paras, max) {
+  const out = [];
+  (paras || []).forEach(p => {
+    String(p).split(/(?<=[.!?])\s+/).forEach(s => {
+      if (out.length < (max || 4) && s.length > 45 && s.length < 320) out.push(s.trim());
+    });
+  });
+  return out;
+}
+
+/* ---------------- kartu jawaban ---------------- */
+function aiCard(o) {
+  const C = AICAT[o.cat] || AICAT.umum;
+  const sec = (k, body, cls, d) => `<div class="ai-sec ${cls || ''}" style="--d:${d}s"><div class="ai-k">${k}</div>${body}</div>`;
+  const img = o.thumb ? `<div class="ai-vbox"><img src="${o.thumb}" alt="${esc(o.title)}" loading="lazy" referrerpolicy="no-referrer"><span class="ai-vtag">SUMBER GAMBAR · WIKIPEDIA</span></div>` : '';
+  return `<div class="ai-card" style="--c1:${C.c1};--c2:${C.c2}"><div class="ai-in">
+    <div class="ai-head">
+      <span class="ai-badge">${C.n}</span>
+      <span class="ai-live">${o.live ? 'LIVE WIKIPEDIA' : 'BASIS PENGETAHUAN'}</span>
+    </div>
+    <div class="ai-title">${esc(o.title)}</div>
+    ${sec('RINGKASAN', `<p class="ai-lead">${o.ringkas}</p>`, '', 0.02)}
+    ${sec('PENJELASAN LENGKAP', `<div class="ai-scroll">${o.body}</div>`, '', 0.1)}
+    ${sec('VISUAL', `<div class="ai-visual">${img}<div class="ai-vbox ai-vbox-svg">${o.visual || aiSvgCategory(o.cat)}</div></div>`, '', 0.18)}
+    ${sec('SARAN TEKNIS', `<div class="ai-saran-in">${o.saran}</div>`, 'ai-saran', 0.26)}
+    ${sec('KESIMPULAN', `<div class="ai-kes-in">${o.kesimpulan}</div>`, 'ai-kes', 0.34)}
+    <div class="ai-acts">
+      <button type="button" class="ai-act" onclick="aiCopy(this)"><i class="fa-solid fa-copy"></i> SALIN</button>
+      <button type="button" class="ai-act" onclick="aiRead(this)"><i class="fa-solid fa-volume-high"></i> BACA</button>
+      <button type="button" class="ai-act" onclick="aiSaveWord(this)"><i class="fa-solid fa-file-word"></i> WORD</button>
+    </div>
+    ${sec('SUMBER & RUJUKAN', aiSources(o.title, o), '', 0.42)}
+  </div></div>`;
+}
+
+/* ---------------- aksi kartu ---------------- */
+function aiCardOf(el) { return el.closest('.ai-card'); }
+function aiCardText(el) {
+  const c = aiCardOf(el); if (!c) return '';
+  return c.innerText.replace(/\n{3,}/g, '\n\n').trim();
+}
+function aiCopy(btn) {
+  const t = aiCardText(btn);
+  try {
+    navigator.clipboard.writeText(t).then(() => { btn.innerHTML = '<i class="fa-solid fa-check"></i> TERSALIN'; setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-copy"></i> SALIN'; }, 1600); });
+  } catch (e) { toast('Penyalinan tidak didukung peramban'); }
+}
+function aiRead(btn) {
+  const t = aiCardText(btn);
+  if (!('speechSynthesis' in window)) { toast('Peramban tidak mendukung pembacaan suara'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.slice(0, 3000));
+  u.lang = 'id-ID'; u.rate = 1.0;
+  window.speechSynthesis.speak(u);
+  btn.innerHTML = '<i class="fa-solid fa-stop"></i> BERHENTI';
+  setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> BACA'; }, 4000);
+}
+function aiSaveWord(btn) {
+  const c = aiCardOf(btn); if (!c) return;
+  const html = `<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>
+    body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#111}
+    h1{font-size:15pt;color:#065f46;border-bottom:2px solid #10b981;padding-bottom:4px}
+    h2{font-size:12pt;color:#0e7490;margin-top:14px}
+    img{max-width:520px}
+    .k{font-weight:bold;color:#065f46}</style></head><body>
+    <h1>JARVIS AI · ${esc(c.querySelector('.ai-title') ? c.querySelector('.ai-title').textContent : 'Jawaban')}</h1>
+    <p style="font-size:9pt;color:#555">Dicetak ${new Date().toLocaleString('id-ID')} · Slope Stability Command Centre PRO</p>
+    ${c.querySelector('.ai-in').innerHTML.replace(/<button[\s\S]*?<\/button>/g, '')}
+    </body></html>`;
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'JARVIS_AI_Jawaban_' + new Date().toISOString().slice(0, 10) + '.doc';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  if (typeof toast === 'function') toast('Jawaban diunduh sebagai Word');
+}
+
+/* ---------------- jawaban lokal: matematika, waktu, model ---------------- */
+function aiTryMath(q) {
+  const s = String(q).replace(/,/g, '.');
+  const pm = s.match(/(\d+(?:\.\d+)?)\s*(?:%|persen)\s*(?:dari|of)\s*(\d+(?:\.\d+)?)/i);
+  if (pm) {
+    const a = parseFloat(pm[1]), b = parseFloat(pm[2]);
+    return { kind: 'pct', a: a, b: b, expr: pm[0].trim(), val: a / 100 * b };
+  }
+  const m = s.match(/(\d[\d\s.+\-*/^%()]*[\d)])/);
+  if (!m) return null;
+  const expr = m[1].trim();
+  if (!/\d/.test(expr) || !/[-+*/^%]/.test(expr)) return null;
+  if (!/^[\d\s.+\-*/^%()]+$/.test(expr)) return null;
+  try {
+    const js = expr.replace(/\^/g, '**').replace(/(\d+(?:\.\d+)?)\s*%/g, '($1/100)');
+    const val = Function('"use strict";return (' + js + ')')();
+    if (typeof val !== 'number' || !isFinite(val)) return null;
+    return { kind: 'expr', expr: expr, val: val };
+  } catch (e) { return null; }
+}
+
+function aiHijri(d) {
+  try { return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); }
+  catch (e) { return ''; }
+}
+
+function aiAnswerLocal(q) {
+  const lq = q.toLowerCase();
+  const now = new Date();
+
+  // waktu / tanggal
+  if (/(jam berapa|pukul berapa|tanggal berapa|hari apa|sekarang jam|waktu sekarang)/.test(lq)) {
+    const jam = now.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const mas = now.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    return {
+      title: 'Waktu & Tanggal Sekarang (WIB)', cat: 'umum', live: false, thumb: '',
+      ringkas: `Sekarang <b>${jam} WIB</b>, ${mas}${aiHijri(now) ? ' / ' + aiHijri(now) + ' H' : ''}.`,
+      body: `<p>Waktu sistem dibaca dari perangkat Anda dan ditampilkan dalam zona Asia/Jakarta (WIB, UTC+7). Tanggal Hijriyah memakai kalender Umm al-Qura.</p>
+        <ul class="ai-ul"><li>Jam: <b>${jam}</b></li><li>Masehi: <b>${mas}</b></li><li>Hijriyah: <b>${aiHijri(now) || '—'}</b></li></ul>`,
+      visual: aiSvgCategory('umum'),
+      saran: 'Untuk keperluan jadwal lapangan, cocokkan jam perangkat dengan jam resmi BMKG agar tidak ada selisih menit pada pencatatan pengamatan.',
+      kesimpulan: `Waktu acuan saat ini ${jam} WIB, ${mas}.`
+    };
+  }
+
+  // matematika
+  const mm = aiTryMath(q);
+  if (mm) {
+    const clean = v => String(Math.round(v * 1e6) / 1e6);
+    const isPct = mm.kind === 'pct';
+    const detail = isPct
+      ? `<li>Persen: <b>${mm.a}%</b> = ${mm.a}/100 = ${clean(mm.a / 100)}</li><li>Dikali angka acuan: ${clean(mm.a / 100)} × ${mm.b}</li><li>Hasil: <b>${clean(mm.val)}</b></li>`
+      : `<li>Ekspresi: <code>${esc(mm.expr)}</code></li><li>Hasil: <b>${clean(mm.val)}</b></li><li>Pembulatan 2 desimal: <b>${fmt(mm.val, 2)}</b></li>`;
+    return {
+      title: 'Perhitungan: ' + mm.expr, cat: 'sains', live: false, thumb: '',
+      ringkas: `Hasil <b>${esc(mm.expr)} = ${clean(mm.val)}</b>.`,
+      body: `<p>${isPct ? 'Persentase dihitung dengan mengubah persen menjadi pecahan per seratus, lalu dikalikan angka acuannya.' : 'Ekspresi dibaca dengan urutan operasi standar: kurung, pangkat, kali/bagi, lalu tambah/kurang.'}</p>
+        <ul class="ai-ul">${detail}</ul>
+        <p>Untuk perhitungan teknik, selalu tuliskan satuan di setiap langkah dan bulatkan hasil sesuai ketelitian data masukan.</p>`,
+      visual: aiSvgCategory('sains'),
+      saran: 'Periksa kembali dengan perkiraan kasar (misalnya 10% dari 350 = 35) untuk memastikan tidak ada salah tekan atau salah satuan.',
+      kesimpulan: `${esc(mm.expr)} = ${clean(mm.val)}.`
+    };
+  }
+
+  // model bendungan
+  if (/(model|bendungan saya|faktor keamanan sekarang|status bendungan|parameter aktif)/.test(lq) && RES && GEO) {
+    const gov = (RES.gov && RES.gov.res) ? RES.gov.res : null;
+    const sp = (typeof STAT !== 'undefined' && STAT.seep) ? STAT.seep : null;
+    const fr = (typeof STAT !== 'undefined' && STAT.free) ? STAT.free : null;
+    let vol = 0;
+    try { vol = zoneVolumes(GEO).total * S.damLen; } catch (e) {}
+    const stt = (typeof STAT !== 'undefined' && STAT.status) ? STAT.status : (gov && gov.F >= gov.crit ? 'AMAN' : 'TIDAK AMAN');
+    const rows = Object.keys(RES.all).map(k => {
+      const a = RES.all[k];
+      return '<li>' + esc(a.label || (SCEN[k] ? SCEN[k].label : k)) + ': F ' + fmt(a.F, 2) + ' / kriteria ' + fmt(a.crit, 2) + ' ' + (a.F >= a.crit ? '\u2713' : '\u2717') + '</li>';
+    }).join('');
+    return {
+      title: 'Kondisi Model Bendungan Aktif', cat: 'geoteknik', live: false, thumb: '',
+      ringkas: 'Model aktif: H ' + fmt(GEO.H, 1) + ' m, puncak EL ' + fmt(S.ELc, 1) + ' m, lereng hulu 1:' + fmt(S.mUp, 2) + ' dan hilir 1:' + fmt(S.mDn, 2) + '. FK minimum <b>' + (gov ? fmt(gov.F, 2) : '\u2014') + '</b> pada ' + (gov ? esc(gov.label) : '\u2014') + ', status <b>' + stt + '</b>.',
+      body: '<ul class="ai-ul">' + rows + '<li>Rembesan q ' + (sp ? fmt(sp.qL, 2) : '\u2014') + ' m\u00b3/hari/m \u00b7 FS piping ' + (sp ? fmt(sp.fsPip, 2) : '\u2014') + '</li><li>Freeboard ' + (fr ? fmt(fr.fb, 2) : '\u2014') + ' m \u00b7 volume tubuh ' + fmt(vol / 1e6, 3) + ' juta m\u00b3</li><li>Berm hilir ' + S.nBench + ' \u00d7 ' + fmt(S.benchW, 1) + ' m, berm hulu ' + (S.nBenchU || 0) + ' \u00d7 ' + fmt(S.benchWU || 0, 1) + ' m</li></ul>',
+      visual: aiSvgCategory('geoteknik'),
+      saran: stt === 'AMAN' ? 'Pertahankan drainase kaki hilir dan lakukan pemantauan rembesan berkala. Setiap perubahan geometri sebaiknya diuji ulang dengan lima skenario.' : 'Perbaiki geometri atau material: perlebar lereng, tambah berm, atau turunkan muka air. Target FK \u2265 1,50 statik dan \u2265 1,10 gempa.',
+      kesimpulan: 'Status model saat ini ' + stt + ' dengan FK minimum ' + (gov ? fmt(gov.F, 2) : '\u2014') + ' dan volume ' + fmt(vol / 1e6, 3) + ' juta m\u00b3.'
+    };
+  }
+  return null;
+}
+
+/* ---------------- jawaban dari basis pengetahuan ---------------- */
+function aiAnswerKB(topic) {
+  const cat = aiCatOf(topic.title, topic.title);
+  let html = '';
+  try { html = String(topic.body ? topic.body() : ''); } catch (e) { html = ''; }
+  html = html.replace(/<div class="src">[\s\S]*?<\/div>/, '');
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+  const km = html.match(/<b>Kesimpulan:?<\/b>([\s\S]*?)(<\/p>|<\/li>|$)/i);
+  const kes = km ? km[1].replace(/<[^>]+>/g, '').trim() : '';
+  const c = AICAT[cat] || AICAT.umum;
+  return {
+    title: topic.title, cat: cat, live: false, thumb: '',
+    ringkas: esc(text.length > 340 ? text.slice(0, 320) + '\u2026' : text),
+    body: html,
+    visual: aiSvgCategory(cat),
+    saran: aiAdvice(cat, topic.title),
+    kesimpulan: esc(kes || 'Topik ini menjadi bagian dari dasar analisis bendungan urugan pada aplikasi ini.')
+  };
+}
+
+/* ---------------- jawaban Wikipedia ---------------- */
+function aiAnswerWiki(q, w) {
+  const cat = aiCatOf(q, w.title);
+  const intro = w.paras.slice(0, 1).join(' ');
+  const bodyParas = w.paras.slice(0, 7).map(p => `<p>${esc(p)}</p>`).join('');
+  const bullets = aiBullets(w.paras.slice(0, 6), 5);
+  return {
+    title: w.title, cat: cat, live: true, thumb: w.thumb, url: w.url,
+    ringkas: esc(intro.length > 420 ? intro.slice(0, 400) + '…' : intro),
+    body: `${bodyParas}
+      ${bullets.length ? '<ul class="ai-ul">' + bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' : ''}
+      <p class="ai-note">Ringkasan otomatis dari artikel ${w.lang.toUpperCase()} Wikipedia (${w.words || '—'} kata, ${w.secs || 0} bagian). Buka tautan artikel untuk bacaan lengkap.</p>`,
+    visual: aiSvgProfile(w, w.lang.toUpperCase()),
+    saran: aiAdvice(cat, w.title),
+    kesimpulan: esc(aiConclusionFrom(intro))
+  };
+}
+
+/* ---------------- jawaban cadangan ---------------- */
+function aiAnswerFallback(q) {
+  const cat = aiCatOf(q, '');
+  return {
+    title: q.length > 60 ? q.slice(0, 58) + '…' : q, cat: cat, live: false, thumb: '',
+    ringkas: `Pertanyaan ini belum ada di basis pengetahuan lokal dan pencarian langsung ke Wikipedia tidak berhasil saat ini.`,
+    body: `<p>Jawaban tetap bisa Anda susun dengan tiga langkah berikut:</p>
+      <ul class="ai-ul">
+        <li><b>Perjelas objeknya</b>: sebutkan istilah teknis, satuan, atau nama standar yang relevan.</li>
+        <li><b>Pakai rujukan primer</b>: SNI, buku teks, paper, atau dokumentasi resmi untuk angka desain.</li>
+        <li><b>Verifikasi silang</b>: bandingkan minimal dua sumber sebelum dipakai dalam laporan.</li></ul>
+      <p>Model aktif aplikasi: H ${fmt(GEO ? GEO.H : 0, 1)} m, FK minimum ${RES && RES.gov ? fmt(RES.gov.res.F, 2) : '—'} (${typeof STAT !== 'undefined' ? STAT.status : '—'}).</p>`,
+    visual: aiSvgCategory(cat),
+    saran: aiAdvice(cat),
+    kesimpulan: 'Ulangi pertanyaan dengan istilah yang lebih spesifik atau gunakan tautan sumber di bawah untuk melanjutkan pencarian.'
+  };
+}
+
+/* ---------------- alur utama ---------------- */
+function aiTyping(box, txt) {
+  const id = 'ai_typing_' + Date.now();
+  box.insertAdjacentHTML('beforeend', `<div id="${id}" class="flex items-center gap-2 text-[10px] text-cyan-300 ai-typing">
+    <span class="mbot-dot"></span><span class="mbot-dot"></span><span class="mbot-dot"></span> ${txt || 'JARVIS AI menyusun jawaban...'}</div>`);
+  box.scrollTop = box.scrollHeight;
+  return id;
+}
+
+async function aiAnswer(q, box, small) {
+  const tid = aiTyping(box, 'JARVIS AI menganalisis pertanyaan...');
+  let card = null;
+  const local = aiAnswerLocal(q);
+  let kb = (typeof answerFor === 'function') ? answerFor(q) : null;
+  const broadQ = /^(apa itu|apa yang dimaksud|jelaskan|pengertian|sejarah|penyebab|jenis|macam)/i.test(String(q).trim());
+  if (kb && broadQ && AIBROAD.indexOf(kb.id) >= 0) kb = null;   // kata kunci umum -> cari di Wikipedia dulu
+  if (local) card = local;
+  else if (kb) card = aiAnswerKB(kb);
+  else {
+    if (box) { const t = document.getElementById(tid); if (t) t.lastChild.textContent = ' Mencari di Wikipedia...'; }
+    const w = await aiWiki(q);
+    card = w ? aiAnswerWiki(q, w) : aiAnswerFallback(q);
+  }
+  const t = document.getElementById(tid);
+  if (t) t.remove();
+  if (box) {
+    box.insertAdjacentHTML('beforeend', aiCard(card));
+    box.scrollTop = box.scrollHeight;
+    if (!card.live) aiEnrichImage(box.lastElementChild, card.title);
+  }
+  if (typeof siriAfterAnswer === 'function') { try { siriAfterAnswer(card); } catch (e) {} }
+  return card;
+}
+
+function aiUserBubble(box, q, small) {
+  box.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="rounded-xl px-3 py-2 max-w-[92%] ${small ? 'text-[10px]' : 'text-[11px]'}" style="background:linear-gradient(135deg,rgba(6,78,59,.9),rgba(8,51,68,.9));border:1px solid rgba(16,185,129,.55);color:#d1fae5">${esc(q)}</div></div>`);
+  box.scrollTop = box.scrollHeight;
+}
+
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+/* ---------------- pengirim pesan aplikasi bendungan ---------------- */
+function chatSendTo(inputId, logId) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const q = String(inp.value || '').trim();
+  if (!q) return;
+  inp.value = '';
+  const box = document.getElementById(logId);
+  if (!box) return;
+  aiUserBubble(box, q, logId !== 'chatLog');
+  aiAnswer(q, box, logId !== 'chatLog');
+}
+function chatSend() { chatSendTo('chatInput', 'chatLog'); }
+function fcSend() { chatSendTo('fcInput', 'fcLog'); }
 /* ============================================================
    BERM HULU · elevasi dapat diedit langsung di gambar
    ============================================================ */
