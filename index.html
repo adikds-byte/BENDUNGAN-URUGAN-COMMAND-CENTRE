@@ -3,7 +3,7 @@
 <head><script>try{if(localStorage.getItem("gcc-theme-v1")==="light"){document.documentElement.classList.add("light");}}catch(e){}</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>GEOLOGI COMMAND CENTRE PRO v6.1 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
+<title>GEOLOGI COMMAND CENTRE PRO v6.2 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
 <meta name="description" content="Aplikasi penjelas Laporan Teknis Geologi Bendungan No. 5 dan No. 6A, Tujuh Bukit – PT Bumi Suksesindo: boot dan screensaver 3D Bumi dengan tanggal Masehi dan Hijriyah, peta titik bor dan SPT, workflow, metrik, risalah, saran, kesimpulan, ekspor Word, chatbot pintar mengapung, dan Play Music." />
 <meta name="theme-color" content="#04101c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101c'/%3E%3Cpath d='M8 44 L20 26 L30 36 L40 18 L56 44 Z' fill='%2310b981' opacity='0.9'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
@@ -1602,6 +1602,19 @@ html.light .ktLegend i.ktLn{border-top-color:#0b4a6f}
 @media(max-width:900px){.ktKpi{grid-template-columns:repeat(3,minmax(0,1fr))}#ktInfo{margin-left:0;width:100%}}
 @media(max-width:560px){.ktKpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ktChip{font-size:10px;padding:6px 9px}}
 
+/* ---- 16. Tombol ekspor Word & DXF (v6.2) ---- */
+.ktExp{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(16,185,129,.45);border-radius:9px;
+  background:linear-gradient(180deg,rgba(16,185,129,.22),rgba(13,148,136,.14));color:var(--ink);
+  font-family:var(--sans);font-size:10.6px;font-weight:800;letter-spacing:.06em;padding:7px 11px;cursor:pointer;transition:.15s}
+.ktExp svg{width:14px;height:14px;flex:0 0 auto}
+.ktExp:hover{border-color:var(--green);box-shadow:0 0 0 3px rgba(16,185,129,.14);transform:translateY(-1px)}
+.ktExp:active{transform:none}
+.ktExp.big{font-size:11.6px;padding:9px 15px}
+.ktExp.big svg{width:16px;height:16px}
+.ktRepBar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+html.light .ktExp{background:linear-gradient(180deg,#e7f8f1,#d9f2ea);border-color:#0f766e;color:#0b3d2e}
+@media(max-width:560px){.ktExp{font-size:10px;padding:6px 9px}.ktExp.big{font-size:10.6px;padding:8px 11px}}
+
 </style>
 </head>
 <body>
@@ -1660,7 +1673,7 @@ html.light .ktLegend i.ktLn{border-top-color:#0b4a6f}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M3 19 9 8l4 6 3-4 5 9"/><circle cx="18" cy="5" r="2.2"/></svg>
       </div>
       <div style="min-width:0">
-        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v6.1</span></div>
+        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v6.2</span></div>
         <div class="bsub">Laporan Teknis Geologi &middot; Dam 5 &amp; 6A &middot; Tujuh Bukit &ndash; PT Bumi Suksesindo</div>
       </div>
     </div>
@@ -2156,6 +2169,8 @@ html.light .ktLegend i.ktLn{border-top-color:#0b4a6f}
       <button class="ktChip" data-kt="mat" type="button">ELEVASI MAT</button>
       <button class="ktChip" data-kt="dep" type="button">KEDALAMAN MAT</button>
       <span id="ktInfo" class="mut"></span>
+      <button class="ktExp" id="ktWord" type="button" title="Ekspor laporan topik ke Word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>WORD</button>
+      <button class="ktExp" id="ktDxf" type="button" title="Ekspor kontur ke DXF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>DXF</button>
     </div>
     <div class="ktStage" id="ktStage">
       <canvas id="ktCv" width="1000" height="640"></canvas>
@@ -2163,6 +2178,15 @@ html.light .ktLegend i.ktLn{border-top-color:#0b4a6f}
     </div>
     <div class="ktLegend" id="ktLegend"></div>
     <div class="ktKpi" id="ktKpi"></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3><span class="ic">&#9993;</span>Laporan Topik Peta Kontur &mdash; Ekspor Word dan DXF</h3>
+    <div class="ktRepBar">
+      <button class="ktExp big" id="ktWord2" type="button" title="Unduh laporan topik sebagai Word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>LAPORAN WORD</button>
+      <button class="ktExp big" id="ktDxf2" type="button" title="Unduh kontur sebagai DXF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>KONTUR DXF</button>
+    </div>
+    <div class="ktTxt" id="ktRep"></div>
   </div>
 
   <div class="grid g2" style="margin-top:12px;gap:12px">
@@ -9866,8 +9890,212 @@ function slLdBind(){
       if(b.__kt) return; b.__kt=1;
       b.addEventListener('click',()=>{ MODE=b.getAttribute('data-kt'); render(); });
     });
-    texts(); render();
+    texts(); render(); bindExport();
   }
+  /* ---------------- EKSPOR LAPORAN TOPIK: WORD & DXF ---------------- */
+  function join(segs){
+    const tol=1e-2, key=p=>Math.round(p[0]/tol)+':'+Math.round(p[1]/tol);
+    const used=new Array(segs.length).fill(false), map=new Map();
+    segs.forEach((s,i)=>{ [s[0],s[1]].forEach(p=>{ const k=key(p); if(!map.has(k)) map.set(k,[]); map.get(k).push(i); }); });
+    const lines=[];
+    for(let i=0;i<segs.length;i++){
+      if(used[i]) continue;
+      used[i]=true;
+      const line=[segs[i][0],segs[i][1]];
+      let grew=true;
+      while(grew){
+        grew=false;
+        const k=key(line[line.length-1]);
+        const c=(map.get(k)||[]).find(j=>!used[j]);
+        if(c!==undefined){ used[c]=true; const s=segs[c];
+          line.push(key(s[0])===k?s[1]:s[0]); grew=true; }
+      }
+      grew=true;
+      while(grew){
+        grew=false;
+        const k=key(line[0]);
+        const c=(map.get(k)||[]).find(j=>!used[j]);
+        if(c!==undefined){ used[c]=true; const s=segs[c];
+          line.unshift(key(s[1])===k?s[0]:s[1]); grew=true; }
+      }
+      if(line.length>1) lines.push(line);
+    }
+    return lines;
+  }
+  const LAYER={iso:'KONTUR_ISOPACH',mat:'KONTUR_ELEVASI_MAT',dep:'KONTUR_KEDALAMAN_MAT'};
+  function dxfBuild(){
+    const g=CACHE[MODE]||build(MODE), M=g.M;
+    const lay=LAYER[MODE];
+    const cs=contours(g);
+    const out=[];
+    const P=(...a)=>out.push(...a.map(v=>String(v)));
+    const num=v=>(Math.round(v*1000)/1000).toFixed(3);
+    P('0','SECTION','2','HEADER','9','$ACADVER','1','AC1015','9','$INSUNITS','70','6',
+      '9','$EXTMIN','10',num(g.x0),'20',num(g.y0),'30','0.0',
+      '9','$EXTMAX','10',num(g.x1),'20',num(g.y1),'30',num(g.hi),'0','ENDSEC');
+    P('0','SECTION','2','TABLES','0','TABLE','2','LAYER','70','5',
+      '0','LAYER','2',lay,'70','0','62','5','6','CONTINUOUS',
+      '0','LAYER','2','LABEL_KONTUR','70','0','62','7','6','CONTINUOUS',
+      '0','LAYER','2','TITIK_BOR','70','0','62','1','6','CONTINUOUS',
+      '0','LAYER','2','BATAS_PETA','70','0','62','8','6','CONTINUOUS',
+      '0','ENDTAB','0','ENDSEC');
+    P('0','SECTION','2','ENTITIES');
+    /* batas peta */
+    P('0','POLYLINE','8','BATAS_PETA','66','1','70','1','10','0.0','20','0.0','30','0.0');
+    [[g.x0,g.y0],[g.x1,g.y0],[g.x1,g.y1],[g.x0,g.y1]].forEach(c=>{
+      P('0','VERTEX','8','BATAS_PETA','10',num(c[0]),'20',num(c[1]),'30','0.0');
+    });
+    P('0','SEQEND');
+    let nPl=0, nPt=0;
+    cs.forEach(c=>{
+      if(!c.segs.length) return;
+      join(c.segs).forEach(line=>{
+        if(line.length<2) return;
+        nPl++;
+        P('0','POLYLINE','8',lay,'66','1','70','0','10','0.0','20','0.0','30',num(c.L));
+        line.forEach(p=>{ P('0','VERTEX','8',lay,'10',num(p[0]),'20',num(p[1]),'30',num(c.L)); });
+        P('0','SEQEND');
+      });
+      /* label nilai kontur */
+      const s=c.segs[Math.floor(c.segs.length/2)];
+      const lx=(s[0][0]+s[1][0])/2, ly=(s[0][1]+s[1][1])/2;
+      P('0','TEXT','8','LABEL_KONTUR','10',num(lx),'20',num(ly),'30',num(c.L),'40','4.0',
+        '1',`${c.L.toFixed(0)} m`,'50','0.0','7','STANDARD','72','1','11',num(lx),'21',num(ly),'31',num(c.L));
+    });
+    g.P.forEach(p=>{
+      nPt++;
+      const v=M.val(p);
+      P('0','CIRCLE','8','TITIK_BOR','10',num(p.x),'20',num(p.y),'30','0.0','40','3.0');
+      P('0','POINT','8','TITIK_BOR','10',num(p.x),'20',num(p.y),'30',num(p.elev));
+      P('0','TEXT','8','TITIK_BOR','10',num(p.x+4),'20',num(p.y+4),'30',num(p.elev),'40','3.0',
+        '1',`${p.id} ${v.toFixed(2)}`,'50','0.0','7','STANDARD');
+    });
+    P('0','ENDSEC','0','EOF');
+    return {text:out.join('\n')+'\n', nPl, nPt, levels:cs.length};
+  }
+  function wordBuild(){
+    const gi=CACHE.iso||build('iso'), gm=CACHE.mat||build('mat'), gd=CACHE.dep||build('dep');
+    const si=stats(gi), sm=stats(gm), sd=stats(gd), P=pts();
+    const n=v=>v.toFixed(2).replace('.',',');
+    const hoy=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+    const tgl=new Date().toISOString().slice(0,10);
+    const img=(()=>{ try{ return $('#ktCv').toDataURL('image/png'); }catch(e){ return ''; } })();
+    const ris=$('#ktRis')?$('#ktRis').innerHTML:'', con=$('#ktConc')?$('#ktConc').innerHTML:'';
+    const tebalMax=P.slice().sort((a,b)=>b.bed-a.bed)[0], tebalMin=P.slice().sort((a,b)=>a.bed-b.bed)[0];
+    const CSS=`@page{size:A4 portrait;margin:1.8cm}
+      body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.5;color:#111827;background:#fff}
+      h1{font-size:17pt;color:#0b3d2e;margin:0 0 4pt}
+      h2{font-size:12.5pt;color:#0e7490;margin:14pt 0 5pt;border-bottom:1px solid #cbd5e1;padding-bottom:2pt}
+      h3{font-size:11pt;color:#0f766e;margin:10pt 0 3pt}
+      p{margin:0 0 6pt;text-align:justify}
+      table{width:100%;border-collapse:collapse;margin:6pt 0;font-size:9pt}
+      th{background:#0f766e;color:#fff;padding:4pt;border:1px solid #0f766e;text-align:left;font-size:8.6pt}
+      td{padding:3.5pt 4pt;border:1px solid #cbd5e1;vertical-align:top}
+      tr:nth-child(even) td{background:#f1f5f9}
+      .meta{font-size:9pt;color:#475569;margin-bottom:10pt}
+      .box{background:#eff6ff;border-left:3pt solid #2563eb;padding:7pt 9pt;margin:8pt 0;font-size:9.6pt}
+      .box.g{background:#ecfdf5;border-left-color:#059669}
+      .kpi{display:flex;gap:6pt;margin:8pt 0;flex-wrap:wrap}
+      .kpi div{border:1px solid #cbd5e1;border-radius:4pt;padding:5pt 7pt;font-size:9pt;min-width:100pt}
+      .kpi b{display:block;font-size:13pt;color:#0e7490}
+      .cap{font-size:8.4pt;color:#64748b;font-style:italic;margin-top:3pt;text-align:center}
+      img{max-width:100%;border:1px solid #cbd5e1}
+      ul{margin:4pt 0 6pt 16pt;padding:0}li{margin-bottom:3pt}
+      .foot{margin-top:14pt;border-top:1px solid #cbd5e1;padding-top:6pt;font-size:8.6pt;color:#64748b}`;
+    const modeName=MODES[MODE].name;
+    const tbl=`<table><tr><th>Lubang bor</th><th>Easting (m)</th><th>Northing (m)</th><th>Elevasi tanah (m)</th>
+      <th>Tebal tanah penutup (m)</th><th>Elevasi MAT (m)</th><th>Kedalaman MAT (m bgs)</th><th>Kedalaman bor (m)</th></tr>${
+      P.map(p=>`<tr><td><b>${p.id}</b></td><td>${p.x.toFixed(2)}</td><td>${p.y.toFixed(2)}</td><td>${p.elev.toFixed(2)}</td>
+        <td>${p.bed.toFixed(2)}</td><td>${(p.el-p.gwl).toFixed(2)}</td><td>${p.gwl.toFixed(2)}</td><td>${p.depth.toFixed(2)}</td></tr>`).join('')}</table>`;
+    return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+    <head><meta charset="utf-8"><title>Laporan Topik Peta Kontur Isopach dan MAT</title><style>${CSS}</style></head><body>
+    <h1>Laporan Topik: Peta Kontur Isopach dan Muka Air Tanah</h1>
+    <div class="meta">Proyek: Heap Leach Pad C Extension &middot; Lokasi: Tumpak Pitu, Banyuwangi<br>
+    Modul: Tab 12 Peta Kontur &middot; Mode aktif saat ekspor: ${modeName}<br>
+    Sumber data: log bor 13 titik (KP-BH-2025-01R sampai 13_R) dan log muka air tanah (G.W.L)<br>
+    Tanggal laporan: ${hoy} &middot; Penyusun: Mohamad Hartadi</div>
+
+    <h2>Ringkasan Eksekutif</h2>
+    <div class="kpi">
+      <div><b>${n(si.mean)} m</b>tebal tanah penutup rerata</div>
+      <div><b>${n(si.min)}&ndash;${n(si.max)} m</b>rentang tebal</div>
+      <div><b>${n(sm.min)}&ndash;${n(sm.max)} m dpl</b>elevasi MAT</div>
+      <div><b>${n(sd.mean)} m bgs</b>kedalaman MAT rerata</div>
+    </div>
+    <p>Peta kontur isopach dan muka air tanah disusun dari ${P.length} lubang bor penyelidikan. Tanah penutup paling tebal berada di <b>${tebalMax.id}</b> (${n(tebalMax.bed)} m) dan paling tipis di <b>${tebalMin.id}</b> (${n(tebalMin.bed)} m). Muka air tanah tertinggi di <b>${sm.maxId}</b> (${n(sm.max)} m dpl) dan terendah di <b>${sm.minId}</b> (${n(sm.min)} m dpl), dengan kedalaman ${n(sd.min)} sampai ${n(sd.max)} m di bawah permukaan tanah.</p>
+    <div class="box g"><b>Kesimpulan singkat.</b> Koridor memiliki tanah penutup sedang (rerata ${n(si.mean)} m) dengan muka air tanah dangkal di sisi barat. Zona tanah penutup tebal yang disertai MAT dangkal menjadi zona paling kritis untuk galian dan memerlukan dewatering sebelum pengupasan.</div>
+
+    <h2>1. Dasar Data</h2>
+    <p>Data berasal dari log bor dan log muka air tanah Pad C. Setiap titik memuat koordinat UTM, elevasi tanah, kedalaman puncak batuan dasar, kedalaman bor, dan kedalaman muka air tanah (G.W.L). Tebal tanah penutup dihitung sebagai kedalaman puncak batuan dasar, sedangkan elevasi MAT dihitung dari elevasi tanah dikurangi kedalaman MAT.</p>
+    ${tbl}
+    <div class="cap">Tabel 1. Data dasar 13 lubang bor dan nilai turunan isopach serta MAT.</div>
+
+    <h2>2. Metode</h2>
+    <p><b>Interpolasi.</b> Nilai pada titik grid dihitung dengan inverse distance weighting pangkat dua (bobot 1/d&sup2;) terhadap 13 lubang bor pada grid 56&times;56. <b>Garis kontur</b> diambil dengan algoritme marching squares, dengan interval ${MODES.iso.step} m untuk isopach dan elevasi MAT serta ${MODES.dep.step} m untuk kedalaman MAT. <b>Skala peta</b> dipaksa 1:1 pada arah mendatar dan tegak sehingga jarak pada peta dapat diukur langsung. <b>Kontur tepi</b> adalah hasil ekstrapolasi di luar sebaran titik bor.</p>
+    <p><b>Berkas DXF.</b> Ekspor DXF memuat lapisan ${LAYER[MODE]} (polyline kontur dengan elevasi garis pada sumbu Z), LABEL_KONTUR (teks nilai kontur), TITIK_BOR (lingkaran, titik, dan label nilai), serta BATAS_PETA. Koordinat ditulis dalam UTM meter sehingga dapat langsung ditumpuk pada peta topografi atau model 3D.</p>
+
+    <h2>3. Hasil</h2>
+    <h3>3.1 Isopach tanah penutup</h3>
+    <p>Tebal tanah penutup berkisar ${n(si.min)} m (${si.minId}) sampai ${n(si.max)} m (${si.maxId}) dengan rerata ${n(si.mean)} m dan rentang ${n(si.max-si.min)} m. Selisih sebesar itu dalam jarak beberapa ratus meter menunjukkan permukaan batuan dasar yang tidak rata.</p>
+    <h3>3.2 Elevasi muka air tanah</h3>
+    <p>Elevasi MAT berkisar ${n(sm.min)} m dpl (${sm.minId}) sampai ${n(sm.max)} m dpl (${sm.maxId}) dengan beda tinggi ${n(sm.max-sm.min)} m. Pola kontur mengikuti topografi, yang menandakan sistem air tanah bebas yang terhubung dengan permukaan.</p>
+    <h3>3.3 Kedalaman muka air tanah</h3>
+    <p>Kedalaman MAT berkisar ${n(sd.min)} m bgs (${sd.minId}) sampai ${n(sd.max)} m bgs (${sd.maxId}) dengan rerata ${n(sd.mean)} m. Zona MAT dangkal berada pada lubang dengan puncak batuan dasar tinggi, tempat air keluar sebagai rembesan di kaki lereng.</p>
+
+    <h2>4. Risalah Teknis</h2>
+    ${ris}
+
+    <h2>5. Kesimpulan</h2>
+    ${con}
+
+    <h2>6. Saran Teknis</h2>
+    <ul>
+      <li><b>P1 &middot; Pengendalian air.</b> Lakukan dewatering pada zona tanah penutup tebal dengan MAT dangkal (${tebalMax.id}, BH-12) sampai muka air minimal 1,5 m di bawah dasar galian, dan arahkan drainase permukaan keluar dari area kerja.</li>
+      <li><b>P1 &middot; Verifikasi tebal.</b> Uji CPT atau seismik refraksi pada grid 50 m di antara lubang bor sebelum pengupasan, khususnya pada jalur ${tebalMax.id} menuju ${tebalMin.id} yang gradien tebalnya paling tajam.</li>
+      <li><b>P2 &middot; Pemantauan.</b> Pasang piezometer pada ${tebalMax.id}, ${tebalMin.id}, dan BH-07 dengan ambang peringatan kenaikan muka air 0,5 m per hari dan pembacaan mingguan.</li>
+      <li><b>P2 &middot; Angka desain.</b> Gunakan elevasi MAT desain sebesar nilai terukur dikurangi 0,5 m untuk analisis stabilitas lereng pada tab 10, dan tinjau ulang saat musim hujan.</li>
+      <li><b>P3 &middot; Ketelitian peta.</b> Tambahkan 4 sampai 6 titik bor pada jarak lebih dari 150 m dari titik terdekat agar kontur isopach dapat dipakai sebagai dasar kuantitas pengupasan.</li>
+      <li><b>P3 &middot; Pemanfaatan DXF.</b> Gunakan DXF kontur sebagai dasar model permukaan 3D dan hitung volume pengupasan per blok dengan memotong kontur isopach terhadap rencana elevasi.</li>
+    </ul>
+
+    <h2>Lampiran A &middot; Peta Kontur (${modeName})</h2>
+    ${img?`<img src="${img}" alt="Peta kontur ${modeName}"><div class="cap">Gambar 1. Peta kontur ${modeName}, kontur tiap ${MODES[MODE].step} m, skala 1:1, koordinat UTM.</div>`:'<p>Gambar peta tidak dapat disertakan pada ekspor ini.</p>'}
+
+    <h2>Lampiran B &middot; Batasan</h2>
+    <p>Peta bersifat indikatif. Dengan 13 titik bor untuk koridor sekitar 800 m &times; 700 m, satu titik mewakili lebih kurang 43.000 m&sup2;. Pembacaan MAT dilakukan saat pemboran sehingga dapat berubah mengikuti musim. Nilai kontur di tepi peta adalah ekstrapolasi dan tidak boleh dipakai sebagai dasar kuantitas final tanpa penyelidikan tambahan.</p>
+
+    <div class="foot">Dokumen dihasilkan otomatis oleh Geologi Command Centre Pro v6.2 &middot; Tab 12 Peta Kontur &middot; ${hoy}<br>
+    Penyusun: Mohamad Hartadi &middot; Data: log bor dan log G.W.L Pad C Extension</div>
+    </body></html>`;
+  }
+  function dl(name,text,mime,bom){
+    const blob=new Blob([(bom?'\ufeff':'')+text],{type:mime});
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1600);
+    return name;
+  }
+  function expWord(){
+    const tgl=new Date().toISOString().slice(0,10);
+    const name=dl(`Laporan_Topik_Peta_Kontur_${MODE.toUpperCase()}_${tgl}.doc`, wordBuild(), 'application/msword', true);
+    toast&&toast('Laporan Word diunduh: '+name);
+  }
+  function expDxf(){
+    const r=dxfBuild(), tgl=new Date().toISOString().slice(0,10);
+    const name=dl(`Kontur_${LAYER[MODE]}_${tgl}.dxf`, r.text, 'application/dxf', false);
+    toast&&toast(`DXF diunduh: ${r.nPl} polyline kontur, ${r.nPt} titik bor`);
+  }
+  window.ktExport={word:()=>wordBuild(), dxf:()=>dxfBuild(), expWord, expDxf};
+  function bindExport(){
+    ['ktWord','ktWord2'].forEach(id=>{ const b=document.getElementById(id); if(b&&!b.__b){ b.__b=1; b.addEventListener('click',expWord); } });
+    ['ktDxf','ktDxf2'].forEach(id=>{ const b=document.getElementById(id); if(b&&!b.__b){ b.__b=1; b.addEventListener('click',expDxf); } });
+    const r=document.getElementById('ktRep');
+    if(r&&!r.__b){ r.__b=1;
+      r.innerHTML=`<p><b>Isi laporan topik.</b> Berkas Word memuat ringkasan eksekutif, dasar data 13 lubang bor, metode interpolasi dan kontur, hasil isopach, elevasi MAT dan kedalaman MAT, risalah teknis, kesimpulan, enam saran teknis, gambar peta, serta batasan. Berkas DXF memuat kontur sebagai polyline berkoordinat UTM dengan elevasi garis pada sumbu Z, label nilai kontur, titik bor beserta nilai, dan batas peta.</p>
+      <p class="mut" style="font-size:10.6px">Nama berkas: Laporan_Topik_Peta_Kontur_&lt;MODE&gt;_&lt;tanggal&gt;.doc dan Kontur_&lt;LAYER&gt;_&lt;tanggal&gt;.dxf. Mode yang diekspor mengikuti tombol peta yang sedang aktif.</p>`;
+    }
+  }
+
   window.ktRender=boot;
   window.addEventListener('gcc-theme',()=>setTimeout(()=>{ try{ if($('#ktCv')){drawCanvas(CACHE[MODE]||build(MODE)); svgMap(CACHE[MODE]||build(MODE));} }catch(e){} },120));
   if(typeof window.switchTab==='function'){
@@ -11339,6 +11567,17 @@ html.light table.ktTb td:first-child{font-family:var(--sans);font-weight:800;col
 html.light #ktInfo{margin-left:0;width:100%}}
 @media(max-width:560px){html.light .ktKpi{grid-template-columns:repeat(2,minmax(0,1fr))}
 html.light .ktChip{font-size:10px;padding:6px 9px}}
+html.light .ktExp{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(13,159,111,0.45);border-radius:9px;
+  background:linear-gradient(180deg,rgba(16,185,129,.22),rgba(13,148,136,.14));color:var(--ink);
+  font-family:var(--sans);font-size:10.6px;font-weight:800;letter-spacing:.06em;padding:7px 11px;cursor:pointer;transition:.15s}
+html.light .ktExp svg{width:14px;height:14px;flex:0 0 auto}
+html.light .ktExp:hover{border-color:var(--green);box-shadow:0 0 0 3px rgba(13,159,111,0.14);transform:translateY(-1px)}
+html.light .ktExp:active{transform:none}
+html.light .ktExp.big{font-size:11.6px;padding:9px 15px}
+html.light .ktExp.big svg{width:16px;height:16px}
+html.light .ktRepBar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+@media(max-width:560px){html.light .ktExp{font-size:10px;padding:6px 9px}
+html.light .ktExp.big{font-size:10.6px;padding:8px 11px}}
 html.light #musicFab{position:fixed;right:18px;bottom:18px;z-index:8500;width:62px;height:62px;border-radius:50%;cursor:pointer;
   border:1px solid rgba(7,154,219,0.45);background:radial-gradient(circle at 32% 28%,#0e7f63,#f4f5f6 70%);
   color:#e8f3f9;display:grid;place-items:center;box-shadow:0 14px 40px rgba(15,60,90,0.121),0 0 0 1px rgba(255,255,255,.06)}
@@ -11536,6 +11775,7 @@ html.light h1{font-size:18pt;color:#13629b}
 html.light h2{font-size:14pt;color:#13629b;border-bottom:1px solid #13629b;margin-top:16pt}
 html.light h3{font-size:12pt}
 html.light p{margin:4pt 0}
+html.light ${CSS}
 /* ==== palet terang utama (menang atas hasil transformasi) ==== */
 html.light{--bg:#eef5fb;--bg2:#e6eff8;--bg3:#d9e8f4;--panel:rgba(255,255,255,.93);--panel2:#ffffff;
   --line:rgba(12,74,110,.16);--line2:rgba(12,74,110,.30);--ink:#0a2233;--ink2:#17384c;--mut:#3d6076;--mut2:#557a90;
