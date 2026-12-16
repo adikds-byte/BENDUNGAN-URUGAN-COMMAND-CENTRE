@@ -316,56 +316,132 @@ html:not(.dark) .benchEdRow{color:#475569}
 .impFoot{display:flex;gap:6px;justify-content:flex-end;padding:10px 16px;border-top:1px solid rgba(30,41,59,.9);background:rgba(2,10,22,.5);flex-wrap:wrap}
 @media(max-width:620px){.impCard{width:96vw;max-height:94vh}.impBody{padding:10px}.impCtl{grid-template-columns:1fr}.impFoot button{flex:1}}
 
-/* ---------- BOOT BUMI 3D ---------- */
-#boot{position:fixed;inset:0;z-index:300;background:radial-gradient(900px 600px at 50% 45%,#062a3a,#020617 72%);overflow:hidden;transition:opacity .7s ease}
-#bootGlobeWrap,#ssGlobeWrap{position:absolute;inset:0;overflow:hidden}
-#bootGlobeWrap canvas,#ssGlobeWrap canvas{width:100%!important;height:100%!important;display:block}
-.bootVeil{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 42%,rgba(2,6,23,0) 34%,rgba(2,6,23,.28) 64%,rgba(2,6,23,.88) 100%);pointer-events:none}
-.bootTop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px;z-index:2;flex-wrap:wrap}
-.bootBrand{display:flex;align-items:center;gap:10px}
-.bootLogo{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#065f46,#0e7490);border:1.4px solid rgba(110,231,183,.55);box-shadow:0 0 22px rgba(16,185,129,.35);color:#ecfeff;font-size:17px}
-.bootKicker{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.28em;color:#6ee7b7;font-weight:800}
-.bootBrandName{font-family:'Orbitron',sans-serif;font-size:clamp(12px,1.5vw,16px);font-weight:900;color:#f8fafc;letter-spacing:.05em}
-.bootBrandName b{color:#fbbf24}
-.bootClockBox{text-align:right;min-width:170px}
-.bootClock{font-family:'Orbitron',sans-serif;font-size:clamp(22px,3.2vw,36px);font-weight:900;line-height:1;background:linear-gradient(92deg,#22d3ee,#a5f3fc 35%,#ffffff 55%,#fef3c7 72%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(2,6,23,.9)) drop-shadow(0 0 16px rgba(34,211,238,.35))}
-.bootWib{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#7dd3fc;letter-spacing:.2em;margin-top:2px}
-.bootDate{font-family:'JetBrains Mono',monospace;font-size:10px;color:#bae6fd;margin-top:6px;font-weight:700}
-.bootHijri{font-family:'JetBrains Mono',monospace;font-size:10px;color:#fcd34d;font-weight:700}
-.bootPanel{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(520px,92vw);z-index:2;text-align:center;background:rgba(2,10,22,.62);border:1.3px solid rgba(34,211,238,.28);border-radius:16px;padding:16px 18px;backdrop-filter:blur(12px);box-shadow:0 22px 60px rgba(0,0,0,.55)}
-.bootTitle{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:900;letter-spacing:.14em;color:#a7f3d0}
-.bootSub{font-family:'JetBrains Mono',monospace;font-size:8.6px;color:#7c8ea6;letter-spacing:.08em;margin-top:4px}
-.bootBarWrap{height:5px;border-radius:99px;background:rgba(15,23,42,.9);overflow:hidden;margin:12px 0 7px;border:1px solid rgba(51,65,85,.7)}
-#bootBar{height:100%;width:6%;background:linear-gradient(90deg,#10b981,#22d3ee,#fbbf24);border-radius:99px;transition:width .35s ease;box-shadow:0 0 12px rgba(34,211,238,.6)}
-.bootStage{font-family:'JetBrains Mono',monospace;font-size:9px;color:#94a3b8;min-height:14px}
-.bootSkip{margin-top:10px;background:transparent;border:1px solid rgba(148,163,184,.35);color:#94a3b8;border-radius:99px;padding:4px 12px;font-family:'JetBrains Mono',monospace;font-size:8.6px;cursor:pointer;transition:.2s}
-.bootSkip:hover{color:#6ee7b7;border-color:rgba(110,231,183,.6)}
-.bootFoot{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:8px;color:#475569;z-index:2;letter-spacing:.08em}
-@media(max-width:620px){.bootTop{display:block;padding:14px}.bootPanel{bottom:7%;padding:13px 14px}.bootFoot{display:none}.bootClockBox{min-width:0;text-align:left;margin-top:6px}.bootClock{font-size:27px}.bootLogo{width:34px;height:34px;font-size:15px}}
-/* ---------- SCREENSAVER BUMI 3D ---------- */
-#screensaver{position:fixed;inset:0;z-index:290;background:radial-gradient(900px 600px at 50% 45%,#062a3a,#020617 72%);overflow:hidden;display:none}
-.ssVeil{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 40%,rgba(2,6,23,0) 34%,rgba(2,6,23,.32) 66%,rgba(2,6,23,.92) 100%);pointer-events:none}
-.ssTop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:22px 26px;z-index:2;flex-wrap:wrap}
-.ssBrand{display:flex;align-items:center;gap:10px}
-.ssLogo{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(2,10,22,.7);border:1.3px solid rgba(34,211,238,.5);color:#67e8f9;font-size:16px;box-shadow:0 0 20px rgba(34,211,238,.3)}
-.ssBrandName{font-family:'Orbitron',sans-serif;font-size:clamp(10px,1.2vw,13px);font-weight:900;color:#e2e8f0;letter-spacing:.08em}
-.ssBrandSub{font-family:'JetBrains Mono',monospace;font-size:8.4px;color:#64748b;letter-spacing:.1em}
-.ssClockBox{text-align:right}
-.ssClock{font-family:'Orbitron',sans-serif;font-size:clamp(30px,6.2vw,64px);font-weight:900;line-height:1;background:linear-gradient(92deg,#22d3ee,#a5f3fc 30%,#ffffff 50%,#fef3c7 70%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(2,6,23,.95)) drop-shadow(0 0 22px rgba(34,211,238,.4))}
-.ssWib{font-family:'JetBrains Mono',monospace;font-size:9px;color:#7dd3fc;letter-spacing:.24em;margin-top:3px}
-.ssDate{font-family:'JetBrains Mono',monospace;font-size:clamp(10px,1.2vw,13px);color:#bae6fd;font-weight:700;margin-top:8px;letter-spacing:.06em}
-.ssHijri{font-family:'JetBrains Mono',monospace;font-size:clamp(10px,1.2vw,13px);color:#fcd34d;font-weight:700;letter-spacing:.06em}
-.ssCard{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(760px,93vw);z-index:2;background:rgba(2,10,22,.78);border:1.4px solid rgba(16,185,129,.38);border-radius:18px;padding:18px 20px;text-align:center;backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.6)}
-.ssCat{font-family:'JetBrains Mono',monospace;font-size:9px;color:#34d399;font-weight:900;letter-spacing:.24em}
-.ssQuote{font-size:clamp(13px,1.5vw,17px);color:#f1f5f9;line-height:1.65;margin:10px 0 0;font-style:italic;min-height:52px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
-.ssQuote span[dir=rtl]{font-style:normal;font-size:1.15em;line-height:1.9}
-.ssWho{font-family:'JetBrains Mono',monospace;font-size:8.6px;color:#64748b;margin-top:8px;min-height:12px;letter-spacing:.05em}
-.ssBtns{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
-.ssIdx{font-family:'JetBrains Mono',monospace;font-size:8.4px;color:#475569;margin-top:7px}
-.ssHint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:8.6px;color:#64748b;z-index:3;letter-spacing:.08em;animation:ssHint 3s ease-in-out infinite}
-@keyframes ssHint{0%,100%{opacity:.45}50%{opacity:.95}}
-@media(max-width:620px){.ssTop{display:block;padding:14px}.ssClockBox{text-align:left;margin-top:6px}.ssClock{font-size:34px}.ssCard{bottom:5%;padding:14px}.ssHint{bottom:8px;font-size:8px}.ssBrandSub{display:none}}
+/* ---------- BOOT BUMI 3D (GAYA HLP) ---------- */
+#boot{
+  position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:clamp(16px,3vh,30px);overflow:hidden;
+  background:radial-gradient(ellipse at center,#07162c 0%,#020617 72%,#01030a 100%);
+  transition:opacity .65s ease,visibility .65s ease;
+}
+#boot.gone{opacity:0;visibility:hidden;pointer-events:none}
+#loadingEarthCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;cursor:grab}
+#loadingEarthCanvas:active{cursor:grabbing}
+.bootVeil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 48%,rgba(2,6,23,0) 34%,rgba(2,6,23,.52) 72%,rgba(2,6,23,.88) 100%);
+}
+.bootTop{position:relative;z-index:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bootBadge{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;
+  background:rgba(2,6,23,.78);border:1px solid rgba(56,189,248,.45);backdrop-filter:blur(8px);
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#e0f2fe;
+}
+.ehDot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981;animation:pulse 1.6s infinite}
+.bootIn{
+  position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 26px;text-align:center;
+  border-radius:24px;background:radial-gradient(120% 130% at 50% 45%,rgba(2,8,20,.66),rgba(2,8,20,.28) 68%,transparent 88%);
+  backdrop-filter:blur(4px);max-width:min(780px,95vw);pointer-events:none;
+}
+.bootKicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.26em;color:#38bdf8;font-weight:800}
+.bootTitle{font-family:'Orbitron',sans-serif;font-size:clamp(19px,3.2vw,30px);font-weight:900;margin:2px 0;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.85)}
+.bootClock{
+  font-family:'Orbitron',sans-serif;font-size:clamp(40px,8vw,72px);font-weight:900;line-height:1;
+  background:linear-gradient(100deg,#a7f3d0,#38bdf8 52%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.85));
+}
+.bootCalPill{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:4px;
+  padding:6px 16px;border-radius:999px;background:rgba(2,6,23,.82);border:1px solid rgba(56,189,248,.48);
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;
+}
+.bootDate{color:#34d399;font-weight:800;text-transform:uppercase}
+.bootHijri{color:#fbbf24;font-weight:800}
+.bootBar{width:min(400px,82vw);height:7px;border-radius:999px;background:rgba(56,189,248,.18);overflow:hidden;margin-top:10px;border:1px solid rgba(56,189,248,.3)}
+.bootBar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b);transition:width .28s}
+.bootStage{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:#cbd5e1;margin-top:4px}
+.bootActions{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 
+/* ---------- SCREENSAVER BUMI 3D + ORBIT MODUL (GAYA HLP) ---------- */
+#screensaver{
+  position:fixed;inset:0;z-index:98000;display:none;overflow:hidden;
+  background:radial-gradient(ellipse at center,#07162c 0%,#020617 75%,#000 100%);
+  opacity:0;transition:opacity .45s ease;
+}
+#screensaver.on{display:block}
+#screensaver.vis{opacity:1}
+#ssEarthCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;cursor:grab}
+#ssEarthCanvas:active{cursor:grabbing}
+#ssOrbitLayer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#ssVeil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 46%,rgba(2,6,23,0) 38%,rgba(2,6,23,.48) 74%,rgba(2,6,23,.86) 100%);
+}
+.ssIn{position:relative;z-index:6;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(14px,2.6vh,28px);pointer-events:none}
+.ssTopBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;pointer-events:auto}
+.ssBrandBox{
+  display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;
+  background:rgba(2,6,23,.78);border:1px solid rgba(56,189,248,.45);backdrop-filter:blur(8px);
+}
+.ssCenter{text-align:center;margin:auto 0;pointer-events:none}
+.ssKicker{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.26em;color:#38bdf8;font-weight:800}
+.ssSubTitle{font-size:clamp(14px,2vw,20px);font-weight:800;color:#fde68a;margin:3px 0;text-shadow:0 0 18px rgba(250,204,21,.45)}
+.ssClock{
+  font-family:'Orbitron',sans-serif;font-size:clamp(42px,8.8vw,90px);font-weight:900;line-height:1;
+  background:linear-gradient(100deg,#67e8f9,#ffffff 48%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.9));
+}
+.ssCalPill{
+  display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:6px;
+  padding:7px 18px;border-radius:999px;background:rgba(2,6,23,.84);border:1px solid rgba(56,189,248,.5);
+  font-family:'JetBrains Mono',monospace;font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);
+}
+.ssDates{color:#34d399;font-weight:800;text-transform:uppercase}
+.ssHij{color:#fbbf24;font-weight:800}
+
+.ssQuoteBox{
+  max-width:min(780px,94vw);width:100%;text-align:center;padding:15px 20px;border-radius:18px;pointer-events:auto;
+  background:rgba(2,8,20,.86);border:1.5px solid rgba(250,204,21,.48);backdrop-filter:blur(12px);
+  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 22px rgba(250,204,21,.15);
+}
+.ssQhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(148,163,184,.2);padding-bottom:8px;margin-bottom:8px;font-family:'JetBrains Mono',monospace;font-size:10.5px}
+.ssCatTabs{display:flex;flex-wrap:wrap;gap:5px}
+.ssCatBtn{padding:4px 9px;border-radius:8px;border:1px solid rgba(56,189,248,.3);background:rgba(15,23,42,.85);color:#cbd5e1;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;cursor:pointer;transition:.16s}
+.ssCatBtn.on{background:#0d9488;border-color:#2dd4bf;color:#fff}
+.ssQtag{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#fbbf24;margin-bottom:4px;font-weight:800}
+.ssQar{font-size:clamp(18px,2.5vw,25px);line-height:1.9;color:#fef08a;direction:rtl;font-family:"Traditional Arabic","Scheherazade New","Segoe UI",serif;margin-bottom:4px}
+.ssQlatin{font-size:11.5px;font-style:italic;color:#7dd3fc;margin-bottom:4px}
+.ssQtext{font-size:clamp(13px,1.75vw,16.5px);color:#f8fafc;font-weight:600;line-height:1.55}
+.ssQsrc{font-size:10.5px;color:#94a3b8;margin-top:5px;font-family:'JetBrains Mono',monospace}
+.ssBar{width:min(420px,80vw);height:4px;border-radius:3px;background:rgba(56,189,248,.18);overflow:hidden;margin:9px auto 0}
+.ssBar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b)}
+.ssBtn{border:1px solid rgba(56,189,248,.42);background:rgba(10,34,51,.85);color:#f1f5f9;border-radius:10px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;transition:.16s}
+.ssBtn:hover{background:rgba(56,189,248,.26)}
+.ssBtn.cyan{background:rgba(8,145,178,.85);border-color:#38bdf8}
+.ssBtn.amber{border-color:rgba(245,158,11,.55);color:#fcd34d}
+.ssBtn.rose{background:#e11d48;border-color:#fb7185;color:#fff}
+
+/* Pil Modul Mengorbit Bumi 3D */
+.orbit-mod-btn{
+  position:absolute;top:50%;left:50%;margin-top:-15px;margin-left:-82px;
+  background:rgba(2,6,23,.86);border:1px solid rgba(20,184,166,.75);color:#5eead4;
+  padding:6px 13px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
+  white-space:nowrap;pointer-events:auto;cursor:pointer;
+  box-shadow:0 0 16px rgba(20,184,166,.4);
+  animation:floatOrbitMod 9.5s linear forwards;
+  display:inline-flex;gap:6px;align-items:center;
+}
+.orbit-mod-btn:hover{background:rgba(20,184,166,.3);border-color:#facc15;color:#fef08a}
+@keyframes floatOrbitMod{
+  0%{opacity:0;transform:rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle))) scale(.65)}
+  15%{opacity:.95;transform:rotate(calc(var(--angle) + 20deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 20deg))) scale(1)}
+  85%{opacity:.95;transform:rotate(calc(var(--angle) + 95deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 95deg))) scale(1)}
+  100%{opacity:0;transform:rotate(calc(var(--angle) + 115deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--angle) + 115deg))) scale(.65)}
+}
+@media(max-width:620px){
+  .bootTop,.ssTopBar{padding:10px}
+  .bootIn{padding:14px 16px}
+  .ssQuoteBox{padding:12px 13px}
+}
 
 /* ---------- RUN ANALISIS ---------- */
 .runFab{position:absolute;right:10px;bottom:10px;z-index:6;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;border:1px solid rgba(110,231,183,.55);background:linear-gradient(135deg,#059669,#0891b2);color:#ecfeff;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:800;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 18px rgba(16,185,129,.35);transition:.2s}
@@ -570,72 +646,107 @@ html:not(.dark) .benchEdRow{color:#475569}
 </style>
 </head>
 <body>
-<!-- ============ BOOT BUMI 3D ============ -->
-<div id="boot">
-  <div id="bootGlobeWrap"></div>
+<!-- ============ BOOT BUMI 3D (GAYA HLP) ============ -->
+<div id="boot" role="dialog" aria-label="Memuat Bendungan Urugan Command Centre Pro">
+  <div id="loadingEarthCanvas" title="Geser untuk memutar Bumi 3D • Scroll untuk Zoom In/Out"></div>
   <div class="bootVeil"></div>
+
   <div class="bootTop">
-    <div class="bootBrand">
-      <div class="bootLogo"><i class="fa-solid fa-water"></i></div>
-      <div>
-        <div class="bootKicker">BENDUNGAN URUGAN</div>
-        <div class="bootBrandName">COMMAND CENTRE <b>PRO</b></div>
-      </div>
+    <div class="bootBadge">
+      <span class="ehDot"></span>
+      <span>THREE.JS REALISTIC EARTH ENGINE &bull; WAYAPU DAM STA 0+280</span>
     </div>
-    <div class="bootClockBox">
-      <div id="bootClock" class="bootClock">--:--:--</div>
-      <div class="bootWib">WIB · UTC+7</div>
-      <div id="bootDate" class="bootDate">--</div>
-      <div id="bootHijri" class="bootHijri">--</div>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="ssBtn cyan" onclick="zoomEarthInstance(bootEarthObj,-6)">+ Zoom</button>
+      <button type="button" class="ssBtn" onclick="zoomEarthInstance(bootEarthObj,6)">&minus; Zoom</button>
+      <button type="button" class="ssBtn amber" onclick="resetEarthInstance(bootEarthObj)">&#10226; Reset</button>
     </div>
   </div>
-  <div class="bootPanel">
-    <div class="bootTitle">MEMUAT MODEL GEOTEKNIK</div>
-    <div class="bootSub">Rembesan · Stabilitas · Zonasi · Laporan</div>
-    <div class="bootBarWrap"><div id="bootBar"></div></div>
-    <div id="bootStage" class="bootStage">Menyiapkan mesin komputasi…</div>
-    <button id="bootSkip" class="bootSkip" onclick="bootSkip()">Lewati <i class="fa-solid fa-forward"></i></button>
+
+  <div class="bootIn">
+    <div class="bootKicker">REMBESAN &bull; STABILITAS LERENG &bull; ZONASI INTI–FILTER–SHELL</div>
+    <div class="bootTitle">Bendungan Urugan Command Centre Pro</div>
+    <div class="bootClock" id="bootClock">--:--:--</div>
+    <div class="bootCalPill">
+      <span class="bootDate" id="bootDate">Memuat kalender Masehi…</span>
+      <span style="color:#64748b">|</span>
+      <span class="bootHijri" id="bootHijri">&#9790; Memuat kalender Hijriyah…</span>
+    </div>
+    <div class="bootBar"><i id="bootBar"></i></div>
+    <div class="bootStage" id="bootStage">Menginisialisasi Bumi 3D Nyata &amp; mesin geoteknik…</div>
   </div>
-  <div class="bootFoot">WayApu Dam STA 0+280 · Inti lempung · Filter halus &amp; kasar · Random batu</div>
+
+  <div class="bootActions">
+    <button type="button" id="btnHoldBootScreen" class="ssBtn amber" onclick="toggleHoldBootScreen()">&#9208; Tahan Loading (Eksplorasi 3D)</button>
+    <button type="button" class="ssBtn cyan" onclick="bootFinish()">&#9654; Masuk ke Dasbor</button>
+  </div>
 </div>
 
-<!-- ============ SCREENSAVER BUMI 3D ============ -->
-<div id="screensaver">
-  <div id="ssGlobeWrap"></div>
-  <div class="ssVeil"></div>
-  <div class="ssTop">
-    <div class="ssBrand">
-      <div class="ssLogo"><i class="fa-solid fa-earth-asia"></i></div>
-      <div>
-        <div class="ssBrandName">BENDUNGAN URUGAN COMMAND CENTRE</div>
-        <div class="ssBrandSub">Rembesan · Stabilitas · Keselamatan</div>
-      </div>
-    </div>
-    <div class="ssClockBox">
-      <div id="ssClock" class="ssClock">--:--:--</div>
-      <div class="ssWib">WIB · UTC+7</div>
-      <div id="ssDate" class="ssDate">--</div>
-      <div id="ssHijri" class="ssHijri">--</div>
-    </div>
-  </div>
+<!-- ============ SCREENSAVER BUMI 3D + ORBIT MODUL + DOA/HIKMAH ============ -->
+<div id="screensaver" aria-hidden="true">
+  <div id="ssEarthCanvas" title="Geser untuk memutar Bumi 3D • Scroll untuk Zoom In/Out"></div>
+  <div id="ssOrbitLayer"></div>
+  <div id="ssVeil"></div>
+
   <div class="ssWalker" aria-hidden="true">
     <video class="walkerVid" data-walker="1" muted loop playsinline preload="auto"></video>
     <div class="wkFloor"></div>
   </div>
-  <div class="ssCard">
-    <div id="ssCat" class="ssCat">RENUNGAN</div>
-    <p id="ssQuote" class="ssQuote">—</p>
-    <div id="ssWho" class="ssWho"></div>
-    <div class="ssBtns">
-      <button class="btn btn-s" onclick="ssStep(-1)" style="padding:5px 10px" title="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-      <button class="btn btn-s" onclick="ssPause()" id="ssPauseBtn" style="padding:5px 12px"><i class="fa-solid fa-pause"></i> Jeda</button>
-      <button class="btn btn-s" onclick="ssStep(1)" style="padding:5px 10px" title="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="btn btn-p" onclick="ssToggle(false)" style="padding:5px 14px"><i class="fa-solid fa-xmark"></i> Tutup</button>
+
+  <div class="ssIn">
+    <div class="ssTopBar">
+      <div class="ssBrandBox">
+        <span style="font-size:20px">&#127758;</span>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:800;color:#fff">SCREENSAVER 3D — BENDUNGAN URUGAN COMMAND CENTRE PRO</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9.8px;color:#67e8f9">Bumi 3D Nyata &bull; Orbit Modul Bendungan &bull; Motivasi &amp; Doa</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button type="button" class="ssBtn cyan" onclick="zoomEarthInstance(ssEarthObj,-6)">+ Zoom</button>
+        <button type="button" class="ssBtn" onclick="zoomEarthInstance(ssEarthObj,6)">&minus; Zoom</button>
+        <button type="button" class="ssBtn amber" onclick="resetEarthInstance(ssEarthObj)">&#10226; Reset</button>
+        <button type="button" class="ssBtn rose" onclick="ssToggle(false)">&#9211; Tutup</button>
+      </div>
     </div>
-    <div id="ssIdx" class="ssIdx">1 / 30</div>
+
+    <div class="ssCenter">
+      <div class="ssKicker">ANALISIS GEOTEKNIK &amp; HIDROTEKNIK &bull; MODE SIAGA 3D BUMI NYATA</div>
+      <div class="ssSubTitle">SNI 8460:2017 &bull; USBR &bull; USACE &bull; Bishop / Fellenius / Janbu</div>
+      <div class="ssClock" id="ssClock">--:--:--</div>
+      <div class="ssCalPill">
+        <span class="ssDates" id="ssDate">—</span>
+        <span style="color:#64748b">|</span>
+        <span class="ssHij" id="ssHijri">&#9790; —</span>
+      </div>
+    </div>
+
+    <div class="ssQuoteBox" id="ssQuoteBox">
+      <div class="ssQhead">
+        <div class="ssCatTabs" id="ssCatTabs">
+          <button type="button" class="ssCatBtn on" data-wcat="all" onclick="ssSetCat('all',this)">&#10024; Semua</button>
+          <button type="button" class="ssCatBtn" data-wcat="doa" onclick="ssSetCat('doa',this)">&#129330; Doa</button>
+          <button type="button" class="ssCatBtn" data-wcat="hikmah" onclick="ssSetCat('hikmah',this)">&#128214; Hikmah</button>
+          <button type="button" class="ssCatBtn" data-wcat="motivasi" onclick="ssSetCat('motivasi',this)">&#127775; Motivasi</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <button type="button" class="ssBtn" onclick="ssSpeakQuote()" style="background:#059669;border-color:#34d399;padding:4px 9px">&#128266; Dengarkan</button>
+          <button type="button" class="ssBtn" onclick="ssStep(-1)" style="padding:4px 8px">&#9664;</button>
+          <span id="ssIdx" style="color:#fbbf24;font-weight:800;padding:0 3px">1/10</span>
+          <button type="button" class="ssBtn" onclick="ssStep(1)" style="padding:4px 8px">&#9654;</button>
+          <button type="button" class="ssBtn" id="ssPauseBtn" onclick="ssPause()" style="padding:4px 9px">Jeda</button>
+        </div>
+      </div>
+      <div class="ssQtag" id="ssCat">MOTIVASI</div>
+      <div class="ssQar" id="ssQar" style="display:none"></div>
+      <div class="ssQlatin" id="ssQlatin" style="display:none"></div>
+      <div class="ssQtext" id="ssQuote">—</div>
+      <div class="ssQsrc" id="ssWho">—</div>
+      <div class="ssBar"><i id="ssBar"></i></div>
+    </div>
   </div>
-  <div class="ssHint">Klik di mana saja atau tekan Esc untuk kembali</div>
 </div>
+
 <!-- ============ HEADER ============ -->
 <div style="height:4px;width:100%;background:linear-gradient(90deg,#10b981,#22d3ee,#fbbf24);box-shadow:0 0 18px rgba(16,185,129,.55);position:relative;z-index:30"></div>
 <div class="wrap" style="padding-top:10px">
@@ -4989,7 +5100,7 @@ function initApp() {
   setScen('down');
   window.addEventListener('resize', () => { if (R3) R3.resize(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeLayer(); closeCreator(); if ($('screensaver').style.display === 'block') ssToggle(false); }
+    if (e.key === 'Escape') { closeLayer(); closeCreator(); if ($('screensaver').classList.contains('on')) ssToggle(false); }
   });
 }
 
@@ -5688,172 +5799,232 @@ function flowInit() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', flowInit);
 else flowInit();
 /* ============================================================
-   BUMI 3D · BOOT + SCREENSAVER (three.js r128)
+   BUMI 3D REALISTIS · BOOT + SCREENSAVER + ORBIT MODUL (GAYA HLP)
    ============================================================ */
-const GLOBE = { r: null, scene: null, cam: null, earth: null, clouds: null, group: null, host: null, raf: null, last: 0, ready: false };
+let bootEarthObj = null, ssEarthObj = null;
+let holdBootFlag = false, bootReadyFlag = false;
 
-/* ---------- tekstur cadangan (prosedural) ---------- */
-function globeFallbackTexture() {
-  const c = document.createElement('canvas');
-  c.width = 1024; c.height = 512;
-  const g = c.getContext('2d');
-  const grd = g.createLinearGradient(0, 0, 0, 512);
-  grd.addColorStop(0, '#0a3557'); grd.addColorStop(0.45, '#0f5b8f'); grd.addColorStop(1, '#0a2c4d');
-  g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
-  const P = (pts, fill) => {
-    g.beginPath();
-    pts.forEach((p, i) => {
-      const X = (p[0] + 180) / 360 * 1024, Y = (90 - p[1]) / 180 * 512;
-      i ? g.lineTo(X, Y) : g.moveTo(X, Y);
-    });
-    g.closePath(); g.fillStyle = fill; g.fill();
-  };
-  g.filter = 'blur(2px)';
-  P([[-168, 66], [-150, 71], [-120, 72], [-95, 72], [-80, 63], [-62, 50], [-70, 42], [-82, 25], [-97, 26], [-110, 24], [-118, 33], [-127, 42], [-140, 52], [-160, 56]], '#3f7a45');
-  P([[-80, 12], [-60, 10], [-35, -5], [-40, -22], [-55, -35], [-70, -50], [-75, -40], [-80, -20], [-82, 0]], '#3a7040');
-  P([[-17, 37], [10, 37], [32, 31], [43, 12], [51, -12], [40, -27], [25, -34], [15, -25], [9, -2], [0, 5], [-17, 15]], '#8a7a4a');
-  P([[-10, 36], [30, 45], [60, 50], [100, 55], [140, 50], [170, 60], [180, 66], [160, 71], [100, 75], [60, 70], [30, 60], [10, 55], [-10, 44]], '#4a7d48');
-  P([[68, 24], [88, 22], [92, 10], [80, 8], [72, 18]], '#4f8449');
-  P([[113, -22], [130, -12], [145, -15], [153, -28], [145, -38], [125, -33], [115, -35]], '#8a7442');
-  P([[-45, 60], [-20, 70], [-25, 82], [-55, 82], [-60, 70]], '#dbeafe');
-  P([[-180, -70], [180, -70], [180, -90], [-180, -90]], '#e2e8f0');
-  g.filter = 'none';
-  // gurun & hutan
-  g.globalAlpha = 0.35;
-  P([[10, 30], [35, 30], [40, 18], [20, 16]], '#c9a227');
-  P([[45, 25], [70, 28], [75, 15], [50, 12]], '#c9a227');
-  P([[-60, -5], [-45, -5], [-45, -20], [-60, -20]], '#2f6b3a');
-  g.globalAlpha = 1;
-  const t = new THREE.CanvasTexture(c);
-  t.encoding = THREE.sRGBEncoding;
-  return t;
-}
+const EARTH_TEX = {
+  day: [
+    'https://unpkg.com/three-globe@2.45.5/example/img/earth-blue-marble.jpg',
+    'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg'
+  ],
+  bump: ['https://unpkg.com/three-globe@2.45.5/example/img/earth-topology.png'],
+  spec: [
+    'https://unpkg.com/three-globe@2.45.5/example/img/earth-water.png',
+    'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_specular_2048.jpg'
+  ],
+  clouds: ['https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png']
+};
 
-function globeLoadTextures(mat) {
+function loadTexChain(urls, onOk) {
+  if (!urls || !urls.length) return;
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
-  loader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
-    t => { t.encoding = THREE.sRGBEncoding; mat.map = t; mat.needsUpdate = true; },
-    undefined, () => {});
-  loader.load('https://threejs.org/examples/textures/planets/earth_clouds_1024.png',
-    t => {
-      t.encoding = THREE.sRGBEncoding;
-      if (GLOBE.clouds) { GLOBE.clouds.material.map = t; GLOBE.clouds.material.needsUpdate = true; }
-    }, undefined, () => {});
+  loader.load(urls[0], onOk, undefined, () => loadTexChain(urls.slice(1), onOk));
 }
 
-function globeInit() {
-  if (GLOBE.ready) return true;
-  if (!window.THREE) return false;
+function createProceduralEarthTextures() {
+  const w = 1024, h = 512;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#061a36'); g.addColorStop(0.5, '#0b4687'); g.addColorStop(1, '#061a36');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+  function drawLand(pts, color) {
+    ctx.beginPath();
+    pts.forEach((p, idx) => {
+      const x = (p[0] / 360 + 0.5) * w, y = (0.5 - p[1] / 180) * h;
+      idx ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    });
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+  drawLand([[-10,36],[30,65],[95,70],[160,60],[135,30],[100,5],[70,10],[35,32]], '#1f633e');
+  drawLand([[-16,15],[-5,35],[35,30],[50,10],[35,-30],[15,-33],[8,4]], '#4d6f3c');
+  drawLand([[35,30],[58,22],[52,12],[38,16]], '#9c834f');
+  drawLand([[95,5],[105,-1],[106,-6],[98,1]], '#16a34a');
+  drawLand([[105,-6],[114.5,-8.2],[113.5,-8.9],[106,-7]], '#22c55e');
+  drawLand([[109,2],[118,4],[117,-3.5],[110,-3]], '#15803d');
+  drawLand([[119,-1],[125,-2],[123,-5],[119,-5]], '#16a34a');
+  drawLand([[131,-2],[141,-4],[141,-9],[132,-7]], '#15803d');
+  drawLand([[114,-22],[131,-12],[150,-22],[147,-38],[115,-34]], '#8c5d33');
+  drawLand([[-160,62],[-70,58],[-80,25],[-100,15],[-125,45]], '#27613d');
+  drawLand([[-78,10],[-35,-6],[-58,-38],[-72,-45],[-78,-4]], '#1c6b36');
+
+  const cCv = document.createElement('canvas'); cCv.width = w; cCv.height = h;
+  const cCtx = cCv.getContext('2d');
+  for (let i = 0; i < 440; i++) {
+    const x = Math.random() * w, y = Math.random() * h, r = 14 + Math.random() * 52;
+    const cg = cCtx.createRadialGradient(x, y, 1, x, y, r);
+    cg.addColorStop(0, 'rgba(255,255,255,0.26)');
+    cg.addColorStop(1, 'rgba(255,255,255,0)');
+    cCtx.fillStyle = cg;
+    cCtx.beginPath(); cCtx.arc(x, y, r, 0, Math.PI * 2); cCtx.fill();
+  }
+  return { day: new THREE.CanvasTexture(cv), clouds: new THREE.CanvasTexture(cCv) };
+}
+
+function RealisticEarth3D(container, opts = {}) {
+  if (!container || typeof THREE === 'undefined') return null;
+  container.innerHTML = '';
+  const W = Math.max(container.clientWidth || window.innerWidth, 260);
+  const H = Math.max(container.clientHeight || window.innerHeight, 260);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 3000);
+  const defaultZ = opts.camZ || 54;
+  camera.position.set(0, opts.camY || 1.5, defaultZ);
+
+  let renderer;
   try {
-    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    if ('outputEncoding' in r) r.outputEncoding = THREE.sRGBEncoding;
-    const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(36, 1, 0.1, 120);
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (e) { return null; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(W, H);
+  renderer.setClearColor(0x000000, 0);
+  container.appendChild(renderer.domElement);
 
-    // bintang
-    const N = 1400, pos = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) {
-      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, rr = 14 + Math.random() * 30;
-      const s = Math.sqrt(1 - u * u);
-      pos[i * 3] = Math.cos(th) * s * rr;
-      pos[i * 3 + 1] = u * rr;
-      pos[i * 3 + 2] = Math.sin(th) * s * rr;
+  scene.add(new THREE.AmbientLight(0xaad4ff, 0.88));
+  const sun = new THREE.DirectionalLight(0xfff6e0, 1.38);
+  sun.position.set(110, 42, 95);
+  scene.add(sun);
+  const rim = new THREE.DirectionalLight(0x38bdf8, 0.65);
+  rim.position.set(-100, -35, -80);
+  scene.add(rim);
+
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(2000 * 3);
+  for (let i = 0; i < 2000; i++) {
+    const r = 180 + Math.random() * 420;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    starPos[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+    starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    starPos[i * 3 + 2] = r * Math.cos(phi);
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.95, transparent: true, opacity: 0.88 }));
+  scene.add(stars);
+
+  const earthGroup = new THREE.Group();
+  scene.add(earthGroup);
+
+  const radius = opts.radius || 21;
+  const proc = createProceduralEarthTextures();
+
+  const earthMat = new THREE.MeshPhongMaterial({
+    map: proc.day, bumpScale: 0.45, specular: new THREE.Color(0x38bdf8), shininess: 20
+  });
+  earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 64), earthMat));
+
+  loadTexChain(EARTH_TEX.day, t => { t.anisotropy = 4; earthMat.map = t; earthMat.needsUpdate = true; });
+  loadTexChain(EARTH_TEX.bump, t => { earthMat.bumpMap = t; earthMat.bumpScale = 0.55; earthMat.needsUpdate = true; });
+  loadTexChain(EARTH_TEX.spec, t => { earthMat.specularMap = t; earthMat.needsUpdate = true; });
+
+  const cloudMat = new THREE.MeshPhongMaterial({ map: proc.clouds, transparent: true, opacity: 0.86, depthWrite: false });
+  const cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.015, 64, 64), cloudMat);
+  earthGroup.add(cloudMesh);
+  loadTexChain(EARTH_TEX.clouds, t => { cloudMat.map = t; cloudMat.opacity = 0.9; cloudMat.needsUpdate = true; });
+
+  const atmosMat = new THREE.ShaderMaterial({
+    vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vN; void main(){ float i = pow(0.66 - dot(vN, vec3(0.0,0.0,1.0)), 2.3); gl_FragColor = vec4(0.22,0.72,1.0,1.0) * i * 1.25; }',
+    blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true
+  });
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(radius * 1.085, 64, 64), atmosMat));
+
+  const initRotX = opts.initRotX !== undefined ? opts.initRotX : -0.14;
+  const initRotY = opts.initRotY !== undefined ? opts.initRotY : -0.42;
+
+  const api = {
+    raf: 0, running: false, renderer, camera, earthGroup, cloudMesh,
+    targetZ: defaultZ, currentZ: defaultZ, defaultZ,
+    minZ: opts.minZ || 28, maxZ: opts.maxZ || 125,
+    targetRotX: initRotX, targetRotY: initRotY,
+    isDragging: false, prevX: 0, prevY: 0, pinchDist: 0,
+    zoomBy(delta) { api.targetZ = Math.max(api.minZ, Math.min(api.maxZ, api.targetZ + delta)); },
+    resetView() { api.targetZ = api.defaultZ; api.targetRotX = initRotX; api.targetRotY = initRotY; },
+    resize() {
+      const nw = Math.max(container.clientWidth || window.innerWidth, 260);
+      const nh = Math.max(container.clientHeight || window.innerHeight, 260);
+      camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+    },
+    loop() {
+      if (api.running) return;
+      api.running = true;
+      const tick = () => {
+        if (!api.running) return;
+        if (!api.isDragging) api.targetRotY += (opts.earthSpeed || 0.0012);
+        cloudMesh.rotation.y += (opts.cloudSpeed || 0.0008);
+        stars.rotation.y += 0.00015;
+        earthGroup.rotation.y += (api.targetRotY - earthGroup.rotation.y) * 0.12;
+        earthGroup.rotation.x += (api.targetRotX - earthGroup.rotation.x) * 0.12;
+        api.currentZ += (api.targetZ - api.currentZ) * 0.12;
+        camera.position.z = api.currentZ;
+        renderer.render(scene, camera);
+        api.raf = requestAnimationFrame(tick);
+      };
+      tick();
+    },
+    stop() { api.running = false; cancelAnimationFrame(api.raf); }
+  };
+
+  const dom = renderer.domElement;
+  dom.addEventListener('mousedown', e => { api.isDragging = true; api.prevX = e.clientX; api.prevY = e.clientY; });
+  window.addEventListener('mousemove', e => {
+    if (!api.isDragging) return;
+    api.targetRotY += (e.clientX - api.prevX) * 0.0065;
+    api.targetRotX = Math.max(-1.2, Math.min(1.2, api.targetRotX + (e.clientY - api.prevY) * 0.0065));
+    api.prevX = e.clientX; api.prevY = e.clientY;
+  });
+  window.addEventListener('mouseup', () => { api.isDragging = false; });
+  dom.addEventListener('wheel', e => { e.preventDefault(); api.zoomBy(e.deltaY * 0.04); }, { passive: false });
+  dom.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) { api.isDragging = true; api.prevX = e.touches[0].clientX; api.prevY = e.touches[0].clientY; }
+    else if (e.touches.length === 2) { api.isDragging = false; api.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+  }, { passive: true });
+  dom.addEventListener('touchmove', e => {
+    if (e.touches.length === 1 && api.isDragging) {
+      api.targetRotY += (e.touches[0].clientX - api.prevX) * 0.0065;
+      api.targetRotX = Math.max(-1.2, Math.min(1.2, api.targetRotX + (e.touches[0].clientY - api.prevY) * 0.0065));
+      api.prevX = e.touches[0].clientX; api.prevY = e.touches[0].clientY;
+    } else if (e.touches.length === 2 && api.pinchDist > 0) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      api.zoomBy((api.pinchDist - d) * 0.14);
+      api.pinchDist = d;
     }
-    const sg = new THREE.BufferGeometry();
-    sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xa8d8ff, size: 0.11, sizeAttenuation: true, transparent: true, opacity: 0.85 })));
+  }, { passive: true });
+  dom.addEventListener('touchend', () => { api.isDragging = false; api.pinchDist = 0; });
 
-    const group = new THREE.Group();
-    group.rotation.z = -0.32;
-    scene.add(group);
-
-    const mat = new THREE.MeshPhongMaterial({ map: globeFallbackTexture(), shininess: 12, specular: new THREE.Color(0x1b3b5a) });
-    const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), mat);
-    earth.rotation.y = 2.4;
-    group.add(earth);
-
-    const clouds = new THREE.Mesh(
-      new THREE.SphereGeometry(1.012, 64, 48),
-      new THREE.MeshPhongMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, depthWrite: false })
-    );
-    group.add(clouds);
-
-    // atmosfer
-    const atm = new THREE.Mesh(
-      new THREE.SphereGeometry(1.055, 64, 48),
-      new THREE.ShaderMaterial({
-        vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-        fragmentShader: 'varying vec3 vN; void main(){ float i = pow(0.62 - dot(vN, vec3(0.0,0.0,1.0)), 3.2); gl_FragColor = vec4(0.18,0.72,1.0,1.0) * clamp(i,0.0,1.0); }',
-        side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
-      })
-    );
-    group.add(atm);
-
-    scene.add(new THREE.AmbientLight(0xbfe3ff, 0.9));
-    const d1 = new THREE.DirectionalLight(0xffffff, 1.0); d1.position.set(3, 1.6, 5); scene.add(d1);
-    const d2 = new THREE.DirectionalLight(0x38bdf8, 0.45); d2.position.set(-5, -2, -3); scene.add(d2);
-
-    GLOBE.r = r; GLOBE.scene = scene; GLOBE.cam = cam; GLOBE.earth = earth; GLOBE.clouds = clouds; GLOBE.group = group;
-    GLOBE.ready = true;
-    globeLoadTextures(mat);
-    return true;
-  } catch (e) { return false; }
+  return api;
 }
 
-function globeResize() {
-  const host = GLOBE.host; if (!host || !GLOBE.ready) return;
-  const w = host.clientWidth || window.innerWidth || 800;
-  const h = host.clientHeight || window.innerHeight || 600;
-  GLOBE.r.setSize(w, h, false);
-  const asp = w / h;
-  GLOBE.cam.aspect = asp;
-  const dist = asp < 0.8 ? 5.3 : asp < 1.1 ? 4.8 : asp < 1.6 ? 4.35 : 4.15;
-  GLOBE.cam.position.set(0, asp < 0.8 ? -0.6 : -0.18, dist);
-  GLOBE.cam.lookAt(0, 0, 0);
-  GLOBE.cam.updateProjectionMatrix();
-}
+function zoomEarthInstance(inst, delta) { if (inst) inst.zoomBy(delta); }
+function resetEarthInstance(inst) { if (inst) inst.resetView(); }
 
-function globeAttach(host) {
-  if (!host) return;
-  if (!globeInit()) return;
-  GLOBE.host = host;
-  const cv = GLOBE.r.domElement;
-  if (cv.parentElement !== host) host.appendChild(cv);
-  cv.style.width = '100%'; cv.style.height = '100%'; cv.style.display = 'block';
-  globeResize();
-}
-
-function globeLoop(ts) {
-  GLOBE.raf = requestAnimationFrame(globeLoop);
-  const boot = $('boot'), ss = $('screensaver');
-  const bootOn = !!boot && boot.style.opacity !== '0';
-  const ssOn = !!ss && ss.style.display === 'block';
-  if (!GLOBE.ready || (!bootOn && !ssOn)) { GLOBE.last = ts; return; }
-  const dt = Math.min(80, ts - (GLOBE.last || ts));
-  GLOBE.last = ts;
-  GLOBE.earth.rotation.y += dt * 0.00008;
-  if (GLOBE.clouds) GLOBE.clouds.rotation.y += dt * 0.00011;
-  try { GLOBE.r.render(GLOBE.scene, GLOBE.cam); } catch (e) {}
-}
-function startGlobeLoop() { if (!GLOBE.raf) GLOBE.raf = requestAnimationFrame(globeLoop); }
-
-/* ---------- BOOT ---------- */
+/* ---------- BOOT SCREEN ---------- */
 let bootTimer = null, bootDoneFlag = false;
 const BOOT_STEPS = [
-  [7, 'Menyiapkan mesin komputasi…'],
-  [19, 'Membangun geometri dan zonasi bendungan…'],
-  [33, 'Menyusun jaringan aliran rembesan…'],
-  [49, 'Mencari busur kritis Bishop dan Fellenius…'],
-  [66, 'Menghitung lima skenario stabilitas…'],
-  [82, 'Menyiapkan laporan dan basis pengetahuan…'],
-  [93, 'Menyesuaikan model 3D…'],
-  [100, 'Siap']
+  [12, 'Menginisialisasi shader atmosfer & tekstur NASA Blue Marble…'],
+  [28, 'Membangun geometri dan zonasi inti–filter–shell…'],
+  [48, 'Menyusun jaringan aliran rembesan & gradien keluar…'],
+  [68, 'Mencari bidang gelincir kritis Bishop, Fellenius & Janbu…'],
+  [86, 'Menghitung 7 skenario stabilitas & model 3D…'],
+  [100, 'Siap — Selamat datang di Bendungan Urugan Command Centre Pro!']
 ];
+
+function toggleHoldBootScreen() {
+  holdBootFlag = !holdBootFlag;
+  const btn = $('btnHoldBootScreen');
+  if (btn) btn.innerHTML = holdBootFlag ? '&#9654; Lanjutkan Masuk' : '&#9208; Tahan Loading (Eksplorasi 3D)';
+  if (!holdBootFlag && bootReadyFlag) bootFinish();
+}
+
 function bootStart() {
-  globeAttach($('bootGlobeWrap'));
-  startGlobeLoop();
+  bootEarthObj = RealisticEarth3D($('loadingEarthCanvas'), { camZ: 54, radius: 21, earthSpeed: 0.0013, cloudSpeed: 0.0009 });
+  if (bootEarthObj) bootEarthObj.loop();
+
   const bar = $('bootBar'), st = $('bootStage');
   let i = 0;
   clearInterval(bootTimer);
@@ -5863,84 +6034,186 @@ function bootStart() {
     if (bar) bar.style.width = s[0] + '%';
     if (st) st.textContent = s[1];
     i++;
-    if (s[0] >= 100) { clearInterval(bootTimer); setTimeout(bootFinish, 420); }
-  }, 300);
-  setTimeout(() => { if (!bootDoneFlag) bootFinish(); }, 6500);
-  const b = $('boot');
-  if (b) b.addEventListener('click', e => { if (!e.target.closest('.bootSkip')) bootSkip(); });
+    if (s[0] >= 100) {
+      clearInterval(bootTimer);
+      bootReadyFlag = true;
+      if (!holdBootFlag) setTimeout(bootFinish, 550);
+    }
+  }, 340);
 }
+
 function bootFinish() {
   if (bootDoneFlag) return;
   bootDoneFlag = true;
   clearInterval(bootTimer);
   const b = $('boot');
   if (!b) return;
-  b.style.opacity = '0';
-  setTimeout(() => { if (b.parentNode) b.remove(); }, 800);
+  b.classList.add('gone');
+  setTimeout(() => { if (bootEarthObj) bootEarthObj.stop(); }, 650);
 }
 function bootSkip() { bootFinish(); }
 
-/* ---------- SCREENSAVER ---------- */
-const _ssToggle = window.ssToggle;
+/* ---------- SCREENSAVER + ORBIT MODUL + DOA/HIKMAH ---------- */
+const SS_ITEMS = [
+  { cat: 'motivasi', tag: 'MOTIVASI KERJA', text: 'Bendungan yang kuat bukan yang paling tinggi, tetapi yang paling sabar dipadatkan lapis demi lapis.', src: 'Prinsip Pengawasan Geoteknik Bendungan' },
+  { cat: 'motivasi', tag: 'MOTIVASI KESELAMATAN', text: 'Ketelitian hari ini pada setiap zona inti dan filter adalah jaminan keselamatan ribuan warga di hilir.', src: 'Kearifan Teknik Bendungan' },
+  { cat: 'hikmah', tag: 'HIKMAH REKAYASA', text: 'Air selalu mencari jalan terlemah; tugas insinyur memastikan sistem filter dan drainase selalu selangkah di depan.', src: 'Hidroteknik & Kontrol Rembesan' },
+  { cat: 'hikmah', tag: 'ETIKA DATA', text: 'Tanah yang jujur akan mengatakan kebenarannya lewat pembacaan piezometer dan inklinometer, bukan lewat asumsi.', src: 'Etika Rekayasa Geoteknik' },
+  { cat: 'doa', tag: 'DOA ILMU & AMAL', ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا', latin: 'Allahumma inni as-aluka ilman nafi-an wa rizqan thayyiban wa amalan mutaqabbalan.', text: 'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal pekerjaan yang diterima.', src: 'HR. Ibnu Majah' },
+  { cat: 'doa', tag: 'DOA KEBAIKAN DUNIA & AKHIRAT', ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', latin: 'Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina adzaban-nar.', text: 'Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka.', src: 'QS. Al-Baqarah: 201' },
+  { cat: 'doa', tag: 'DOA KELANCARAN URUSAN', ar: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي', latin: 'Rabbisyrah li shadri wa yassir li amri.', text: 'Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah untukku urusanku.', src: 'QS. Thaha: 25–26' },
+  { cat: 'doa', tag: 'DOA TAMBAHAN ILMU', ar: 'رَبِّ زِدْنِي عِلْمًا', latin: 'Rabbi zidni ilma.', text: 'Ya Tuhanku, tambahkanlah ilmu pengetahuan kepadaku.', src: 'QS. Thaha: 114' },
+  { cat: 'motivasi', tag: 'MOTIVASI INSPEKSI', text: 'Bendungan yang aman adalah bendungan yang diperiksa dengan teliti bahkan ketika cuaca cerah.', src: 'Pedoman Operasi & Pemeliharaan Bendungan' },
+  { cat: 'hikmah', tag: 'HIKMAH KESEIMBANGAN', text: 'Bendungan mengajarkan keseimbangan sejati: menahan air tanpa melawan hukum alam.', src: 'Filosofi Teknik Sipil' }
+];
+
+const SS_ORBIT_MODULES = [
+  ['01 Dasbor Utama', 'dash'],
+  ['02 Geometri & Zonasi', 'geom'],
+  ['03 Analisis Rembesan', 'seep'],
+  ['04 Stabilitas Lereng 2D', 'stab'],
+  ['05 Model Bendungan 3D', 'a3d'],
+  ['06 Teori & Rumus', 'teori'],
+  ['07 Risalah & Saran', 'risalah'],
+  ['08 Laporan Word (.doc)', 'word'],
+  ['09 Chatbot Dam AI', 'chat']
+];
+
+const SS_STATE = { i: 0, cat: 'all', paused: false, left: 8500, timer: null, orbitTimer: null };
+let idleTimer = null, snoozeUntil = 0;
+
+function getFilteredSsItems() {
+  return SS_STATE.cat === 'all' ? SS_ITEMS : SS_ITEMS.filter(x => x.cat === SS_STATE.cat);
+}
+
+function showSsQuote() {
+  const list = getFilteredSsItems();
+  const q = list[SS_STATE.i % list.length] || SS_ITEMS[0];
+  const cat = $('ssCat'), txt = $('ssQuote'), who = $('ssWho'), idx = $('ssIdx'), ar = $('ssQar'), lt = $('ssQlatin');
+  if (cat) cat.textContent = q.tag;
+  if (txt) txt.textContent = q.text;
+  if (who) who.textContent = q.src || '';
+  if (idx) idx.textContent = ((SS_STATE.i % list.length) + 1) + ' / ' + list.length;
+  if (ar) { ar.textContent = q.ar || ''; ar.style.display = q.ar ? 'block' : 'none'; }
+  if (lt) { lt.textContent = q.latin || ''; lt.style.display = q.latin ? 'block' : 'none'; }
+}
+
+function ssSetCat(cat, btn) {
+  SS_STATE.cat = cat;
+  SS_STATE.i = 0;
+  SS_STATE.left = 8500;
+  document.querySelectorAll('.ssCatBtn').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  showSsQuote();
+}
+
+function ssStep(d) {
+  const n = getFilteredSsItems().length;
+  SS_STATE.i = (SS_STATE.i + d + n) % n;
+  SS_STATE.left = 8500;
+  showSsQuote();
+}
+
+function ssPause() {
+  SS_STATE.paused = !SS_STATE.paused;
+  const b = $('ssPauseBtn');
+  if (b) b.textContent = SS_STATE.paused ? 'Lanjut' : 'Jeda';
+}
+
+function ssSpeakQuote() {
+  const list = getFilteredSsItems();
+  const q = list[SS_STATE.i % list.length];
+  if (!q) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(q.text);
+    u.lang = 'id-ID';
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function spawnOrbitPill() {
+  const ss = $('screensaver'), layer = $('ssOrbitLayer');
+  if (!ss || !ss.classList.contains('on') || !layer) return;
+  const item = SS_ORBIT_MODULES[Math.floor(Math.random() * SS_ORBIT_MODULES.length)];
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'orbit-mod-btn';
+  btn.innerHTML = `<span>&#128752;</span><span>${item[0]}</span>`;
+  const angle = Math.floor(Math.random() * 360);
+  const minDim = Math.min(window.innerWidth, window.innerHeight);
+  const radius = Math.round(minDim * (0.28 + Math.random() * 0.14));
+  btn.style.setProperty('--angle', angle + 'deg');
+  btn.style.setProperty('--radius', radius + 'px');
+  btn.onclick = () => {
+    ssToggle(false);
+    if (typeof goTab === 'function') goTab(item[1]);
+  };
+  layer.appendChild(btn);
+  setTimeout(() => btn.remove(), 9500);
+}
+
 window.ssToggle = function (on) {
-  _ssToggle(on);
   const el = $('screensaver');
+  if (!el) return;
   if (on) {
-    globeAttach($('ssGlobeWrap'));
-    startGlobeLoop();
+    el.classList.add('on');
+    requestAnimationFrame(() => el.classList.add('vis'));
+    SS_STATE.left = 8500;
+    SS_STATE.paused = false;
+    const pb = $('ssPauseBtn'); if (pb) pb.textContent = 'Jeda';
+    showSsQuote();
+
+    if (!ssEarthObj) {
+      ssEarthObj = RealisticEarth3D($('ssEarthCanvas'), { camZ: 54, radius: 21, earthSpeed: 0.0012, cloudSpeed: 0.0008 });
+    }
+    if (ssEarthObj) { ssEarthObj.resize(); ssEarthObj.loop(); }
+    if (typeof walkerPlay === 'function') walkerPlay(el);
+
+    clearInterval(SS_STATE.timer);
+    SS_STATE.timer = setInterval(() => {
+      if (SS_STATE.paused) return;
+      SS_STATE.left -= 100;
+      const bar = $('ssBar');
+      if (bar) bar.style.width = (100 * (1 - SS_STATE.left / 8500)) + '%';
+      if (SS_STATE.left <= 0) { SS_STATE.i++; SS_STATE.left = 8500; showSsQuote(); }
+    }, 100);
+
+    clearInterval(SS_STATE.orbitTimer);
+    spawnOrbitPill();
+    SS_STATE.orbitTimer = setInterval(spawnOrbitPill, 2200);
   } else {
+    el.classList.remove('vis');
+    clearInterval(SS_STATE.timer);
+    clearInterval(SS_STATE.orbitTimer);
+    if (ssEarthObj) ssEarthObj.stop();
+    if (typeof walkerPause === 'function') walkerPause(el);
+    try { speechSynthesis.cancel(); } catch (e) {}
     snoozeUntil = Date.now() + 600000;
     resetIdle();
+    setTimeout(() => el.classList.remove('on'), 420);
   }
 };
 
-window.showQuote = function () {
-  const q = QUOTES[ssIdx % QUOTES.length];
-  const cat = $('ssCat'), txt = $('ssQuote'), idx = $('ssIdx'), who = $('ssWho');
-  if (cat) cat.textContent = q[0];
-  if (txt) {
-    if (q[0] === 'DOA' && q[2]) {
-      txt.innerHTML = `<span dir="rtl">${q[1]}</span><span style="font-style:normal;font-size:.86em;color:#cbd5e1">${q[2]}</span>`;
-    } else {
-      txt.textContent = q[1];
-    }
-  }
-  if (who) who.textContent = q[3] || (q[0] === 'DOA' ? 'Doa harian' : 'Renungan teknis bendungan');
-  if (idx) idx.textContent = (ssIdx % QUOTES.length + 1) + ' / ' + QUOTES.length;
-};
-
-/* tambahan kutipan + sumber */
-QUOTES.push(
-  ['DOA', 'رَبِّ زِدْنِي عِلْمًا', 'Ya Tuhanku, tambahkanlah ilmu kepadaku.', 'QS. Thaha: 114'],
-  ['DOA', 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', 'Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung.', 'QS. Ali Imran: 173'],
-  ['DOA', 'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا', 'Ya Tuhan kami, jangan Engkau condongkan hati kami setelah Engkau beri petunjuk.', 'QS. Ali Imran: 8'],
-  ['MOTIVASI', 'Kerja yang tenang dan teliti mengalahkan tergesa-gesa yang penuh kesalahan.', '', 'Renungan teknis'],
-  ['KATA BIJAK', 'Ilmu tanpa amal seperti pohon tanpa buah.', '', 'Pepatah'],
-  ['DOA', 'اللَّهُمَّ بَارِكْ لَنَا فِي عِلْمِنَا وَعَمَلِنَا', 'Ya Allah, berkahilah ilmu dan amal kami.', 'Doa harian']
-);
-
-/* idle → screensaver otomatis 180 detik, snooze 10 menit */
-let idleTimer = null, snoozeUntil = 0;
 function resetIdle() {
   clearTimeout(idleTimer);
   if (Date.now() < snoozeUntil) return;
   idleTimer = setTimeout(() => {
-    const ss = $('screensaver');
-    if (ss && ss.style.display !== 'block') ssToggle(true);
+    const boot = $('boot'), ss = $('screensaver');
+    if (boot && boot.classList.contains('gone') && ss && !ss.classList.contains('on')) ssToggle(true);
   }, 180000);
 }
 
 function globeInitAll() {
-  globeInit();
-  startGlobeLoop();
   bootStart();
   ['mousemove', 'keydown', 'touchstart', 'scroll', 'wheel', 'click'].forEach(ev => {
     window.addEventListener(ev, resetIdle, { passive: true });
   });
   resetIdle();
-  const ss = $('screensaver');
-  if (ss) ss.addEventListener('click', e => { if (!e.target.closest('.ssCard')) ssToggle(false); });
-  window.addEventListener('resize', () => { if (GLOBE.host) globeResize(); });
+  window.addEventListener('resize', () => {
+    if (bootEarthObj) bootEarthObj.resize();
+    if (ssEarthObj) ssEarthObj.resize();
+  });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', globeInitAll);
 else globeInitAll();
