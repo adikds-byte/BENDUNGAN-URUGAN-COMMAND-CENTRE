@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BENDUNGAN URUGAN COMMAND CENTRE PRO v1.3 · Rembesan, Stabilitas &amp; Laporan Teknis</title>
+<title>BENDUNGAN URUGAN COMMAND CENTRE PRO v1.4 · Rembesan, Stabilitas &amp; Laporan Teknis</title>
 <meta name="description" content="Pusat analisis bendungan tipe urugan: geometri dan zonasi inti-filter-shell, rembesan (garis freatik, gradien keluar, piping, filter), stabilitas lereng Bishop/Fellenius/Janbu, penurunan cepat, gempa, 3D, laporan Word dan chatbot teknis.">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -887,6 +887,44 @@ html:not(.dark) .benchEdRow{color:#475569}
         <div class="sub" style="padding:5px 7px"><div class="hint" style="font-weight:800">FREEBOARD</div><div id="stFree" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#fda4af">--</div></div>
       </div>
 
+            <div id="slipSearchBar_dash" style="margin-bottom:8px;padding:8px 10px;border-radius:11px;border:1px solid rgba(34,211,238,.32);background:rgba(4,15,28,.82);font-family:'JetBrains Mono',monospace;font-size:calc(9.4px*var(--ts))">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">
+            <button type="button" id="btnSlipPlay_dash" onclick="startSlipSearchAnim()" class="btn btn-p" style="padding:4px 10px">
+              <i class="fa-solid fa-play"></i> Cari Terlemah
+            </button>
+            <button type="button" id="btnSlipPause_dash" onclick="togglePauseSlipSearch()" class="btn btn-w" style="padding:4px 10px">
+              <i class="fa-solid fa-pause"></i> Jeda
+            </button>
+            <button type="button" id="btnSlipReset_dash" onclick="resetSlipSearchAnim()" class="btn btn-s" style="padding:4px 10px">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+            <button type="button" id="btnSlipTrail_dash" onclick="toggleSlipTrail()" class="btn btn-s" style="padding:4px 10px">
+              <i class="fa-solid fa-bezier-curve"></i> Jejak: ON
+            </button>
+            <select id="selSlipMethod_dash" onchange="changeSlipMethod(this.value)" class="inp" style="padding:4px 8px;width:auto">
+              <option value="bishop">Bishop (Simplified)</option>
+              <option value="fellenius">Fellenius (Ordinary)</option>
+              <option value="janbu">Janbu (Simplified)</option>
+              <option value="swedish">Swedish Circle (φ = 0)</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:6px;color:#cbd5e1;padding:0 4px">
+              <span>Kecepatan</span>
+              <input id="rngSlipSpeed_dash" type="range" min="10" max="120" step="5" value="30" oninput="changeSlipSpeed(this.value)" style="width:72px">
+              <span id="lblSlipSpeed_dash" style="color:#67e8f9;font-weight:800">30ms</span>
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px">
+            <span id="slipAnimStatus_dash" class="badge b-cy">SIAP</span>
+            <span id="slipAnimProg_dash" style="color:#cbd5e1">0 / 0 kandidat</span>
+            <span id="slipAnimBest_dash" style="color:#fcd34d;font-weight:800">F_min = --</span>
+          </div>
+        </div>
+        <div id="slipAnimParams_dash" style="font-size:calc(8.6px*var(--ts));color:#94a3b8;border-top:1px solid rgba(51,65,85,.65);padding-top:5px">
+          Menunggu sinkronisasi geometri &amp; parameter bendungan...
+        </div>
+      </div>
+
       <div class="cvwrap" id="mainWrap">
         <canvas id="cvMain" width="1200" height="620" style="aspect-ratio:1200/620"></canvas>
         <div class="runScan" id="runScan"></div>
@@ -1162,6 +1200,44 @@ html:not(.dark) .benchEdRow{color:#475569}
         <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#6ee7b7;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-circle-notch"></i> Bidang Gelincir Kritis</h2>
         <span class="hint" id="stabScenLbl">—</span>
       </div>
+            <div id="slipSearchBar_a2d" style="margin-bottom:8px;padding:8px 10px;border-radius:11px;border:1px solid rgba(34,211,238,.32);background:rgba(4,15,28,.82);font-family:'JetBrains Mono',monospace;font-size:calc(9.4px*var(--ts))">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">
+            <button type="button" id="btnSlipPlay_a2d" onclick="startSlipSearchAnim()" class="btn btn-p" style="padding:4px 10px">
+              <i class="fa-solid fa-play"></i> Cari Terlemah
+            </button>
+            <button type="button" id="btnSlipPause_a2d" onclick="togglePauseSlipSearch()" class="btn btn-w" style="padding:4px 10px">
+              <i class="fa-solid fa-pause"></i> Jeda
+            </button>
+            <button type="button" id="btnSlipReset_a2d" onclick="resetSlipSearchAnim()" class="btn btn-s" style="padding:4px 10px">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+            <button type="button" id="btnSlipTrail_a2d" onclick="toggleSlipTrail()" class="btn btn-s" style="padding:4px 10px">
+              <i class="fa-solid fa-bezier-curve"></i> Jejak: ON
+            </button>
+            <select id="selSlipMethod_a2d" onchange="changeSlipMethod(this.value)" class="inp" style="padding:4px 8px;width:auto">
+              <option value="bishop">Bishop (Simplified)</option>
+              <option value="fellenius">Fellenius (Ordinary)</option>
+              <option value="janbu">Janbu (Simplified)</option>
+              <option value="swedish">Swedish Circle (φ = 0)</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:6px;color:#cbd5e1;padding:0 4px">
+              <span>Kecepatan</span>
+              <input id="rngSlipSpeed_a2d" type="range" min="10" max="120" step="5" value="30" oninput="changeSlipSpeed(this.value)" style="width:72px">
+              <span id="lblSlipSpeed_a2d" style="color:#67e8f9;font-weight:800">30ms</span>
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px">
+            <span id="slipAnimStatus_a2d" class="badge b-cy">SIAP</span>
+            <span id="slipAnimProg_a2d" style="color:#cbd5e1">0 / 0 kandidat</span>
+            <span id="slipAnimBest_a2d" style="color:#fcd34d;font-weight:800">F_min = --</span>
+          </div>
+        </div>
+        <div id="slipAnimParams_a2d" style="font-size:calc(8.6px*var(--ts));color:#94a3b8;border-top:1px solid rgba(51,65,85,.65);padding-top:5px">
+          Menunggu sinkronisasi geometri &amp; parameter bendungan...
+        </div>
+      </div>
+
       <div class="cvwrap"><canvas id="cvStab" width="1200" height="600" style="aspect-ratio:1200/600"></canvas></div>
       <div class="cvbar">
         <button class="btn btn-s" onclick="stabSearch()"><i class="fa-solid fa-magnifying-glass"></i> Cari kritis</button>
@@ -2521,6 +2597,7 @@ function recalc() {
   const dt = Math.round(performance.now() - t0);
   const hs = $('hStatus');
   if (hs) hs.textContent = 'SIAP · ' + dt + ' ms';
+  if (typeof updateSlipSearchHud === 'function') updateSlipSearchHud();
 }
 
 /* ------------------------------ KPI ------------------------------ */
@@ -2849,13 +2926,14 @@ function setScen(k) {
     b.style.borderColor = on ? '#34d399' : '';
   });
   paintStab(); updateTables(); updateKPI(); drawQuakeChart();
+  if (typeof updateSlipSearchHud === 'function') updateSlipSearchHud();
 }
 function toggleSlices() { S.showSlices = !S.showSlices; paintMain(); }
 function toggleFlow() { S.showFlow = !S.showFlow; paintMain(); }
 function toggleLabels() { S.showLabels = !S.showLabels; paintMain(); }
 function stabToggleForces() { S.showForces = !S.showForces; paintStab(); }
 function stabToggleSlices() { S.showSlices = !S.showSlices; paintStab(); }
-function stabSearch() { stabManualReset = false; recalc(); }
+function stabSearch() { stabManualReset = false; startSlipSearchAnim(); }
 let stabManualReset = false;
 function stabManual() {
   if (!GEO) return;
@@ -3287,6 +3365,7 @@ function paintMain() {
   drawPhreatic(ctx, f, GEO);
   const gov = RES && RES.gov ? RES.gov.res : null;
   if (gov) { drawSlices(ctx, f, GEO, gov); drawCircle(ctx, f, GEO, gov, statusColor(gov.F, gov.crit), true); }
+  if (typeof drawSlipSearchOverlay === 'function') drawSlipSearchOverlay('cvMain', f);
   drawDims(ctx, f, GEO);
   if (typeof drawImportRef === 'function') drawImportRef(ctx, f);
   drawZoneLabels(ctx, f, GEO);
@@ -3418,6 +3497,7 @@ function paintStab() {
     const cy = $('slYc'); if (cy) { cy.max = Math.round(GEO.H * 2.5); cy.value = cur.yc; }
     const cr = $('slR'); if (cr) { cr.max = Math.round(GEO.toeX); cr.value = cur.R; }
   }
+  if (typeof drawSlipSearchOverlay === 'function') drawSlipSearchOverlay('cvStab', f);
   drawDims(ctx, f, GEO);
   // panel hasil
   const ok = cur && cur.F >= cur.crit;
@@ -7076,6 +7156,503 @@ document.addEventListener('mousedown', e => {
   if (e.target.closest('#benchEd') || e.target.closest('#cvMain')) return;
   benchEdClose();
 });
+
+/* =========================================================================
+   ANIMASI PENCARIAN BIDANG GELINCIR TERLEMAH (BENDUNGAN URUGAN v1.4)
+   ========================================================================= */
+const SLIP_SEARCH = {
+  running: false,
+  paused: false,
+  rafId: null,
+  candidates: [],
+  cursor: 0,
+  best: null,
+  speedMs: 30,
+  lastTick: 0,
+  method: 'bishop',
+  showTrail: true
+};
+
+function getDamScenarioOpt() {
+  const key = S.scen || 'down';
+  const cfg = SCEN[key] || SCEN.down;
+  const kh = key === 'quake' ? (S.kh || 0) : 0;
+  return {
+    key,
+    cfg,
+    kh,
+    side: cfg.side,
+    opt: { pore: cfg.pore, ext: cfg.ext, kh, rapid: key === 'rapid' }
+  };
+}
+
+function evalDamCandidateByMethod(m, method, kh) {
+  if (!m) return Infinity;
+  if (method === 'fellenius') return fellenius(m, kh);
+  if (method === 'janbu') return janbu(m, kh);
+  if (method === 'swedish') {
+    const sw = swedish(m);
+    return sw ? sw.F : Infinity;
+  }
+  return bishop(m, kh);
+}
+
+function evalDamCircleCustom(geo, xc, yc, R, N, opt, side, method) {
+  const m = sliceModel(geo, xc, yc, R, N, opt);
+  if (!m) return null;
+  const H = geo.H;
+  if (m.chord < 0.25 * H) return null;
+  if (m.maxDepth < 0.08 * H) return null;
+  if (m.sumWsin < 0.02 * Math.max(1e-6, m.sumW)) return null;
+  if (m.xEntry < -0.18 * H || m.xExit > geo.toeX + 0.18 * H) return null;
+  if (side === 'up' && m.mid > geo.xc0) return null;
+  if (side === 'down' && m.mid < geo.xc0) return null;
+  const F = evalDamCandidateByMethod(m, method, opt.kh || 0);
+  if (!isFinite(F) || F <= 0 || F > 30) return null;
+  return { m, F, xc, yc, R };
+}
+
+function refineDamCustom(geo, best, passes, N, opt, side, method) {
+  let cur = best;
+  let sx = 0.28 * geo.H, sy = 0.28 * geo.H, sr = 0.28 * geo.H;
+  for (let p = 0; p < passes; p++) {
+    const cx = cur.xc, cy = cur.yc, cr = cur.R;
+    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) {
+      const xc = cx + a * sx / 2, yc = cy + b * sy / 2, R = cr + c * sr / 2;
+      if (R < 0.15 * geo.H) continue;
+      const e = evalDamCircleCustom(geo, xc, yc, R, N, opt, side, method);
+      if (e && e.F < cur.F) cur = e;
+    }
+    sx /= 2.2; sy /= 2.2; sr /= 2.2;
+  }
+  return cur;
+}
+
+function generateSlipCandidates(geo) {
+  const H = geo.H;
+  const { side, opt } = getDamScenarioOpt();
+  const sides = side === 'both' ? ['up', 'down'] : [side];
+  const xLo = side === 'up' ? -0.25 * H : (side === 'down' ? geo.xc0 - 0.15 * H : -0.25 * H);
+  const xHi = side === 'up' ? geo.xc0 + 0.15 * H : (geo.toeX + 0.15 * H);
+  const yLo = 0.10 * H;
+  const yHi = 2.35 * H;
+  const rMin = 0.30 * H;
+  const rMax = 2.35 * H;
+
+  const nx = 14, ny = 11, nr = 12;
+  const list = [];
+
+  for (const sd of sides) {
+    let localBest = null;
+    for (let i = 0; i < nx; i++) {
+      const xc = xLo + (xHi - xLo) * i / (nx - 1);
+      for (let j = 0; j < ny; j++) {
+        const yc = yLo + (yHi - yLo) * j / (ny - 1);
+        for (let k = 0; k < nr; k++) {
+          const t = k / (nr - 1);
+          const R = rMin + (rMax - rMin) * (t * t * 0.72 + t * 0.28);
+          const e = evalDamCircleCustom(geo, xc, yc, R, 20, opt, sd, SLIP_SEARCH.method);
+          if (!e) continue;
+          if (!localBest || e.F < localBest.F) localBest = e;
+          const m = e.m;
+          list.push({
+            xc, yc, R, F: e.F, side: sd,
+            xEntry: m.xEntry,
+            xExit: m.xExit,
+            maxDepth: m.maxDepth,
+            sumW: m.sumW,
+            sumWsin: m.sumWsin
+          });
+        }
+      }
+    }
+
+    if (localBest) {
+      const refined = refineDamCustom(geo, localBest, 4, 30, opt, sd, SLIP_SEARCH.method);
+      if (refined && refined.m) {
+        list.push({
+          xc: refined.xc,
+          yc: refined.yc,
+          R: refined.R,
+          F: refined.F,
+          side: sd,
+          xEntry: refined.m.xEntry,
+          xExit: refined.m.xExit,
+          maxDepth: refined.m.maxDepth,
+          sumW: refined.m.sumW,
+          sumWsin: refined.m.sumWsin
+        });
+      }
+    }
+  }
+
+  list.sort((a, b) => (b.xEntry - a.xEntry) || (a.maxDepth - b.maxDepth) || (a.R - b.R));
+  return list;
+}
+
+function drawDamArcSegment(ctx, f, geo, c) {
+  const x0 = Math.max(c.xEntry !== undefined ? c.xEntry : c.xc - c.R, c.xc - c.R);
+  const x1 = Math.min(c.xExit !== undefined ? c.xExit : c.xc + c.R, c.xc + c.R);
+  const step = Math.max(0.25, c.R / 160);
+  ctx.beginPath();
+  let started = false;
+  for (let x = x0; x <= x1; x += step) {
+    const y = slipY(x, c.xc, c.yc, c.R);
+    if (y > groundY(x, geo) + 0.03) continue;
+    const X = f.X(x), Y = f.Y(y);
+    if (!started) { ctx.moveTo(X, Y); started = true; }
+    else ctx.lineTo(X, Y);
+  }
+  const yLast = slipY(x1, c.xc, c.yc, c.R);
+  if (started && yLast <= groundY(x1, geo) + 0.03) ctx.lineTo(f.X(x1), f.Y(yLast));
+  ctx.stroke();
+}
+
+function getWeakestSlipData(geo) {
+  if (!geo) return null;
+  const { opt } = getDamScenarioOpt();
+
+  if (SLIP_SEARCH.best && isFinite(SLIP_SEARCH.best.F)) {
+    const b = SLIP_SEARCH.best;
+    const m = sliceModel(geo, b.xc, b.yc, b.R, Math.max(24, S.slices || 36), opt);
+    if (m && m.slices && m.slices.length) {
+      return {
+        xc: b.xc, yc: b.yc, R: b.R, F: b.F,
+        xEntry: m.xEntry, xExit: m.xExit,
+        yEntry: groundY(m.xEntry, geo),
+        yExit: groundY(m.xExit, geo),
+        maxDepth: m.maxDepth,
+        slices: m.slices,
+        source: 'animasi'
+      };
+    }
+  }
+
+  const activeRes = (typeof RES !== 'undefined' && RES && RES.all && RES.all[S.scen])
+    ? RES.all[S.scen]
+    : (RES && RES.gov ? RES.gov.res : null);
+
+  if (activeRes && activeRes.m && activeRes.m.slices && activeRes.m.slices.length) {
+    const m = activeRes.m;
+    const Fcur =
+      SLIP_SEARCH.method === 'fellenius' ? activeRes.Ff :
+      SLIP_SEARCH.method === 'janbu' ? activeRes.Fj :
+      (SLIP_SEARCH.method === 'swedish' && activeRes.Fs) ? activeRes.Fs.F :
+      activeRes.Fb;
+    return {
+      xc: activeRes.xc, yc: activeRes.yc, R: activeRes.R, F: Fcur,
+      xEntry: m.xEntry, xExit: m.xExit,
+      yEntry: groundY(m.xEntry, geo),
+      yExit: groundY(m.xExit, geo),
+      maxDepth: m.maxDepth,
+      slices: m.slices,
+      source: 'kritis-aktif'
+    };
+  }
+  return null;
+}
+
+function drawWeakestRedDashedSlices(ctx, f, geo, weakest) {
+  if (!weakest || !weakest.slices || !weakest.slices.length) return;
+
+  ctx.save();
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 4]);
+
+  const nSl = weakest.slices.length;
+  for (let i = 0; i < nSl; i++) {
+    const s = weakest.slices[i];
+    const xLeft = s.x - s.b * 0.5;
+    const yTopLeft = groundY(xLeft, geo);
+    const yBotLeft = slipY(xLeft, weakest.xc, weakest.yc, weakest.R);
+
+    ctx.beginPath();
+    ctx.moveTo(f.X(xLeft), f.Y(yTopLeft));
+    ctx.lineTo(f.X(xLeft), f.Y(yBotLeft));
+    ctx.stroke();
+
+    const xRight = s.x + s.b * 0.5;
+    const yBotRight = slipY(xRight, weakest.xc, weakest.yc, weakest.R);
+    ctx.beginPath();
+    ctx.moveTo(f.X(xLeft), f.Y(yBotLeft));
+    ctx.lineTo(f.X(xRight), f.Y(yBotRight));
+    ctx.stroke();
+  }
+
+  const lastS = weakest.slices[nSl - 1];
+  const xEnd = lastS.x + lastS.b * 0.5;
+  ctx.beginPath();
+  ctx.moveTo(f.X(xEnd), f.Y(groundY(xEnd, geo)));
+  ctx.lineTo(f.X(xEnd), f.Y(slipY(xEnd, weakest.xc, weakest.yc, weakest.R)));
+  ctx.stroke();
+
+  ctx.strokeStyle = '#ff2a2a';
+  ctx.lineWidth = 2.8;
+  ctx.setLineDash([8, 4]);
+  drawDamArcSegment(ctx, f, geo, weakest);
+
+  ctx.setLineDash([]);
+  const pInX = f.X(weakest.xEntry), pInY = f.Y(weakest.yEntry);
+  const pOutX = f.X(weakest.xExit), pOutY = f.Y(weakest.yExit);
+
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath();
+  ctx.arc(pInX, pInY, 4.2, 0, Math.PI * 2);
+  ctx.arc(pOutX, pOutY, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  const CX = f.X(weakest.xc), CY = f.Y(weakest.yc);
+  const xMid = (weakest.xEntry + weakest.xExit) * 0.5;
+  const yMid = slipY(xMid, weakest.xc, weakest.yc, weakest.R);
+  if (CY > 4 && CY < f.Hc - 4) {
+    ctx.strokeStyle = 'rgba(248, 113, 113, 0.72)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(CX, CY);
+    ctx.lineTo(f.X(xMid), f.Y(yMid));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  const tagText = `TERLEMAH F=${fmt(weakest.F, 2)} | x=${fmt(weakest.xEntry, 1)}→${fmt(weakest.xExit, 1)}m | h_max=${fmt(weakest.maxDepth, 1)}m`;
+  ctx.font = 'bold 10px JetBrains Mono, monospace';
+  const padX = 7;
+  const tw = ctx.measureText(tagText).width + padX * 2;
+  const th = 20;
+  const lx = Math.max(10, Math.min(f.W - tw - 10, (pInX + pOutX) * 0.5 - tw * 0.5));
+  const ly = Math.max(12, Math.min(f.Hc - th - 12, Math.min(pInY, pOutY) - 28));
+
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 1.4;
+  roundRect(ctx, lx, ly, tw, th, 6);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#fca5a5';
+  ctx.textAlign = 'left';
+  ctx.fillText(tagText, lx + padX, ly + 13.5);
+  ctx.restore();
+}
+
+function drawSlipSearchOverlay(cvId, f) {
+  const cv = document.getElementById(cvId);
+  if (!cv || !GEO || !f) return;
+  const ctx = f.ctx;
+  const total = SLIP_SEARCH.candidates.length;
+  const idx = Math.max(0, Math.min(Math.max(0, total - 1), SLIP_SEARCH.cursor - 1));
+  const current = total > 0 ? SLIP_SEARCH.candidates[idx] : null;
+  const weakest = getWeakestSlipData(GEO);
+
+  ctx.save();
+
+  if (SLIP_SEARCH.showTrail && total > 0 && idx > 0) {
+    const start = Math.max(0, idx - 42);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.1;
+    ctx.setLineDash([4, 3]);
+    for (let i = start; i < idx; i++) {
+      drawDamArcSegment(ctx, f, GEO, SLIP_SEARCH.candidates[i]);
+    }
+    ctx.setLineDash([]);
+  }
+
+  if (current && SLIP_SEARCH.running) {
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.3;
+    drawDamArcSegment(ctx, f, GEO, current);
+
+    const cxPx = f.X(current.xc), cyPx = f.Y(current.yc);
+    if (cyPx > 4 && cyPx < f.Hc - 4) {
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(cxPx, cyPx, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  if (weakest) {
+    drawWeakestRedDashedSlices(ctx, f, GEO, weakest);
+  }
+
+  ctx.restore();
+}
+
+function updateSlipSearchHud() {
+  const total = SLIP_SEARCH.candidates.length;
+  const cur = Math.min(SLIP_SEARCH.cursor, total);
+  const weakest = GEO ? getWeakestSlipData(GEO) : null;
+  const { cfg, kh } = getDamScenarioOpt();
+
+  const statusText = SLIP_SEARCH.running
+    ? (SLIP_SEARCH.paused ? 'DIJEDA' : 'MENCARI BIDANG TERLEMAH...')
+    : (total > 0 && cur >= total
+        ? 'SELESAI · TERLEMAH TERKUNCI'
+        : (weakest ? 'LOKASI TERLEMAH DITANDAI (MERAH)' : 'SIAP'));
+
+  const progText = total > 0 ? `${cur} / ${total} kandidat` : `Irisan: ${weakest ? weakest.slices.length : 0} segmen`;
+  const bestText = weakest
+    ? `F_min = ${fmt(weakest.F, 2)} · x=${fmt(weakest.xEntry, 1)}m → ${fmt(weakest.xExit, 1)}m (yc=${fmt(weakest.yc, 1)}m, R=${fmt(weakest.R, 1)}m) · h_max=${fmt(weakest.maxDepth, 1)}m`
+    : 'F_min = --';
+
+  let paramText = 'Menunggu sinkronisasi geometri & parameter bendungan...';
+  if (GEO) {
+    const inti = S.mats.inti;
+    const batu = S.mats.batu;
+    paramText = `Skenario: ${cfg.short} | H=${fmt(GEO.H, 1)}m (1:${fmt(S.mUp, 2)} / 1:${fmt(S.mDn, 2)}) | NWL=${fmt(S.ELnwl, 1)}m | Inti c'=${fmt(inti.c, 0)}kPa, φ'=${fmt(inti.phi, 0)}° | Shell φ'=${fmt(batu.phi, 0)}° | kh=${fmt(kh, 2)}`;
+  }
+
+  ['dash', 'a2d'].forEach(sfx => {
+    const stEl = document.getElementById('slipAnimStatus_' + sfx);
+    const prEl = document.getElementById('slipAnimProg_' + sfx);
+    const beEl = document.getElementById('slipAnimBest_' + sfx);
+    const paEl = document.getElementById('slipAnimParams_' + sfx);
+    const paBtn = document.getElementById('btnSlipPause_' + sfx);
+    if (stEl) stEl.textContent = statusText;
+    if (prEl) prEl.textContent = progText;
+    if (beEl) beEl.textContent = bestText;
+    if (paEl) paEl.textContent = paramText;
+    if (paBtn) {
+      paBtn.innerHTML = SLIP_SEARCH.paused
+        ? '<i class="fa-solid fa-play"></i> Lanjut'
+        : '<i class="fa-solid fa-pause"></i> Jeda';
+    }
+  });
+}
+
+function applyBestSlipToDamRes() {
+  if (!SLIP_SEARCH.best || !GEO || !RES) return;
+  const b = SLIP_SEARCH.best;
+  const { key, cfg, kh, opt } = getDamScenarioOpt();
+  const mFull = sliceModel(GEO, b.xc, b.yc, b.R, Math.max(24, S.slices || 36), opt);
+  if (!mFull || mFull.sumWsin <= 0) return;
+
+  const Fb = bishop(mFull, kh);
+  const Ff = fellenius(mFull, kh);
+  const Fj = janbu(mFull, kh);
+  const Fs = swedish(mFull);
+  const Fsel = evalDamCandidateByMethod(mFull, SLIP_SEARCH.method, kh);
+
+  RES.all[key] = {
+    ...(RES.all[key] || {}),
+    key, label: cfg.label, short: cfg.short, crit: cfg.crit, water: cfg.water,
+    F: Fsel, Fb, Ff, Fj, Fs, kh, m: mFull, xc: b.xc, yc: b.yc, R: b.R, side: cfg.side
+  };
+
+  let gov = null;
+  for (const k of Object.keys(SCEN)) {
+    const a = RES.all[k];
+    if (!a) continue;
+    const ratio = a.F / a.crit;
+    if (!gov || ratio < gov.ratio) gov = { key: k, ratio, F: a.F, crit: a.crit, res: a };
+  }
+  if (gov) RES.gov = gov;
+  STAT = statusAll(GEO, RES);
+  updateKPI();
+  updateTables();
+}
+
+function stepSlipSearch(ts) {
+  if (!SLIP_SEARCH.running) return;
+  if (!SLIP_SEARCH.paused && ts - SLIP_SEARCH.lastTick >= SLIP_SEARCH.speedMs) {
+    SLIP_SEARCH.lastTick = ts;
+    const batch = Math.max(1, Math.round(65 / Math.max(10, SLIP_SEARCH.speedMs)));
+    for (let b = 0; b < batch && SLIP_SEARCH.cursor < SLIP_SEARCH.candidates.length; b++) {
+      const cand = SLIP_SEARCH.candidates[SLIP_SEARCH.cursor++];
+      if (!SLIP_SEARCH.best || cand.F < SLIP_SEARCH.best.F) {
+        SLIP_SEARCH.best = cand;
+      }
+    }
+    updateSlipSearchHud();
+    paintMain();
+    paintStab();
+
+    if (SLIP_SEARCH.cursor >= SLIP_SEARCH.candidates.length) {
+      SLIP_SEARCH.running = false;
+      SLIP_SEARCH.paused = false;
+      applyBestSlipToDamRes();
+      updateSlipSearchHud();
+      paintMain();
+      paintStab();
+      return;
+    }
+  }
+  SLIP_SEARCH.rafId = requestAnimationFrame(stepSlipSearch);
+}
+
+function startSlipSearchAnim() {
+  if (!GEO) GEO = buildDam(S);
+  cancelAnimationFrame(SLIP_SEARCH.rafId);
+  SLIP_SEARCH.candidates = generateSlipCandidates(GEO);
+  SLIP_SEARCH.cursor = 0;
+  SLIP_SEARCH.best = null;
+  SLIP_SEARCH.running = true;
+  SLIP_SEARCH.paused = false;
+  SLIP_SEARCH.lastTick = 0;
+  updateSlipSearchHud();
+  SLIP_SEARCH.rafId = requestAnimationFrame(stepSlipSearch);
+}
+
+function togglePauseSlipSearch() {
+  if (!SLIP_SEARCH.running) return;
+  SLIP_SEARCH.paused = !SLIP_SEARCH.paused;
+  updateSlipSearchHud();
+  if (!SLIP_SEARCH.paused) {
+    SLIP_SEARCH.lastTick = 0;
+    SLIP_SEARCH.rafId = requestAnimationFrame(stepSlipSearch);
+  }
+}
+
+function resetSlipSearchAnim() {
+  cancelAnimationFrame(SLIP_SEARCH.rafId);
+  SLIP_SEARCH.running = false;
+  SLIP_SEARCH.paused = false;
+  SLIP_SEARCH.cursor = 0;
+  SLIP_SEARCH.best = null;
+  recalc();
+  updateSlipSearchHud();
+}
+
+function toggleSlipTrail() {
+  SLIP_SEARCH.showTrail = !SLIP_SEARCH.showTrail;
+  ['dash', 'a2d'].forEach(sfx => {
+    const btn = document.getElementById('btnSlipTrail_' + sfx);
+    if (btn) btn.innerHTML = `<i class="fa-solid fa-bezier-curve"></i> Jejak: ${SLIP_SEARCH.showTrail ? 'ON' : 'OFF'}`;
+  });
+  paintMain();
+  paintStab();
+}
+
+function changeSlipMethod(val) {
+  SLIP_SEARCH.method = val || 'bishop';
+  ['dash', 'a2d'].forEach(sfx => {
+    const sel = document.getElementById('selSlipMethod_' + sfx);
+    if (sel && sel.value !== SLIP_SEARCH.method) sel.value = SLIP_SEARCH.method;
+  });
+  if (SLIP_SEARCH.running || SLIP_SEARCH.candidates.length > 0) {
+    startSlipSearchAnim();
+  } else {
+    updateSlipSearchHud();
+    paintMain();
+    paintStab();
+  }
+}
+
+function changeSlipSpeed(val) {
+  const v = Math.max(10, Math.min(120, parseInt(val, 10) || 30));
+  SLIP_SEARCH.speedMs = v;
+  ['dash', 'a2d'].forEach(sfx => {
+    const rng = document.getElementById('rngSlipSpeed_' + sfx);
+    const lbl = document.getElementById('lblSlipSpeed_' + sfx);
+    if (rng && parseInt(rng.value, 10) !== v) rng.value = v;
+    if (lbl) lbl.textContent = v + 'ms';
+  });
+}
+
+if (typeof updateSlipSearchHud === 'function') updateSlipSearchHud();
 </script>
+
 </body>
 </html>
