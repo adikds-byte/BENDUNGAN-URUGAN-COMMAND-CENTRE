@@ -1310,7 +1310,14 @@ html:not(.dark) .benchEdRow{color:#475569}
         <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#67e8f9;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-cube"></i> Model 3D Bendungan</h2>
         <div style="display:flex;gap:4px;flex-wrap:wrap">
           <button class="btn btn-s" onclick="r3dReset()"><i class="fa-solid fa-camera"></i> Reset</button>
+          <button class="btn btn-s" onclick="r3dMode()" id="b3mode" title="Ganti mode Putar / Geser"><i class="fa-solid fa-rotate"></i> Mode: Putar</button>
+          <button class="btn btn-s" onclick="r3dPan(-15,0)" title="Geser kiri"><i class="fa-solid fa-arrow-left"></i></button>
+          <button class="btn btn-s" onclick="r3dPan(15,0)" title="Geser kanan"><i class="fa-solid fa-arrow-right"></i></button>
+          <button class="btn btn-s" onclick="r3dPan(0,8)" title="Geser atas"><i class="fa-solid fa-arrow-up"></i></button>
+          <button class="btn btn-s" onclick="r3dPan(0,-8)" title="Geser bawah"><i class="fa-solid fa-arrow-down"></i></button>
           <button class="btn btn-s" onclick="r3dToggle('water')" id="b3w"><i class="fa-solid fa-droplet"></i> Air</button>
+          <button class="btn btn-s" onclick="r3dToggle('seep')" id="b3seep"><i class="fa-solid fa-wave-square"></i> Rembesan 3D</button>
+          <button class="btn btn-s" onclick="r3dToggle('xray')" id="b3xray"><i class="fa-solid fa-eye"></i> Transparan</button>
           <button class="btn btn-s" onclick="r3dToggle('slip')" id="b3s"><i class="fa-solid fa-circle-notch"></i> Bidang gelincir</button>
           <button class="btn btn-s" onclick="r3dToggle('rot')" id="b3r"><i class="fa-solid fa-arrows-spin"></i> Putar</button>
         </div>
@@ -1819,20 +1826,24 @@ const fmt = (v, d = 2) => (isFinite(v) ? v.toLocaleString('id-ID', { minimumFrac
 const fmt0 = (v) => (isFinite(v) ? Math.round(v).toLocaleString('id-ID') : '—');
 
 const ZONE_DEF = {
-  inti: { name: 'Inti lempung', short: 'Inti', color: '#8b5a2b', pat: 'clay', g: 18.0, c: 25, phi: 22, k: 1.0e-7 },
-  fh:   { name: 'Filter halus', short: 'Filter halus', color: '#d4b483', pat: 'fine', g: 19.5, c: 0, phi: 34, k: 1.0e-4 },
-  fk:   { name: 'Filter kasar', short: 'Filter kasar', color: '#a8905f', pat: 'coarse', g: 20.5, c: 0, phi: 38, k: 1.0e-3 },
-  batu: { name: 'Random batu (shell)', short: 'Random batu', color: '#6b7280', pat: 'rock', g: 21.0, c: 0, phi: 40, k: 1.0e-1 },
-  f1:   { name: 'Residu terpadatkan', short: 'Residu', color: '#4b5563', pat: 'soil', g: 19.0, c: 35, phi: 30, k: 1.0e-6 },
-  f2:   { name: 'Saprolit / andesit lapuk', short: 'Saprolit', color: '#3f4a5a', pat: 'soil2', g: 19.5, c: 25, phi: 28, k: 1.0e-5 },
-  f3:   { name: 'Andesit terkekar (dasar)', short: 'Andesit', color: '#374151', pat: 'rock2', g: 22.0, c: 60, phi: 34, k: 1.0e-6 }
+  inti:   { name: 'Inti lempung', short: 'Inti', color: '#8b5a2b', pat: 'clay', g: 18.0, c: 25, phi: 22, k: 1.0e-7 },
+  fh_u:   { name: 'Filter halus hulu', short: 'Filter halus (U)', color: '#dfc08e', pat: 'fine', g: 19.5, c: 0, phi: 34, k: 1.0e-4 },
+  fk_u:   { name: 'Filter kasar hulu', short: 'Filter kasar (U)', color: '#b49b68', pat: 'coarse', g: 20.5, c: 0, phi: 38, k: 1.0e-3 },
+  batu_u: { name: 'Random batu hulu (shell)', short: 'Shell hulu', color: '#64748b', pat: 'rock', g: 21.0, c: 0, phi: 40, k: 1.0e-1 },
+  fh:     { name: 'Filter halus hilir', short: 'Filter halus (D)', color: '#d4b483', pat: 'fine', g: 19.5, c: 0, phi: 34, k: 1.0e-4 },
+  fk:     { name: 'Filter kasar hilir', short: 'Filter kasar (D)', color: '#a8905f', pat: 'coarse', g: 20.5, c: 0, phi: 38, k: 1.0e-3 },
+  batu:   { name: 'Random batu hilir (shell)', short: 'Shell hilir', color: '#6b7280', pat: 'rock', g: 21.0, c: 0, phi: 40, k: 1.0e-1 },
+  f1:     { name: 'Residu terpadatkan', short: 'Residu', color: '#4b5563', pat: 'soil', g: 19.0, c: 35, phi: 30, k: 1.0e-6 },
+  f2:     { name: 'Saprolit / andesit lapuk', short: 'Saprolit', color: '#3f4a5a', pat: 'soil2', g: 19.5, c: 25, phi: 28, k: 1.0e-5 },
+  f3:     { name: 'Andesit terkekar (dasar)', short: 'Andesit', color: '#374151', pat: 'rock2', g: 22.0, c: 60, phi: 34, k: 1.0e-6 }
 };
+const ZONE_ORDER = ['inti', 'batu_u', 'fh_u', 'fk_u', 'batu', 'fh', 'fk', 'f1', 'f2', 'f3'];
 
 const S = {
   project: 'WayApu Dam',
   ELf: 75.0, ELc: 101.0, crestW: 12.0, mUp: 2.65, mDn: 2.00, nBench: 1, benchW: 5.0,
   ELnwl: 96.0, ELfld: 97.5, ELtw: 77.0, ELdd: 84.0,
-  coreTopW: 6, coreSlope: 0.35, fF: 1.2, fC: 1.8,
+  coreTopW: 6, coreSlope: 0.35, fF: 1.2, fC: 1.8, fFu: 1.2, fCu: 1.8,
   kh: 0.15, ruCore: 0.35, damLen: 280,
   upPoreFactor: 0.25, upSeepFactor: 1.00, impoundStage: 65, opCycleAmp: 4.5,
   windU: 90, fetch: 2.0, eqAllow: 0.5,
@@ -1976,32 +1987,35 @@ function matAt(x, y, geo) {
     if (d <= 10) return 'f2';
     return 'f3';
   }
-  const dx = Math.abs(x - geo.xc0);
+  const dx = x - geo.xc0;
   const hw = coreHalf(y, st, geo);
-  if (dx <= hw) return 'inti';
-  if (dx <= hw + st.fF) return 'fh';
-  if (dx <= hw + st.fF + st.fC) return 'fk';
-  return 'batu';
+  const fFu = st.fFu ?? st.fF;
+  const fCu = st.fCu ?? st.fC;
+  if (Math.abs(dx) <= hw) return 'inti';
+  if (dx < 0) {
+    if (-dx <= hw + fFu) return 'fh_u';
+    if (-dx <= hw + fFu + fCu) return 'fk_u';
+    return 'batu_u';
+  } else {
+    if (dx <= hw + st.fF) return 'fh';
+    if (dx <= hw + st.fF + st.fC) return 'fk';
+    return 'batu';
+  }
 }
 
-/* Poligon tiap zona (untuk gambar & volume) */
+/* Poligon tiap zona (mengikuti seluruh geometri hulu-hilir & berm) */
 function zonePolys(geo) {
-  const st = geo.st, H = geo.H, N = 26;
+  const st = geo.st, H = geo.H, N = 32;
+  const fFu = st.fFu ?? st.fF;
+  const fCu = st.fCu ?? st.fC;
   const out = {};
-  const core = [], fhL = [], fhR = [], fkL = [], fkR = [];
-  for (let i = 0; i <= N; i++) {
-    const y = H * i / N;
-    const hw = coreHalf(y, st, geo);
-    core.push([geo.xc0 - hw, y]);
-    core.unshift;
-  }
-  // core: kiri naik, kanan turun
+
   const corePoly = [];
   for (let i = 0; i <= N; i++) { const y = H * i / N; corePoly.push([geo.xc0 - coreHalf(y, st, geo), y]); }
   for (let i = N; i >= 0; i--) { const y = H * i / N; corePoly.push([geo.xc0 + coreHalf(y, st, geo), y]); }
   out.inti = corePoly;
 
-  const band = (off0, off1) => {
+  const bandL = (off0, off1) => {
     const p = [];
     for (let i = 0; i <= N; i++) { const y = H * i / N; p.push([geo.xc0 - coreHalf(y, st, geo) - off1, y]); }
     for (let i = N; i >= 0; i--) { const y = H * i / N; p.push([geo.xc0 - coreHalf(y, st, geo) - off0, y]); }
@@ -2013,16 +2027,37 @@ function zonePolys(geo) {
     for (let i = N; i >= 0; i--) { const y = H * i / N; p.push([geo.xc0 + coreHalf(y, st, geo) + off1, y]); }
     return p;
   };
-  out.fhL = band(0, st.fF); out.fhR = bandR(0, st.fF);
-  out.fkL = band(st.fF, st.fF + st.fC); out.fkR = bandR(st.fF, st.fF + st.fC);
 
-  // badan total
+  out.fhL = bandL(0, fFu);
+  out.fkL = bandL(fFu, fFu + fCu);
+  out.fhR = bandR(0, st.fF);
+  out.fkR = bandR(st.fF, st.fF + st.fC);
+
+  // Badan total mengikuti vertex berm hulu & hilir secara akurat
   const body = [];
-  for (let i = (geo.up || []).length - 1; i >= 0; i--) body.push([geo.up[i].x, geo.up[i].y]);
+  const ups = geo.up && geo.up.length ? geo.up : [{ x: geo.xcu, y: H }, { x: 0, y: 0 }];
+  for (let i = ups.length - 1; i >= 0; i--) body.push([ups[i].x, ups[i].y]);
   body.push([geo.xcd, H]);
   for (const p of geo.dn.slice(1)) body.push([p.x, p.y]);
-  body.push([geo.toeX, 0]);
+  if (Math.abs(body[body.length - 1][0] - geo.toeX) > 1e-6 || Math.abs(body[body.length - 1][1]) > 1e-6) {
+    body.push([geo.toeX, 0]);
+  }
   out.body = body;
+
+  // Poligon shell terpisah hulu & hilir agar arsiran & 3D akurat mengikuti berm
+  const shellU = [];
+  for (let i = ups.length - 1; i >= 0; i--) shellU.push([ups[i].x, ups[i].y]);
+  shellU.push([geo.xc0, H]);
+  shellU.push([geo.xc0, 0]);
+  out.shellU = shellU;
+
+  const shellD = [[geo.xc0, 0], [geo.xc0, H], [geo.xcd, H]];
+  for (const p of geo.dn.slice(1)) shellD.push([p.x, p.y]);
+  if (Math.abs(shellD[shellD.length - 1][0] - geo.toeX) > 1e-6 || Math.abs(shellD[shellD.length - 1][1]) > 1e-6) {
+    shellD.push([geo.toeX, 0]);
+  }
+  out.shellD = shellD;
+
   return out;
 }
 
@@ -2521,7 +2556,12 @@ function applyPreset(name) {
   const base = JSON.parse(JSON.stringify(ZONE_DEF));
   Object.keys(p).forEach(k => { if (k !== 'mats') S[k] = p[k]; });
   S.mats = base;
-  if (p.mats) Object.keys(p.mats).forEach(z => Object.assign(S.mats[z], p.mats[z]));
+  if (p.mats) {
+    Object.keys(p.mats).forEach(z => { if (S.mats[z]) Object.assign(S.mats[z], p.mats[z]); });
+    if (p.mats.batu && !p.mats.batu_u) Object.assign(S.mats.batu_u, p.mats.batu, { name: 'Random batu hulu (shell)', short: 'Shell hulu' });
+    if (p.mats.fh && !p.mats.fh_u) Object.assign(S.mats.fh_u, p.mats.fh, { name: 'Filter halus hulu', short: 'Filter halus (U)' });
+    if (p.mats.fk && !p.mats.fk_u) Object.assign(S.mats.fk_u, p.mats.fk, { name: 'Filter kasar hulu', short: 'Filter kasar (U)' });
+  }
   S.preset = name;
   syncUI();
   recalc();
@@ -2586,7 +2626,7 @@ function syncUI() {
   set('simC', m.c); set('simPhi', m.phi); set('simG', m.g); set('simK', Math.log10(m.k));
   const sel = $('simMatPick');
   if (sel) {
-    sel.innerHTML = ['inti', 'fh', 'fk', 'batu', 'f1', 'f2', 'f3'].map(k => `<option value="${k}" ${k === S.selZone ? 'selected' : ''}>${S.mats[k].name}</option>`).join('');
+    sel.innerHTML = ZONE_ORDER.map(k => `<option value="${k}" ${k === S.selZone ? 'selected' : ''}>${S.mats[k].name}</option>`).join('');
   }
   syncLabels();
   syncGeomForm();
@@ -2792,7 +2832,7 @@ function updateTables() {
 
   // zona
   const zv = zoneVolumes(GEO);
-  $('tblZone').querySelector('tbody').innerHTML = ['inti', 'fh', 'fk', 'batu', 'f1', 'f2', 'f3'].map(k => {
+  $('tblZone').querySelector('tbody').innerHTML = ZONE_ORDER.map(k => {
     const m = S.mats[k];
     return `<tr>
       <td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${m.color};margin-right:4px"></span>${m.short}</td>
@@ -3147,9 +3187,12 @@ function drawFoundation(ctx, f, geo) {
 }
 
 function bodyPath(ctx, f, geo) {
+  const ups = geo.up && geo.up.length ? geo.up : [{ x: geo.xcu, y: geo.H }, { x: 0, y: 0 }];
   ctx.beginPath();
-  ctx.moveTo(f.X(0), f.Y(0));
-  ctx.lineTo(f.X(geo.xcu), f.Y(geo.H));
+  ctx.moveTo(f.X(ups[ups.length - 1].x), f.Y(ups[ups.length - 1].y));
+  for (let i = ups.length - 2; i >= 0; i--) {
+    ctx.lineTo(f.X(ups[i].x), f.Y(ups[i].y));
+  }
   ctx.lineTo(f.X(geo.xcd), f.Y(geo.H));
   geo.dn.slice(1).forEach(p => ctx.lineTo(f.X(p.x), f.Y(p.y)));
   ctx.lineTo(f.X(geo.toeX), f.Y(0));
@@ -3165,19 +3208,34 @@ function polyPath(ctx, f, pts) {
 function drawBody(ctx, f, geo) {
   const zp = zonePolys(geo);
   ctx.save();
-  bodyPath(ctx, f, geo); ctx.fillStyle = pat(ctx, 'batu'); ctx.fill();
-  polyPath(ctx, f, zp.fkL); ctx.fillStyle = pat(ctx, 'fk'); ctx.fill();
+
+  // Kliping ketat agar seluruh arsiran hulu & hilir mengikuti kontur berm & lereng
+  bodyPath(ctx, f, geo);
+  ctx.clip();
+
+  // Shell hulu & hilir terpisah
+  polyPath(ctx, f, zp.shellU); ctx.fillStyle = pat(ctx, 'batu_u'); ctx.fill();
+  polyPath(ctx, f, zp.shellD); ctx.fillStyle = pat(ctx, 'batu'); ctx.fill();
+
+  // Filter kasar & halus hulu serta hilir
+  polyPath(ctx, f, zp.fkL); ctx.fillStyle = pat(ctx, 'fk_u'); ctx.fill();
   polyPath(ctx, f, zp.fkR); ctx.fillStyle = pat(ctx, 'fk'); ctx.fill();
-  polyPath(ctx, f, zp.fhL); ctx.fillStyle = pat(ctx, 'fh'); ctx.fill();
+  polyPath(ctx, f, zp.fhL); ctx.fillStyle = pat(ctx, 'fh_u'); ctx.fill();
   polyPath(ctx, f, zp.fhR); ctx.fillStyle = pat(ctx, 'fh'); ctx.fill();
+
+  // Inti kedap
   polyPath(ctx, f, zp.inti); ctx.fillStyle = pat(ctx, 'inti'); ctx.fill();
-  bodyPath(ctx, f, geo); ctx.strokeStyle = 'rgba(226,232,240,.85)'; ctx.lineWidth = 1.6; ctx.stroke();
-  // garis batas zona
-  ctx.strokeStyle = 'rgba(2,6,23,.45)'; ctx.lineWidth = 1;
+
+  // Garis batas zona
+  ctx.strokeStyle = 'rgba(2,6,23,.52)'; ctx.lineWidth = 1;
   [zp.inti, zp.fhL, zp.fhR, zp.fkL, zp.fkR].forEach(p => { polyPath(ctx, f, p); ctx.stroke(); });
-  // garis permukaan
+  ctx.restore();
+
+  // Kontur luar tubuh bendungan
+  ctx.save();
+  bodyPath(ctx, f, geo); ctx.strokeStyle = 'rgba(226,232,240,.85)'; ctx.lineWidth = 1.6; ctx.stroke();
   ctx.strokeStyle = 'rgba(52,211,153,.95)'; ctx.lineWidth = 2;
-  const ups = geo.up || [{ x: 0, y: 0 }, { x: geo.xcu, y: geo.H }];
+  const ups = geo.up && geo.up.length ? geo.up : [{ x: geo.xcu, y: geo.H }, { x: 0, y: 0 }];
   ctx.beginPath();
   ctx.moveTo(f.X(ups[ups.length - 1].x), f.Y(ups[ups.length - 1].y));
   for (let i = ups.length - 2; i >= 0; i--) ctx.lineTo(f.X(ups[i].x), f.Y(ups[i].y));
@@ -3285,16 +3343,21 @@ function drawZoneLabels(ctx, f, geo) {
   HITS = [];
   if (!S.showLabels) return;
   const st = geo.st;
+  const fFu = st.fFu ?? st.fF;
+  const fCu = st.fCu ?? st.fC;
   const items = [
-    ['inti', geo.xc0, geo.H * 0.52],
-    ['fh', geo.xc0 + coreHalf(geo.H * 0.5, st, geo) + st.fF * 0.5, geo.H * 0.44],
-    ['fk', geo.xc0 + coreHalf(geo.H * 0.5, st, geo) + st.fF + st.fC * 0.5, geo.H * 0.36],
-    ['batu', geo.xc0 + coreHalf(geo.H * 0.35, st, geo) + st.fF + st.fC + 0.16 * geo.toeX, geo.H * 0.30]
+    ['inti', geo.xc0, geo.H * 0.54],
+    ['batu_u', geo.xc0 - coreHalf(geo.H * 0.35, st, geo) - fFu - fCu - 0.15 * geo.xcu, geo.H * 0.30],
+    ['fh_u', geo.xc0 - coreHalf(geo.H * 0.62, st, geo) - fFu * 0.5, geo.H * 0.62],
+    ['fh', geo.xc0 + coreHalf(geo.H * 0.52, st, geo) + st.fF * 0.5, geo.H * 0.52],
+    ['fk', geo.xc0 + coreHalf(geo.H * 0.40, st, geo) + st.fF + st.fC * 0.5, geo.H * 0.40],
+    ['batu', geo.xc0 + coreHalf(geo.H * 0.35, st, geo) + st.fF + st.fC + 0.16 * (geo.toeX - geo.xc0), geo.H * 0.30]
   ];
   ctx.save();
   ctx.font = '8.5px JetBrains Mono,monospace';
   items.forEach(([k, x, y]) => {
     const m = S.mats[k];
+    if (!m) return;
     const txt = `${m.short} · c′${fmt(m.c, 0)} φ′${fmt(m.phi, 0)}° γ${fmt(m.g, 1)}`;
     const w = ctx.measureText(txt).width + 10;
     const X = f.X(x) - w / 2, Y = f.Y(y) - 7;
@@ -3490,10 +3553,13 @@ function paintZone() {
   drawWater(ctx, f, GEO);
   drawPhreatic(ctx, f, GEO, '#22d3ee');
   drawDims(ctx, f, GEO);
-  // label zona besar
+  // label zona besar hulu & hilir
   const st = GEO.st;
+  const fFu = st.fFu ?? st.fF;
+  const fCu = st.fCu ?? st.fC;
   const put = (k, x, y) => {
     const m = S.mats[k];
+    if (!m) return;
     ctx.save();
     ctx.fillStyle = 'rgba(2,10,22,.82)'; ctx.strokeStyle = m.color; ctx.lineWidth = 1.2;
     const txt = m.name;
@@ -3504,9 +3570,12 @@ function paintZone() {
     ctx.restore();
   };
   put('inti', GEO.xc0, GEO.H * 0.62);
+  put('batu_u', GEO.xc0 - coreHalf(GEO.H * 0.3, st, GEO) - fFu - fCu - 0.14 * GEO.xcu, GEO.H * 0.38);
+  put('fh_u', GEO.xc0 - coreHalf(GEO.H * 0.62, st, GEO) - fFu / 2, GEO.H * 0.72);
+  put('fk_u', GEO.xc0 - coreHalf(GEO.H * 0.5, st, GEO) - fFu - fCu / 2, GEO.H * 0.54);
   put('fh', GEO.xc0 + coreHalf(GEO.H * 0.6, st, GEO) + st.fF / 2, GEO.H * 0.72);
-  put('fk', GEO.xc0 - coreHalf(GEO.H * 0.5, st, GEO) - st.fF - st.fC / 2, GEO.H * 0.5);
-  put('batu', GEO.xc0 + coreHalf(GEO.H * 0.3, st, GEO) + st.fF + st.fC + 0.14 * GEO.toeX, GEO.H * 0.42);
+  put('fk', GEO.xc0 + coreHalf(GEO.H * 0.5, st, GEO) + st.fF + st.fC / 2, GEO.H * 0.54);
+  put('batu', GEO.xc0 + coreHalf(GEO.H * 0.3, st, GEO) + st.fF + st.fC + 0.14 * (GEO.toeX - GEO.xc0), GEO.H * 0.38);
   // dimensi lebar dasar
   ctx.save();
   ctx.strokeStyle = 'rgba(251,191,36,.6)'; ctx.fillStyle = '#fcd34d'; ctx.font = '8.5px JetBrains Mono,monospace'; ctx.textAlign = 'center';
@@ -3868,7 +3937,7 @@ function chapterHTML(i) {
     <p class="meta">Gambar 2.1 Penampang melintang dan zonasi material.</p>`;
   if (i === 2) return `<h1>Bab 3 · Zonasi dan Material</h1>
     <p>Tubuh bendungan terdiri dari inti lempung kedap di tengah, filter halus dan filter kasar sebagai transisi, serta random batu sebagai penopang. Inti memiliki lebar ${fmt(S.coreTopW, 1)} m di puncak dan melebar dengan kemiringan 1:${fmt(S.coreSlope, 2)}, dengan luas ${fmt(zv.area.inti || 0, 0)} m² atau ${fmt((zv.area.inti || 0) / Math.max(1, zv.total) * 100, 1)}% dari luas tubuh.</p>
-    ${tblHTML(['Zona', 'γ (kN/m³)', 'c′ (kPa)', 'φ′ (°)', 'k (m/s)', 'Volume (m³)'], ['inti', 'fh', 'fk', 'batu', 'f1', 'f2', 'f3'].map(k => [S.mats[k].name, fmt(S.mats[k].g, 1), fmt(S.mats[k].c, 0), fmt(S.mats[k].phi, 1), S.mats[k].k.toExponential(1), fmt0(zv.vol[k] || 0)]))}
+    ${tblHTML(['Zona', 'γ (kN/m³)', 'c′ (kPa)', 'φ′ (°)', 'k (m/s)', 'Volume (m³)'], ZONE_ORDER.map(k => [S.mats[k].name, fmt(S.mats[k].g, 1), fmt(S.mats[k].c, 0), fmt(S.mats[k].phi, 1), S.mats[k].k.toExponential(1), fmt0(zv.vol[k] || 0)]))}
     <p>Total volume tubuh ${fmt(vol, 2)} juta m³. Inti berfungsi menahan rembesan, filter mencegah migrasi butiran, dan shell menopang stabilitas. Kriteria filter Terzaghi D15 filter / D85 inti = ${fmt(sp.ratio, 1)}.</p>`;
   if (i === 3) return `<h1>Bab 4 · Analisis Rembesan dan Piping</h1>
     <p>Selisih muka air hulu dan hilir ${fmt(sp.dh, 1)} m. Debit rembesan dihitung dengan hukum Darcy melalui inti: q = k·(Δh/b)·h, dengan k = ${S.mats.inti.k.toExponential(1)} m/s, lebar inti rata-rata ${fmt(sp.bCore, 1)} m, dan tinggi aliran rata-rata ${fmt(sp.hAvg, 1)} m.</p>
@@ -4338,17 +4407,91 @@ function chatAdd(role, html, logId) {
   log.scrollTop = log.scrollHeight;
 }
 
+function allSourceLinks(query, extraLinks) {
+  const qEnc = encodeURIComponent(query || 'bendungan urugan embankment dam');
+  const qDam = encodeURIComponent((query || '') + ' bendungan urugan embankment dam');
+  const links = [
+    { lbl: 'Wikipedia ID', url: `https://id.wikipedia.org/w/index.php?search=${qEnc}`, c: '#38bdf8' },
+    { lbl: 'Wikipedia EN', url: `https://en.wikipedia.org/w/index.php?search=${qDam}`, c: '#67e8f9' },
+    { lbl: 'Google Search', url: `https://www.google.com/search?q=${qDam}`, c: '#34d399' },
+    { lbl: 'Google Scholar', url: `https://scholar.google.com/scholar?q=${qDam}`, c: '#a7f3d0' },
+    { lbl: 'ChatGPT AI', url: `https://chatgpt.com/?q=${qDam}`, c: '#10b981' },
+    { lbl: 'Perplexity AI', url: `https://www.perplexity.ai/search?q=${qDam}`, c: '#22d3ee' },
+    { lbl: 'Claude AI', url: `https://claude.ai/new?q=${qDam}`, c: '#fbbf24' },
+    ...(extraLinks || []).map(s => ({ lbl: s[0], url: s[1], c: '#c4b5fd' }))
+  ];
+  return `<div class="ai-sec" style="--d:.22s">
+    <div class="ai-k"><i class="fa-solid fa-link"></i> SUMBER REFERENSI &amp; AI LANJUTAN</div>
+    <div class="grid">${links.map(l => `<a class="link-src" href="${l.url}" target="_blank" rel="noopener" style="color:${l.c};border-color:${l.c}55;background:rgba(2,12,24,.75)">${l.lbl} ↗</a>`).join('')}</div>
+  </div>`;
+}
+
+function topicVisualSVG(topic, c) {
+  const q = (topic || '').toLowerCase();
+  if (/rembes|seep|piping|gradien|filter|freatik|drain/.test(q)) {
+    return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="100%" stop-color="#10b981" stop-opacity=".1"/></linearGradient></defs>
+      <polygon points="10,95 95,20 125,20 245,95" fill="#1e293b" stroke="#475569"/>
+      <polygon points="98,95 104,20 116,20 122,95" fill="#8b5a2b"/>
+      <polygon points="10,95 10,35 76,35 104,35 122,72 245,95" fill="url(#wg)"/>
+      <path d="M 10 35 L 104 35 Q 130 62 245 95" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="6 4">
+        <animate attributeName="stroke-dashoffset" from="40" to="0" dur="1.8s" repeatCount="indefinite"/>
+      </path>
+      <circle r="3.5" fill="#38bdf8"><animateMotion dur="2.6s" repeatCount="indefinite" path="M 20 55 L 105 55 Q 145 76 240 94"/></circle>
+      <circle r="3.5" fill="#34d399"><animateMotion dur="3.1s" repeatCount="indefinite" path="M 25 75 L 105 75 Q 155 85 242 94"/></circle>
+      <text x="14" y="28" fill="#67e8f9" font-size="8" font-family="monospace">Δh = ${fmt(c.sp.dh, 1)} m · i_exit = ${fmt(c.sp.iExit, 3)}</text>
+      <text x="145" y="45" fill="#fcd34d" font-size="8" font-family="monospace">FS piping = ${fmt(c.sp.fsPip, 2)}</text>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="10,95 95,20 125,20 245,95" fill="#1e293b" stroke="#475569"/>
+    <polygon points="98,95 104,20 116,20 122,95" fill="#8b5a2b"/>
+    <path d="M 125 20 A 62 62 0 0 0 228 84" fill="none" stroke="#34d399" stroke-width="2.4" stroke-dasharray="5 3">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.6s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="195" cy="22" r="3" fill="#fbbf24"/>
+    <line x1="195" y1="22" x2="175" y2="66" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 2"/>
+    <text x="14" y="26" fill="#6ee7b7" font-size="8.5" font-family="monospace">FK Penentu = ${fmt(c.g.F, 2)} (${c.g.short})</text>
+    <text x="14" y="38" fill="#cbd5e1" font-size="8" font-family="monospace">H = ${fmt(c.H, 1)} m · Freeboard = ${fmt(c.fr.fb, 2)} m</text>
+  </svg>`;
+}
+
 function chatAnswer(q) {
-  const k = kbMatch(q);
-  if (k) return `<div class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#6ee7b7;margin-bottom:5px;text-transform:uppercase">${k.title}</div>${k.body()}`;
   const c = ctxData();
-  return `<div class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#6ee7b7;margin-bottom:5px">RINGKASAN MODEL</div>
-    <p>Saya belum menemukan topik yang persis. Berikut ringkasan model Anda:</p>
-    <ul><li>Tinggi ${fmt(c.H, 1)} m, panjang ${fmt0(S.damLen)} m, inti ${fmt(S.coreTopW, 1)} m di puncak.</li>
-    <li>FK minimum ${fmt(c.g.F, 2)} pada ${c.g.label} (kriteria ${fmt(c.g.crit, 2)}).</li>
-    <li>Rembesan ${fmt(c.sp.qL, 2)} m³/hari/m, FS piping ${fmt(c.sp.fsPip, 2)}.</li>
-    <li>Freeboard ${fmt(c.fr.fb, 2)} m, status ${c.st}.</li></ul>
-    <p>Coba tanyakan: rembesan, piping, filter, inti, stabilitas, penurunan cepat, gempa, freeboard, drainase, instrumentasi, atau SNI.</p>${srcHTML([SRC.wikiDam, SRC.wikiEmb, SRC.usace, SRC.sni])}`;
+  const k = kbMatch(q);
+  const title = k ? k.title : `ANALISIS PERTANYAAN: ${q.toUpperCase().slice(0, 44)}`;
+  const palette = k && /piping|gempa|rapid/.test(k.id)
+    ? ['#fbbf24', '#fb7185']
+    : ['#10b981', '#22d3ee'];
+
+  let coreHtml = '';
+  if (k) {
+    coreHtml = k.body().replace(/<div class="src">[\s\S]*?<\/div>/g, '');
+  } else {
+    const batuU = S.mats.batu_u || S.mats.batu;
+    coreHtml = `<p class="ai-lead">Berikut penjelasan teknis terkait pertanyaan <b>"${q.replace(/</g, '&lt;')}"</b> berdasarkan parameter bendungan urugan yang sedang aktif pada model <b>${S.project || 'WayApu Dam'}</b>:</p>
+      <ul class="ai-ul">
+        <li><b>Geometri &amp; Zonasi:</b> Tinggi tubuh H = <b>${fmt(c.H, 1)} m</b>, lebar puncak ${fmt(S.crestW, 1)} m, kemiringan hulu 1:${fmt(S.mUp, 2)} (φ′ shell hulu ${fmt(batuU.phi, 1)}°), kemiringan hilir 1:${fmt(S.mDn, 2)} (φ′ shell hilir ${fmt(S.mats.batu.phi, 1)}°).</li>
+        <li><b>Stabilitas Lereng:</b> Faktor keamanan penentu <b>FK = ${fmt(c.g.F, 2)}</b> pada skenario <i>${c.g.label}</i> (kriteria ≥ ${fmt(c.g.crit, 2)}).</li>
+        <li><b>Rembesan &amp; Piping:</b> Debit rembesan q = <b>${fmt(c.sp.qL, 2)} m³/hari/m</b>, gradien keluar i = <b>${fmt(c.sp.iExit, 3)}</b>, dan <b>FS piping = ${fmt(c.sp.fsPip, 2)}</b> (kriteria ≥ ${fmt(S.fsMin, 1)}).</li>
+        <li><b>Freeboard Efektif:</b> <b>${fmt(c.fr.fb, 2)} m</b> terhadap muka air banjir EL ${fmt(S.ELfld, 1)} m.</li>
+      </ul>`;
+  }
+
+  return `<div class="ai-card" style="--c1:${palette[0]};--c2:${palette[1]}">
+    <div class="ai-in">
+      <div class="ai-head">
+        <span class="ai-badge">DAM ENGINEER AI</span>
+        <span class="ai-live">● MODEL LIVE · ${c.st}</span>
+      </div>
+      <div class="ai-title">${title}</div>
+      <div class="ai-sec" style="--d:.06s">
+        <div class="ai-vbox ai-vbox-svg">${topicVisualSVG(q, c)}<span class="ai-vtag">DIAGRAM INTERAKTIF · ANIMASI REAL-TIME</span></div>
+      </div>
+      <div class="ai-sec ai-scroll" style="--d:.14s">${coreHtml}</div>
+      ${allSourceLinks(q, [SRC.usbr, SRC.usace, SRC.sni])}
+    </div>
+  </div>`;
 }
 
 function chatSendTo(inputId, logId) {
@@ -4404,8 +4547,8 @@ function build3D() {
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x020a15, 800, 2000);
-  const camera = new THREE.PerspectiveCamera(42, W / H, 0.5, 3000);
+  scene.fog = new THREE.Fog(0x020a15, 900, 2400);
+  const camera = new THREE.PerspectiveCamera(42, W / H, 0.5, 3500);
 
   const geo = GEO, L = clamp(S.damLen, 40, 500);
   const cx = geo.toeX / 2, cy = geo.H / 2, cz = L / 2;
@@ -4414,45 +4557,97 @@ function build3D() {
   group.position.set(-cx, -cy, -cz);
   scene.add(group);
 
-  const mat = (k) => new THREE.MeshStandardMaterial({
-    color: new THREE.Color(S.mats[k].color), roughness: k === 'inti' ? 0.95 : 0.85, metalness: 0.05, flatShading: false
-  });
+  const bodyMats = [];
+  const mat = (k, isShell) => {
+    const m = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(S.mats[k].color),
+      roughness: k === 'inti' ? 0.95 : 0.85,
+      metalness: 0.05,
+      transparent: !!isShell,
+      opacity: isShell ? 0.58 : 0.94
+    });
+    bodyMats.push({ meshMat: m, baseOpacity: isShell ? 0.58 : 0.94, isShell: !!isShell });
+    return m;
+  };
   const zp = zonePolys(geo);
-  const mk = (pts, k, dz) => {
+  const mk = (pts, k, dz, isShell) => {
     const sh = new THREE.Shape();
     pts.forEach((p, i) => i ? sh.lineTo(p[0], p[1]) : sh.moveTo(p[0], p[1]));
     const g = new THREE.ExtrudeGeometry(sh, { depth: dz, bevelEnabled: false, steps: 1 });
-    const m = new THREE.Mesh(g, mat(k));
+    const m = new THREE.Mesh(g, mat(k, isShell));
     m.position.z = 0;
     return m;
   };
-  group.add(mk(zp.body, 'batu', L));
-  group.add(mk(zp.fkL, 'fk', L)); group.add(mk(zp.fkR, 'fk', L));
-  group.add(mk(zp.fhL, 'fh', L)); group.add(mk(zp.fhR, 'fh', L));
-  group.add(mk(zp.inti, 'inti', L));
+  group.add(mk(zp.shellU, 'batu_u', L, true));
+  group.add(mk(zp.shellD, 'batu', L, true));
+  group.add(mk(zp.fkL, 'fk_u', L, false));
+  group.add(mk(zp.fkR, 'fk', L, false));
+  group.add(mk(zp.fhL, 'fh_u', L, false));
+  group.add(mk(zp.fhR, 'fh', L, false));
+  group.add(mk(zp.inti, 'inti', L, false));
 
-  // fondasi
+  // Fondasi
   const fg = new THREE.BoxGeometry(geo.toeX * 1.45, 14, L);
   const fm = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 1 }));
   fm.position.set(geo.toeX / 2, -7, L / 2);
   group.add(fm);
 
-  // reservoir
+  // Reservoir hulu & tailwater hilir
   const wl = clamp(S.ELnwl - S.ELf, 0, geo.H);
-  const xIn = wl / geo.H * geo.xcu;
+  const xIn = (typeof xUpAt === 'function') ? xUpAt(wl, geo) : (wl / geo.H * geo.xcu);
   const wg = new THREE.BoxGeometry(xIn + 0.22 * geo.toeX, wl, L);
-  const wm = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: 0x0891b2, transparent: true, opacity: 0.42 }));
+  const wm = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: 0x0891b2, transparent: true, opacity: 0.40, depthWrite: false }));
   wm.position.set((xIn - 0.22 * geo.toeX) / 2, wl / 2, L / 2);
   group.add(wm);
   const tw = clamp(S.ELtw - S.ELf, 0, geo.H);
+  let tm = null;
   if (tw > 0.2) {
     const tg = new THREE.BoxGeometry(0.25 * geo.toeX, tw, L);
-    const tm = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: 0x0e7490, transparent: true, opacity: 0.35 }));
+    tm = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: 0x0e7490, transparent: true, opacity: 0.34, depthWrite: false }));
     tm.position.set(geo.toeX + 0.12 * geo.toeX, tw / 2, L / 2);
     group.add(tm);
   }
 
-  // bidang gelincir
+  // === ANIMASI REMBESAN 3D (Permukaan Freatik + Partikel Aliran 3D) ===
+  const seepGroup = new THREE.Group();
+  group.add(seepGroup);
+  const ph = geo.phreatic || [];
+  if (ph.length > 1) {
+    const pGeo = new THREE.BufferGeometry();
+    const pVerts = [], pIdx = [];
+    for (let i = 0; i < ph.length; i++) {
+      pVerts.push(ph[i].x, ph[i].y + 0.15, 0.2);
+      pVerts.push(ph[i].x, ph[i].y + 0.15, L - 0.2);
+      if (i < ph.length - 1) {
+        const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+        pIdx.push(a, b, c, b, d, c);
+      }
+    }
+    pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pVerts, 3));
+    pGeo.setIndex(pIdx);
+    pGeo.computeVertexNormals();
+    const pMesh = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({
+      color: 0xfbbf24, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false
+    }));
+    seepGroup.add(pMesh);
+  }
+
+  const N_PART = 120;
+  const pPos = new Float32Array(N_PART * 3);
+  const pData = Array.from({ length: N_PART }, () => ({
+    s: Math.random(),
+    d: 0.12 + Math.random() * 0.78,
+    z: 2 + Math.random() * (L - 4)
+  }));
+  const partGeo = new THREE.BufferGeometry();
+  partGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const partMat = new THREE.PointsMaterial({
+    color: 0x22d3ee, size: Math.max(2.2, geo.H * 0.11), transparent: true, opacity: 0.95
+  });
+  const partPoints = new THREE.Points(partGeo, partMat);
+  seepGroup.add(partPoints);
+
+  // Bidang gelincir
   let slip = null;
   const gov = RES && RES.gov ? RES.gov.res : null;
   if (gov) {
@@ -4466,7 +4661,6 @@ function build3D() {
       const tg = new THREE.TubeGeometry(curve, 120, 0.7, 8, false);
       slip = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.8, roughness: 0.4 }));
       group.add(slip);
-      // bidang gelincir semi transparan
       const shape = new THREE.Shape();
       shape.moveTo(gov.m.xEntry, slipY(gov.m.xEntry, gov.xc, gov.yc, gov.R));
       for (let x = gov.m.xEntry; x <= gov.m.xExit; x += 0.5) shape.lineTo(x, slipY(x, gov.xc, gov.yc, gov.R));
@@ -4479,20 +4673,21 @@ function build3D() {
     }
   }
 
-  // grid & cahaya
-  const amb = new THREE.AmbientLight(0xdbeafe, 0.7);
+  // Grid & cahaya
+  const amb = new THREE.AmbientLight(0xdbeafe, 0.72);
   scene.add(amb);
   const d1 = new THREE.DirectionalLight(0xffffff, 1.05); d1.position.set(120, 220, 160); scene.add(d1);
   const d2 = new THREE.DirectionalLight(0x22d3ee, 0.45); d2.position.set(-160, 90, -120); scene.add(d2);
   const p1 = new THREE.PointLight(0xfbbf24, 0.5, 800); p1.position.set(cx, geo.H + 40, cz); scene.add(p1);
   const grid = new THREE.GridHelper(900, 30, 0x0e7490, 0x0f172a);
-  grid.position.set(cx, -14, cz);
+  grid.position.set(0, -cy - 14, 0);
   scene.add(grid);
 
-  // orbit
-  let theta = 0.9, phi = 1.05, dist = Math.max(geo.toeX, L) * 1.22 + 40;
-  const target = new THREE.Vector3(cx, cy * 0.6, cz);
-  let auto = true, drag = null;
+  // Kamera Orbit + Geser (Pan)
+  let theta = 0.9, phi = 1.05, dist = Math.max(geo.toeX, L) * 1.18 + 40;
+  const target = new THREE.Vector3(0, -cy * 0.25, 0);
+  let auto = true, drag = null, panMode = false, xray = true;
+
   function applyCam() {
     const x = target.x + dist * Math.sin(phi) * Math.cos(theta);
     const y = target.y + dist * Math.cos(phi);
@@ -4500,24 +4695,66 @@ function build3D() {
     camera.position.set(x, y, z);
     camera.lookAt(target);
   }
+
+  function panBy(dxPx, dyPx) {
+    const right = new THREE.Vector3(-Math.sin(theta), 0, Math.cos(theta));
+    const up = new THREE.Vector3(0, 1, 0);
+    const scale = dist * 0.0014;
+    target.addScaledVector(right, -dxPx * scale);
+    target.addScaledVector(up, dyPx * scale);
+    applyCam();
+  }
+
   const el = renderer.domElement;
-  el.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, th: theta, ph: phi }; el.setPointerCapture(e.pointerId); auto = false; });
+  el.style.cursor = 'grab';
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  el.addEventListener('pointerdown', e => {
+    const isPan = panMode || e.button === 2 || e.shiftKey;
+    drag = { x: e.clientX, y: e.clientY, th: theta, ph: phi, isPan };
+    el.setPointerCapture(e.pointerId);
+    el.style.cursor = 'grabbing';
+    auto = false;
+  });
   el.addEventListener('pointermove', e => {
     if (!drag) return;
-    theta = drag.th - (e.clientX - drag.x) * 0.008;
-    phi = clamp(drag.ph - (e.clientY - drag.y) * 0.006, 0.25, 1.45);
-    applyCam();
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.isPan) {
+      drag.x = e.clientX; drag.y = e.clientY;
+      panBy(dx, dy);
+    } else {
+      theta = drag.th - dx * 0.008;
+      phi = clamp(drag.ph - dy * 0.006, 0.2, 1.48);
+      applyCam();
+    }
   });
-  el.addEventListener('pointerup', () => { drag = null; });
-  el.addEventListener('wheel', e => { e.preventDefault(); dist = clamp(dist * Math.exp(e.deltaY * 0.0012), 80, 1600); applyCam(); }, { passive: false });
+  el.addEventListener('pointerup', () => { drag = null; el.style.cursor = panMode ? 'move' : 'grab'; });
+  el.addEventListener('wheel', e => { e.preventDefault(); dist = clamp(dist * Math.exp(e.deltaY * 0.0012), 40, 1800); applyCam(); }, { passive: false });
 
-  let raf = null;
-  function loop() {
-    if (auto && !drag) { theta += 0.0025; applyCam(); }
+  let lastT = performance.now();
+  function loop(now) {
+    const dt = Math.min(60, now - lastT); lastT = now;
+    if (seepGroup.visible && ph.length > 1) {
+      const x0 = -0.02 * geo.toeX, x1 = geo.toeX * 1.01;
+      for (let i = 0; i < N_PART; i++) {
+        const p = pData[i];
+        const x = x0 + (x1 - x0) * p.s;
+        const yt = ywtAt(clamp(x, 0, geo.toeX), ph);
+        const y = Math.max(0.25, yt * p.d);
+        const zone = matAt(x, y, geo);
+        const spd = zone === 'inti' ? 0.28 : (zone === 'fh' || zone === 'fh_u') ? 0.65 : (zone === 'fk' || zone === 'fk_u') ? 0.95 : 1.65;
+        p.s += dt * 0.00014 * spd;
+        if (p.s >= 1) { p.s = 0; p.d = 0.12 + Math.random() * 0.78; }
+        pPos[i * 3] = x;
+        pPos[i * 3 + 1] = y;
+        pPos[i * 3 + 2] = p.z;
+      }
+      partGeo.attributes.position.needsUpdate = true;
+    }
+    if (auto && !drag) { theta += 0.0022; applyCam(); }
     renderer.render(scene, camera);
-    raf = requestAnimationFrame(loop);
+    requestAnimationFrame(loop);
   }
-  applyCam(); loop();
+  applyCam(); requestAnimationFrame(loop);
 
   R3 = {
     sig: sig3d(), scene, camera, renderer, group, slip,
@@ -4525,12 +4762,33 @@ function build3D() {
       const w = host.clientWidth || W, h = host.clientHeight || H;
       renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
     },
+    toggleMode() {
+      panMode = !panMode;
+      el.style.cursor = panMode ? 'move' : 'grab';
+      const b = $('b3mode');
+      if (b) b.innerHTML = panMode
+        ? '<i class="fa-solid fa-arrows-up-down-left-right"></i> Mode: Geser'
+        : '<i class="fa-solid fa-rotate"></i> Mode: Putar';
+    },
+    pan(dx, dy) { auto = false; panBy(dx * 8, dy * 8); },
     toggle(what) {
-      if (what === 'water') { wm.visible = !wm.visible; if (tw > 0.2) tm.visible = wm.visible; }
+      if (what === 'water') { wm.visible = !wm.visible; if (tm) tm.visible = wm.visible; }
+      if (what === 'seep') { seepGroup.visible = !seepGroup.visible; }
+      if (what === 'xray') {
+        xray = !xray;
+        bodyMats.forEach(item => {
+          item.meshMat.transparent = xray;
+          item.meshMat.opacity = xray ? (item.isShell ? 0.55 : 0.88) : 1.0;
+          item.meshMat.needsUpdate = true;
+        });
+      }
       if (what === 'slip' && slip) slip.visible = !slip.visible;
       if (what === 'rot') auto = !auto;
     },
-    reset() { theta = 0.9; phi = 1.05; dist = Math.max(geo.toeX, L) * 1.22 + 40; auto = true; applyCam(); }
+    reset() {
+      theta = 0.9; phi = 1.05; dist = Math.max(geo.toeX, L) * 1.18 + 40;
+      target.set(0, -cy * 0.25, 0); auto = true; applyCam();
+    }
   };
   const msg = $('c3dMsg'); if (msg) msg.remove();
   $('info3d').innerHTML = [
@@ -4539,14 +4797,18 @@ function build3D() {
     ['Lebar dasar', fmt(geo.toeX, 1) + ' m'],
     ['Volume tubuh', fmt(zoneVolumes(geo).total * S.damLen / 1e6, 2) + ' juta m³'],
     ['Reservoir NWL', fmt(S.ELnwl, 1) + ' m'],
+    ['Rembesan q', fmt(STAT ? STAT.seep.qL : 0, 2) + ' m³/hr/m'],
     ['Bidang gelincir', gov ? 'R ' + fmt(gov.R, 1) + ' m' : '—']
   ].map(d => `<div class="sub" style="padding:5px 7px;display:flex;justify-content:space-between;gap:6px"><span class="hint">${d[0]}</span><span class="mono" style="font-weight:800;color:#6ee7b7;font-size:calc(9.5px*var(--ts))">${d[1]}</span></div>`).join('');
 }
+function r3dMode() { if (R3) R3.toggleMode(); }
+function r3dPan(dx, dy) { if (R3) R3.pan(dx, dy); }
 function r3dReset() { if (R3) R3.reset(); }
 function r3dToggle(w) {
   if (!R3) return;
   R3.toggle(w);
-  const btn = w === 'water' ? $('b3w') : w === 'slip' ? $('b3s') : $('b3r');
+  const map = { water: 'b3w', seep: 'b3seep', xray: 'b3xray', slip: 'b3s', rot: 'b3r' };
+  const btn = $(map[w]);
   if (btn) btn.style.opacity = btn.style.opacity === '0.55' ? '1' : '0.55';
 }
 
@@ -5189,8 +5451,15 @@ function flowZone(x, y, geo) {
   const st = geo.st;
   const yy = clamp(y, 0, geo.H);
   const ch = coreHalf(yy, st, geo);
-  const dx = Math.abs(x - geo.xc0);
-  if (dx <= ch) return 'core';
+  const dx = x - geo.xc0;
+  const fFu = st.fFu ?? st.fF;
+  const fCu = st.fCu ?? st.fC;
+  if (Math.abs(dx) <= ch) return 'core';
+  if (dx < 0) {
+    if (-dx <= ch + fFu) return 'fh';
+    if (-dx <= ch + fFu + fCu) return 'fk';
+    return 'shell';
+  }
   if (dx <= ch + st.fF) return 'fh';
   if (dx <= ch + st.fF + st.fC) return 'fk';
   return 'shell';
@@ -6643,7 +6912,7 @@ function resetGeom() {
 }
 
 /* =========================================================================
-   JARVIS AI · MESIN JAWABAN SERBA BISA (v1.6)
+   JARVIS AI · MESIN JAWABAN SERBA BISA (v1.7)
    Alur: deteksi maksud -> hitung/analisis lokal -> Wikipedia ID/EN (live)
    Setiap jawaban: ringkasan, penjelasan lengkap, visual gambar, saran teknis,
    kesimpulan, animasi + warna per kategori, dan 10 tautan sumber.
