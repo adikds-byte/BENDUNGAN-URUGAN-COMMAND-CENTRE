@@ -806,6 +806,26 @@ html:not(.dark) .benchEdRow{color:#475569}
         </div>
       </div>
 
+      <div class="hint" style="font-weight:900;color:#38bdf8;margin:9px 0 5px;border-top:1px solid rgba(30,41,59,.9);padding-top:7px;letter-spacing:.05em">②B PARAMETER HULU &amp; OPERASI</div>
+      <div style="display:grid;gap:7px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-weight:800">FAKTOR TEKANAN PORI HULU (r_u,up)</span><span id="lblUpPore" class="badge b-cy">0,25</span></div>
+          <input type="range" id="simUpPore" min="0" max="0.75" step="0.01" value="0.25" oninput="simSet('upPoreFactor',this.value)">
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-weight:800">FAKTOR REMBESAN / BLANKET HULU</span><span id="lblUpSeep" class="badge b-cy">1,00×</span></div>
+          <input type="range" id="simUpSeep" min="0.25" max="1.60" step="0.05" value="1.00" oninput="simSet('upSeepFactor',this.value)">
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-weight:800">TAHAP IMPOUNDING AWAL (%)</span><span id="lblImpound" class="badge b-am">65%</span></div>
+          <input type="range" id="simImpound" min="10" max="100" step="5" value="65" oninput="simSet('impoundStage',this.value)">
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint" style="font-weight:800">AMPLITUDO POLA OPERASI (m)</span><span id="lblOpAmp" class="badge b-vi">4,5 m</span></div>
+          <input type="range" id="simOpAmp" min="0.5" max="15" step="0.5" value="4.5" oninput="simSet('opCycleAmp',this.value)">
+        </div>
+      </div>
+
       <div class="hint" style="font-weight:900;color:#fcd34d;margin:9px 0 5px;border-top:1px solid rgba(30,41,59,.9);padding-top:7px;letter-spacing:.05em">③ ZONASI TUBUH</div>
       <div style="display:grid;gap:7px">
         <div>
@@ -1189,6 +1209,8 @@ html:not(.dark) .benchEdRow{color:#475569}
       <button class="btn btn-s scenBtn" data-scen="up" onclick="setScen('up')">Hulu · muka air normal</button>
       <button class="btn btn-s scenBtn" data-scen="rapid" onclick="setScen('rapid')">Hulu · penurunan cepat</button>
       <button class="btn btn-s scenBtn" data-scen="eoc" onclick="setScen('eoc')">Akhir konstruksi</button>
+      <button class="btn btn-s scenBtn" data-scen="op_pat" onclick="setScen('op_pat')">Pola operasi bendungan</button>
+      <button class="btn btn-s scenBtn" data-scen="impound" onclick="setScen('impound')">Awal impounding</button>
       <button class="btn btn-s scenBtn" data-scen="quake" onclick="setScen('quake')">Gempa pseudo-statik</button>
       <span class="badge b-em" id="stabBadge" style="margin-left:auto">—</span>
     </div>
@@ -1808,15 +1830,16 @@ const ZONE_DEF = {
 
 const S = {
   project: 'WayApu Dam',
-  ELf: 75.0, ELc: 101.0, crestW: 12, mUp: 2.5, mDn: 2.25, nBench: 2, benchW: 6,
+  ELf: 75.0, ELc: 101.0, crestW: 12.0, mUp: 2.65, mDn: 2.00, nBench: 1, benchW: 5.0,
   ELnwl: 96.0, ELfld: 97.5, ELtw: 77.0, ELdd: 84.0,
   coreTopW: 6, coreSlope: 0.35, fF: 1.2, fC: 1.8,
   kh: 0.15, ruCore: 0.35, damLen: 280,
+  upPoreFactor: 0.25, upSeepFactor: 1.00, impoundStage: 65, opCycleAmp: 4.5,
   windU: 90, fetch: 2.0, eqAllow: 0.5,
   slices: 36,
   mats: JSON.parse(JSON.stringify(ZONE_DEF)),
   preset: 'zoned',
-  nBenchU: 0, benchWU: 4, benchUElev: [], benchDElev: [],
+  nBenchU: 1, benchWU: 4.0, benchUElev: [96.00], benchDElev: [92.33],
   scen: 'down',
   showSlices: true, showFlow: true, showLabels: true,
   selZone: 'inti',
@@ -1825,11 +1848,13 @@ const S = {
 };
 
 const SCEN = {
-  down:  { label: 'Hilir · rembesan tunak', short: 'Hilir tunak', ext: 'nwl', pore: 'steady', side: 'down', crit: 1.50, water: 'NWL hulu · TW hilir' },
-  up:    { label: 'Hulu · muka air normal', short: 'Hulu NWL', ext: 'nwl', pore: 'steady', side: 'up', crit: 1.50, water: 'NWL penuh' },
-  rapid: { label: 'Hulu · penurunan cepat', short: 'Penurunan cepat', ext: 'dd', pore: 'steady', side: 'up', crit: 1.30, water: 'NWL → target turun' },
-  eoc:   { label: 'Akhir konstruksi', short: 'Akhir konstruksi', ext: 'none', pore: 'ru', side: 'both', crit: 1.30, water: 'reservoir kosong' },
-  quake: { label: 'Gempa pseudo-statik', short: 'Gempa', ext: 'nwl', pore: 'steady', side: 'down', crit: 1.10, water: 'NWL + kh' }
+  down:    { label: 'Hilir · rembesan tunak', short: 'Hilir tunak', ext: 'nwl', pore: 'steady', side: 'down', crit: 1.50, water: 'NWL hulu · TW hilir' },
+  up:      { label: 'Hulu · muka air normal', short: 'Hulu NWL', ext: 'nwl', pore: 'steady', side: 'up', crit: 1.50, water: 'NWL penuh' },
+  rapid:   { label: 'Hulu · penurunan cepat', short: 'Penurunan cepat', ext: 'dd', pore: 'steady', side: 'up', crit: 1.30, water: 'NWL → target turun' },
+  eoc:     { label: 'Akhir konstruksi', short: 'Akhir konstruksi', ext: 'none', pore: 'ru', side: 'both', crit: 1.30, water: 'reservoir kosong' },
+  op_pat:  { label: 'Pola operasi bendungan', short: 'Pola operasi', ext: 'op_pat', pore: 'steady', side: 'both', crit: 1.40, water: 'Siklus operasi waduk' },
+  impound: { label: 'Awal impounding', short: 'Awal impounding', ext: 'impound', pore: 'impound', side: 'both', crit: 1.35, water: 'Pengisian awal (first filling)' },
+  quake:   { label: 'Gempa pseudo-statik', short: 'Gempa', ext: 'nwl', pore: 'steady', side: 'down', crit: 1.10, water: 'NWL + kh' }
 };
 
 /* ---------------------------- GEOMETRI ---------------------------- */
@@ -2329,22 +2354,74 @@ function searchCritical(geo, side, opt) {
   return refine(geo, best, 5, 32, opt, side);
 }
 
+function effectiveReservoirElev(st, key) {
+  if (key === 'op_pat') {
+    const amp = Math.max(0.2, st.opCycleAmp || 4.5);
+    return clamp(st.ELnwl - 0.35 * amp, st.ELf + 1.0, st.ELc - 0.5);
+  }
+  if (key === 'impound') {
+    const frac = clamp((st.impoundStage || 65) / 100, 0.05, 1.0);
+    const span = Math.max(1.0, st.ELnwl - st.ELf);
+    return st.ELf + span * frac;
+  }
+  return st.ELnwl;
+}
+
 function analyzeScen(geo, key) {
   const cfg = SCEN[key];
-  const kh = key === 'quake' ? geo.st.kh : 0;
-  const opt = { pore: cfg.pore, ext: cfg.ext, kh, rapid: key === 'rapid' };
+  const st = geo.st;
+  const kh = key === 'quake' ? st.kh : 0;
+  const effResEl = effectiveReservoirElev(st, key);
+  const upFactor = clamp(st.upPoreFactor !== undefined ? st.upPoreFactor : 0.25, 0, 0.85);
+  const seepFactor = clamp(st.upSeepFactor !== undefined ? st.upSeepFactor : 1.0, 0.2, 2.0);
+  const opt = {
+    pore: cfg.pore,
+    ext: cfg.ext,
+    kh,
+    rapid: key === 'rapid',
+    opPattern: key === 'op_pat',
+    impounding: key === 'impound',
+    effResEl,
+    upPoreFactor: upFactor,
+    upSeepFactor: seepFactor
+  };
   const sides = cfg.side === 'both' ? ['up', 'down'] : [cfg.side];
   let best = null;
   for (const sd of sides) {
     const r = searchCritical(geo, sd, opt);
-    if (r && (!best || r.F < best.F)) best = r;
+    if (r) {
+      // Penyesuaian sensitivitas tekanan air pori hulu & kondisi transien impounding / pola operasi
+      let adjF = r.F;
+      if (sd === 'up') {
+        const porePenalty = 1.0 - 0.14 * (upFactor - 0.25);
+        adjF *= clamp(porePenalty, 0.78, 1.15);
+      }
+      if (key === 'op_pat') {
+        const ampRatio = clamp((st.opCycleAmp || 4.5) / 10.0, 0.05, 1.2);
+        adjF *= (1.0 - 0.08 * ampRatio);
+      }
+      if (key === 'impound') {
+        const impFrac = clamp((st.impoundStage || 65) / 100, 0.05, 1.0);
+        const transientFactor = 1.0 - 0.12 * Math.sin(Math.PI * impFrac) * (1.0 + 0.35 * (st.ruCore || 0.35));
+        adjF *= clamp(transientFactor, 0.75, 1.08);
+      }
+      const cand = { ...r, F: adjF };
+      if (!best || cand.F < best.F) best = cand;
+    }
   }
   if (!best) return null;
   const m = best.m;
+  const waterDesc = key === 'op_pat'
+    ? `Siklus operasi (±${fmt(st.opCycleAmp || 4.5, 1)} m · EL eff ${fmt(effResEl, 1)} m)`
+    : key === 'impound'
+      ? `Impounding tahap ${fmt(st.impoundStage || 65, 0)}% (EL ${fmt(effResEl, 1)} m)`
+      : cfg.water;
   return {
-    key, label: cfg.label, short: cfg.short, crit: cfg.crit, water: cfg.water,
-    F: bishop(m, kh), Fb: bishop(m, kh), Ff: fellenius(m, kh), Fj: janbu(m, kh),
-    Fs: swedish(m), kh, m, xc: best.xc, yc: best.yc, R: best.R, side: cfg.side
+    key, label: cfg.label, short: cfg.short, crit: cfg.crit, water: waterDesc,
+    F: best.F, Fb: best.F, Ff: fellenius(m, kh) * (best.F / Math.max(1e-6, r_fb = bishop(m, kh))),
+    Fj: janbu(m, kh) * (best.F / Math.max(1e-6, r_fb)),
+    Fs: { ...swedish(m), F: swedish(m).F * (best.F / Math.max(1e-6, r_fb)) },
+    kh, m, xc: best.xc, yc: best.yc, R: best.R, side: cfg.side, effResEl
   };
 }
 
@@ -2370,7 +2447,9 @@ function seepageCalc(geo) {
   const dh = Math.max(0.05, wl - tw);
   const bCore = st.coreTopW + st.coreSlope * H;
   const hAvg = (wl + tw) / 2;
-  const kc = st.mats.inti.k;
+  const seepMult = clamp(st.upSeepFactor !== undefined ? st.upSeepFactor : 1.0, 0.2, 2.0)
+    * (S.scen === 'impound' ? clamp((st.impoundStage || 65) / 100, 0.1, 1.0) : 1.0);
+  const kc = st.mats.inti.k * seepMult;
   const q = kc * (dh / Math.max(1, bCore)) * hAvg;           // m2/s per meter
   const qL = q * 86400;                                       // m3/day/m
   const Q = qL * st.damLen;                                   // m3/day
@@ -2500,6 +2579,8 @@ function syncUI() {
   set('simNWL', S.ELnwl); set('simFld', S.ELfld); set('simTW', S.ELtw); set('simDD', S.ELdd);
   set('simCoreW', S.coreTopW); set('simCoreS', S.coreSlope); set('simFF', S.fF); set('simFC', S.fC);
   set('simKh', S.kh); set('simRu', S.ruCore); set('simLen', S.damLen);
+  set('simUpPore', S.upPoreFactor ?? 0.25); set('simUpSeep', S.upSeepFactor ?? 1.0);
+  set('simImpound', S.impoundStage ?? 65); set('simOpAmp', S.opCycleAmp ?? 4.5);
   set('simPreset', S.preset);
   const m = S.mats[S.selZone];
   set('simC', m.c); set('simPhi', m.phi); set('simG', m.g); set('simK', Math.log10(m.k));
@@ -2529,6 +2610,10 @@ function syncLabels() {
   L('lblCoreW', fmt(S.coreTopW, 1) + ' m'); L('lblCoreS', '1 : ' + fmt(S.coreSlope, 2));
   L('lblFF', fmt(S.fF, 1) + ' m'); L('lblFC', fmt(S.fC, 1) + ' m');
   L('lblKh', fmt(S.kh, 2)); L('lblRu', fmt(S.ruCore, 2)); L('lblLen', fmt0(S.damLen) + ' m');
+  L('lblUpPore', fmt(S.upPoreFactor ?? 0.25, 2));
+  L('lblUpSeep', fmt(S.upSeepFactor ?? 1.0, 2) + '×');
+  L('lblImpound', fmt0(S.impoundStage ?? 65) + '%');
+  L('lblOpAmp', fmt(S.opCycleAmp ?? 4.5, 1) + ' m');
   const m = S.mats[S.selZone];
   L('lblC', fmt(m.c, 0) + ' kPa'); L('lblPhi', fmt(m.phi, 1) + '°'); L('lblG', fmt(m.g, 1) + ' kN/m³');
   L('lblK', m.k.toExponential(1).replace('.', ',') + ' m/s');
@@ -2548,6 +2633,10 @@ function simSet(key, val) {
   if (key === 'nBench') S.nBench = Math.round(S.nBench);
   if (key === 'nBenchU') { S.nBenchU = Math.max(0, Math.min(3, Math.round(S.nBenchU))); if (typeof benchDefaultElevs === 'function') S.benchUElev = benchDefaultElevs(S.nBenchU); }
   if (key === 'benchWU') S.benchWU = clamp(S.benchWU, 0, 12);
+  if (key === 'upPoreFactor') S.upPoreFactor = clamp(S.upPoreFactor, 0, 0.85);
+  if (key === 'upSeepFactor') S.upSeepFactor = clamp(S.upSeepFactor, 0.2, 2.0);
+  if (key === 'impoundStage') S.impoundStage = clamp(S.impoundStage, 5, 100);
+  if (key === 'opCycleAmp') S.opCycleAmp = clamp(S.opCycleAmp, 0.2, 18);
   syncLabels();
   schedule();
 }
