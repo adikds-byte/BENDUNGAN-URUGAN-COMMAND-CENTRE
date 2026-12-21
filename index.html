@@ -631,7 +631,8 @@ html:not(.dark) .benchEdRow{color:#475569}
   #dashGrid{grid-template-columns:minmax(0,350px) minmax(0,1fr)!important;align-items:start}
   #dashBottom{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
   #geomGrid{grid-template-columns:minmax(0,330px) minmax(0,1fr)!important;align-items:start}
-  #seepGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;align-items:start}
+  #seepGrid{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)!important;align-items:start}
+  #seepTreatGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start}
   #seepBottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
   #stabGrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;align-items:start}
   #stabBottom{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important}
@@ -643,6 +644,17 @@ html:not(.dark) .benchEdRow{color:#475569}
 }
 
 @media print{.nav,.dock,header,.no-print{display:none!important}}
+/* Tambahan styling panel pondasi, cut-off & grouting */
+.seepChk{display:inline-flex;align-items:center;gap:4px;font-size:calc(8.6px*var(--ts));font-weight:800;color:#cbd5e1;padding:3px 7px;border-radius:7px;border:1px solid rgba(51,65,85,.7);background:rgba(2,6,23,.55);cursor:pointer;user-select:none}
+.seepChk input{accent-color:#22d3ee;margin:0;cursor:pointer}
+.treatBox{padding:9px;border-radius:10px;background:rgba(2,6,23,.48);border:1px solid rgba(51,65,85,.65);min-width:0}
+.treatTtl{font-size:calc(9.5px*var(--ts));font-weight:900;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid rgba(51,65,85,.6)}
+.cmpRow{display:grid;grid-template-columns:92px 1fr 1fr 62px;gap:6px;align-items:center;padding:3px 0;border-bottom:1px dashed rgba(51,65,85,.45);font-size:calc(8.6px*var(--ts))}
+.cmpRow:last-child{border-bottom:none}
+.presetChip{padding:3px 7px;border-radius:6px;border:1px solid rgba(34,211,238,.35);background:rgba(8,51,68,.45);color:#a5f3fc;font-size:calc(8px*var(--ts));font-weight:800;cursor:pointer;transition:.15s}
+.presetChip:hover{background:rgba(14,116,144,.65);border-color:#22d3ee}
+.seepMiniTab{padding:3px 8px;border-radius:6px;border:1px solid rgba(51,65,85,.7);background:rgba(2,6,23,.45);color:#94a3b8;font-size:calc(8.5px*var(--ts));font-weight:800;cursor:pointer}
+.seepMiniTab.on{background:rgba(8,145,178,.35);border-color:#22d3ee;color:#a5f3fc}
 </style>
 </head>
 <body>
@@ -762,9 +774,9 @@ html:not(.dark) .benchEdRow{color:#475569}
         </div>
         <h1 class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;letter-spacing:.03em;margin:4px 0 0;line-height:1.2;background:linear-gradient(90deg,#fff,#67e8f9 55%,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase">
           BENDUNGAN URUGAN COMMAND CENTRE
-          <span style="color:#34d399;-webkit-text-fill-color:#34d399;font-size:calc(9px*var(--ts));vertical-align:top">v1.3 PRO</span>
+          <span style="color:#34d399;-webkit-text-fill-color:#34d399;font-size:calc(9px*var(--ts));vertical-align:top">v1.8 PRO</span>
         </h1>
-        <p class="mono" style="font-size:calc(9px*var(--ts));color:#7c8ea6;margin:3px 0 0;line-height:1.4">Rembesan · Gradien keluar &amp; piping · Stabilitas hulu–hilir · Penurunan cepat · Gempa · 2D &amp; 3D</p>
+        <p class="mono" style="font-size:calc(9px*var(--ts));color:#7c8ea6;margin:3px 0 0;line-height:1.4">Rembesan 2D FDM · Cut-Off Trench/Wall &amp; Grouting Pondasi · Uplift &amp; Lane Creep · Stabilitas · 2D &amp; 3D</p>
       </div>
       <div style="text-align:right;flex:0 0 auto;margin-left:auto">
         <div id="hClock" class="font-tech" style="font-size:calc(15px*var(--ts));font-weight:900;line-height:1;white-space:nowrap">--:--:--</div>
@@ -1104,8 +1116,10 @@ html:not(.dark) .benchEdRow{color:#475569}
         <span><i style="background:#d4b483"></i>Filter halus</span>
         <span><i style="background:#a8905f"></i>Filter kasar</span>
         <span><i style="background:#6b7280"></i>Random batu</span>
+        <span><i style="background:#713f12;border:1px solid #fbbf24"></i>Cut-off</span>
+        <span><i style="background:#0e7490;border:1px solid #67e8f9"></i>Grouting</span>
         <span><i style="background:#22d3ee"></i>Muka air</span>
-        <span><i style="background:#fbbf24"></i>Garis freatik</span>
+        <span><i style="background:#fbbf24"></i>Freatik</span>
         <span><i style="background:#34d399"></i>Busur kritis</span>
       </div>
     </div>
@@ -1208,14 +1222,15 @@ html:not(.dark) .benchEdRow{color:#475569}
   <!-- ANIMASI POLA REMBESAN -->
   <div class="card" id="flowAnimCard" style="padding:11px;margin-bottom:10px;min-width:0">
     <div class="flHead">
-      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#22d3ee;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-water"></i> Animasi Pola Rembesan</h2>
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#22d3ee;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-water"></i> Animasi Pola Rembesan 2D (Tubuh &amp; Pondasi)</h2>
       <div class="flTools">
+        <span class="badge b-em" id="flTreatBadge">TRENCH 11m + GROUT 12m</span>
         <span class="badge b-cy" id="flBadge">STEADY · NWL</span>
         <button class="btn btn-s" id="flPlay" onclick="flowToggle()" style="padding:3px 9px"><i class="fa-solid fa-pause"></i> Jeda</button>
         <button class="btn btn-s" onclick="flowReset()" style="padding:3px 9px"><i class="fa-solid fa-rotate-left"></i> Kembali ke NWL</button>
       </div>
     </div>
-    <div class="cvwrap cvscroll"><canvas id="cvFlow" width="1200" height="470" style="aspect-ratio:1200/470"></canvas></div>
+    <div class="cvwrap cvscroll"><canvas id="cvFlow" width="1200" height="520" style="aspect-ratio:1200/520"></canvas></div>
     <div class="hint cvhint" style="margin-top:4px;display:none">Geser kanvas ke samping untuk melihat seluruh penampang.</div>
     <div class="flCtl">
       <div class="flRow">
@@ -1225,9 +1240,10 @@ html:not(.dark) .benchEdRow{color:#475569}
       </div>
       <div class="flStats">
         <div class="flStat"><span>BEDA TINGGI Δh</span><b id="flDh">--</b></div>
-        <div class="flStat"><span>DEBIT q</span><b id="flQ">--</b></div>
+        <div class="flStat"><span>DEBIT TOTAL q</span><b id="flQ">--</b></div>
         <div class="flStat"><span>GRADIEN KELUAR i</span><b id="flI">--</b></div>
         <div class="flStat"><span>FS PIPING</span><b id="flFs">--</b></div>
+        <div class="flStat"><span>REDUKSI PONDASI</span><b id="flRed">--</b></div>
         <div class="flStat"><span>PARTIKEL</span><b id="flN">--</b></div>
       </div>
       <div class="flRow">
@@ -1237,44 +1253,201 @@ html:not(.dark) .benchEdRow{color:#475569}
       </div>
     </div>
     <div class="legend" style="margin-top:7px">
-      <span><i style="background:#fbbf24"></i>Partikel di inti (lambat)</span>
+      <span><i style="background:#fbbf24"></i>Inti / Cut-off (lambat)</span>
       <span><i style="background:#a7f3d0"></i>Filter halus</span>
-      <span><i style="background:#67e8f9"></i>Filter kasar</span>
-      <span><i style="background:#22d3ee"></i>Shell random batu (cepat)</span>
+      <span><i style="background:#67e8f9"></i>Filter kasar / Tirai grouting</span>
+      <span><i style="background:#22d3ee"></i>Shell / Pondasi F2 (cepat)</span>
+      <span><i style="background:#c084fc"></i>Pondasi F1/F3</span>
       <span><i style="background:#fb7185"></i>Zona keluar</span>
     </div>
-    <div class="note" style="margin-top:7px">Partikel adalah <b>jejak zat warna (dye tracing)</b>: kecepatannya mengikuti permeabilitas zona, sehingga lambat di inti dan cepat di shell. Naikkan elevasi muka air waduk untuk melihat garis freatik terangkat, zona jenuh melebar, debit dan gradien keluar bertambah. Animasi ini indikatif, bukan solusi Laplace penuh.</div>
+    <div class="note" style="margin-top:7px">Partikel menggunakan <b>medan kecepatan Darcy 2D (vx, vy) hasil solver FDM</b> pada tubuh bendungan sekaligus pondasi berlapis: aliran membelok turun melewati bagian bawah <b>cut-off trench / cut-off wall</b> dan <b>tirai grouting</b>, melambat drastis di inti &amp; penghalang kedap, lalu naik menuju drainase/kaki hilir.</div>
+  </div>
+
+  <!-- PEMODELAN PONDASI, CUT-OFF TRENCH/WALL & GROUTING -->
+  <div class="card" id="seepTreatCard" style="padding:11px;margin-bottom:10px;min-width:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(30,41,59,.9)">
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fcd34d;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-layer-group"></i> Pemodelan Pondasi, Cut-Off Trench / Wall &amp; Grouting</h2>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="presetChip" onclick="applyFoundPreset('none')">Tanpa Treatment</button>
+        <button type="button" class="presetChip" onclick="applyFoundPreset('trench')">Cut-Off Trench</button>
+        <button type="button" class="presetChip" onclick="applyFoundPreset('trench_grout')">Trench + Grouting</button>
+        <button type="button" class="presetChip" onclick="applyFoundPreset('wall_grout')">Diaphragm Wall + Grouting</button>
+        <span class="badge b-em" id="cutKeyBadge">TERPASANG DI F3</span>
+      </div>
+    </div>
+
+    <div id="seepTreatGrid" style="display:grid;grid-template-columns:1fr;gap:9px">
+
+      <!-- A. LAPISAN PONDASI -->
+      <div class="treatBox">
+        <div class="treatTtl" style="color:#c4b5fd">
+          <span><i class="fa-solid fa-mountain"></i> A · Lapisan Pondasi</span>
+          <span class="mono" style="font-size:calc(8px*var(--ts));color:#94a3b8" id="lblFoundTot">D = 28 m</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+          <div><label class="hint" style="font-weight:800">TEBAL F1 RESIDU (m)</label><input class="inp" id="fF1T" type="number" step="0.5" min="1" max="20" value="4" oninput="setFoundParam('f1Thick',this.value)"></div>
+          <div><label class="hint" style="font-weight:800">TEBAL F2 SAPROLIT (m)</label><input class="inp" id="fF2T" type="number" step="0.5" min="1" max="30" value="6" oninput="setFoundParam('f2Thick',this.value)"></div>
+          <div><label class="hint" style="font-weight:800">KEDALAMAN MODEL (m)</label><input class="inp" id="fDepth" type="number" step="1" min="12" max="60" value="28" oninput="setFoundParam('foundDepth',this.value)"></div>
+          <div><label class="hint" style="font-weight:800">ANISOTROPI kx / ky</label><input class="inp" id="fAniso" type="number" step="0.25" min="0.5" max="10" value="2" oninput="setFoundParam('foundAniso',this.value)"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:7px;padding-top:6px;border-top:1px dashed rgba(51,65,85,.6)">
+          <div><label class="hint" style="font-weight:800">k F1 (m/s)</label><input class="inp" id="fKf1" type="number" step="1e-7" value="0.000001" oninput="setFoundMatK('f1',this.value)"></div>
+          <div><label class="hint" style="font-weight:800">k F2 (m/s)</label><input class="inp" id="fKf2" type="number" step="1e-6" value="0.00001" oninput="setFoundMatK('f2',this.value)"></div>
+          <div><label class="hint" style="font-weight:800">k F3 (m/s)</label><input class="inp" id="fKf3" type="number" step="1e-7" value="0.000001" oninput="setFoundMatK('f3',this.value)"></div>
+        </div>
+        <div class="hint" style="margin-top:6px;line-height:1.45" id="foundElevInfo">EL dasar F1: 71,0 m · EL dasar F2: 65,0 m · EL batas model: 47,0 m.</div>
+      </div>
+
+      <!-- B. CUT-OFF TRENCH / WALL -->
+      <div class="treatBox" style="border-color:rgba(251,191,36,.32)">
+        <div class="treatTtl" style="color:#fcd34d">
+          <span><i class="fa-solid fa-shield-halved"></i> B · Cut-Off Trench / Wall</span>
+          <span class="mono" style="font-size:calc(8px*var(--ts));color:#fcd34d" id="lblCutEl">EL 64,0 m</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+          <div style="grid-column:span 2">
+            <label class="hint" style="font-weight:800">TIPE CUT-OFF PONDASI</label>
+            <select class="inp" id="fCutType" onchange="setCutType(this.value)">
+              <option value="none">Tanpa cut-off</option>
+              <option value="trench">Cut-off trench (galian inti lempung)</option>
+              <option value="wall">Cut-off wall (diaphragm / slurry / beton)</option>
+            </select>
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">KEDALAMAN D_cut (m)</label>
+            <input class="inp" id="fCutD" type="number" step="0.5" min="0" max="50" value="11" oninput="setFoundParam('cutDepth',this.value)">
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">LEBAR DASAR B_cut (m)</label>
+            <input class="inp" id="fCutW" type="number" step="0.2" min="0.3" max="25" value="6" oninput="setFoundParam('cutWidth',this.value)">
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">SLOPE SISI (H:V)</label>
+            <input class="inp" id="fCutS" type="number" step="0.05" min="0" max="2" value="0.75" oninput="setFoundParam('cutSlope',this.value)">
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">OFFSET DARI AS INTI (m)</label>
+            <input class="inp" id="fCutOff" type="number" step="1" min="-35" max="35" value="0" oninput="setFoundParam('cutOffset',this.value)">
+          </div>
+          <div style="grid-column:span 2">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <label class="hint" style="font-weight:800">PERMEABILITAS k_cut (m/s)</label>
+              <span class="mono" style="font-size:calc(8px*var(--ts));color:#fcd34d" id="lblCutK">1,0e-7 m/s</span>
+            </div>
+            <input type="range" id="fCutKLog" min="-10" max="-5" step="0.1" value="-7" oninput="setCutKLog(this.value)">
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">
+          <button type="button" class="presetChip" onclick="setCutMatPreset('clay')">Lempung 1e-7</button>
+          <button type="button" class="presetChip" onclick="setCutMatPreset('slurry')">Slurry 1e-8</button>
+          <button type="button" class="presetChip" onclick="setCutMatPreset('concrete')">Beton 1e-9</button>
+        </div>
+      </div>
+
+      <!-- C. GROUTING PONDASI -->
+      <div class="treatBox" style="border-color:rgba(34,211,238,.32)">
+        <div class="treatTtl" style="color:#67e8f9">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;margin:0"><input type="checkbox" id="fGroutOn" checked onchange="setFoundBool('groutOn',this.checked)" style="accent-color:#22d3ee"> C · Tirai Grouting</label>
+          <span class="mono" style="font-size:calc(8px*var(--ts));color:#67e8f9" id="lblGroutK">k = 3,9e-7 m/s</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+          <div>
+            <label class="hint" style="font-weight:800">ACUAN ATAS TIRAI</label>
+            <select class="inp" id="fGroutRef" onchange="setFoundStr('groutRef',this.value)">
+              <option value="cutoff">Di bawah dasar cut-off</option>
+              <option value="surface">Dari permukaan pondasi (ELf)</option>
+            </select>
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">KEDALAMAN TIRAI (m)</label>
+            <input class="inp" id="fGroutD" type="number" step="0.5" min="1" max="45" value="12" oninput="setFoundParam('groutDepth',this.value)">
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">TEBAL EFEKTIF (m)</label>
+            <input class="inp" id="fGroutT" type="number" step="0.5" min="0.5" max="15" value="3" oninput="setFoundParam('groutThick',this.value)">
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">TARGET LUGEON (Lu)</label>
+            <input class="inp" id="fGroutLu" type="number" step="0.5" min="0.5" max="30" value="3" oninput="setFoundParam('groutLu',this.value)">
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">JUMLAH BARIS</label>
+            <select class="inp" id="fGroutRows" onchange="setFoundParam('groutRows',this.value)">
+              <option value="1">1 baris</option>
+              <option value="2" selected>2 baris</option>
+              <option value="3">3 baris</option>
+            </select>
+          </div>
+          <div>
+            <label class="hint" style="font-weight:800">SPASI LUBANG (m)</label>
+            <input class="inp" id="fGroutSp" type="number" step="0.5" min="0.5" max="6" value="2" oninput="setFoundParam('groutSpacing',this.value)">
+          </div>
+        </div>
+        <div style="margin-top:7px;padding-top:6px;border-top:1px dashed rgba(51,65,85,.6)">
+          <label style="display:flex;align-items:center;gap:5px;font-size:calc(8.6px*var(--ts));font-weight:900;color:#6ee7b7;cursor:pointer;margin-bottom:5px"><input type="checkbox" id="fCgOn" checked onchange="setFoundBool('contactGroutOn',this.checked)" style="accent-color:#34d399"> GROUTING KONTAK / KONSOLIDASI</label>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">
+            <div><label class="hint" style="font-weight:800">DALAM (m)</label><input class="inp" id="fCgD" type="number" step="0.5" min="1" max="20" value="5" oninput="setFoundParam('contactDepth',this.value)"></div>
+            <div><label class="hint" style="font-weight:800">LEBAR (m)</label><input class="inp" id="fCgW" type="number" step="1" min="4" max="50" value="16" oninput="setFoundParam('contactWidth',this.value)"></div>
+            <div><label class="hint" style="font-weight:800">TARGET (Lu)</label><input class="inp" id="fCgLu" type="number" step="0.5" min="0.5" max="30" value="5" oninput="setFoundParam('contactLu',this.value)"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <div style="display:grid;grid-template-columns:1fr;gap:10px" id="seepGrid">
 
     <div class="card" style="padding:11px;min-width:0">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px">
-        <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#7dd3fc;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-droplet"></i> Jaringan Aliran (Flow Net)</h2>
-        <span class="badge b-cy" id="seepBadge">STEADY SEEPAGE</span>
+        <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#7dd3fc;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-droplet"></i> Jaringan Aliran 2D FDM (Tubuh &amp; Pondasi)</h2>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+          <span class="badge b-em" id="seepMbBadge">MB 0,0%</span>
+          <span class="badge b-cy" id="seepBadge">TOE DRAIN</span>
+        </div>
       </div>
-      <div class="cvwrap"><canvas id="cvSeep" width="1200" height="600" style="aspect-ratio:1200/600"></canvas></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px">
+        <label class="seepChk"><input type="checkbox" id="chkEq" checked onchange="setSeepVis('showEquipot',this.checked)"> Equipotensial</label>
+        <label class="seepChk"><input type="checkbox" id="chkStr" checked onchange="setSeepVis('showStream',this.checked)"> Garis aliran</label>
+        <label class="seepChk"><input type="checkbox" id="chkUpl" checked onchange="setSeepVis('showUplift',this.checked)"> Diagram uplift</label>
+      </div>
+      <div class="cvwrap"><canvas id="cvSeep" width="1200" height="620" style="aspect-ratio:1200/620"></canvas></div>
       <div class="legend" style="margin-top:6px">
-        <span><i style="background:#22d3ee"></i>Garis equipotensial</span>
-        <span><i style="background:#a7f3d0"></i>Garis aliran</span>
+        <span><i style="background:#22d3ee"></i>Equipotensial (FDM)</span>
+        <span><i style="background:#a7f3d0"></i>Garis aliran (RK2)</span>
         <span><i style="background:#fbbf24"></i>Garis freatik</span>
-        <span><i style="background:#fb7185"></i>Zona keluar</span>
+        <span><i style="background:#713f12;border:1px solid #fbbf24"></i>Cut-off trench/wall</span>
+        <span><i style="background:#0e7490;border:1px solid #67e8f9"></i>Tirai grouting</span>
+        <span><i style="background:#34d399"></i>Grouting kontak</span>
+        <span><i style="background:#f472b6"></i>Diagram uplift (kPa)</span>
+        <span><i style="background:#fb7185"></i>Gradien keluar kritis</span>
       </div>
-      <div class="note" style="margin-top:7px">Garis freatik memakai pendekatan parabola Casagrande dengan kehilangan tinggi di inti. Jaringan aliran digambar ortogonal terhadap freatik sebagai indikasi pola, bukan solusi Laplace penuh.</div>
+      <div class="note" style="margin-top:7px">Solver <b>beda hingga 2D heterogen anisotropik (FDM-SOR)</b> dengan rata-rata harmonik antar-sel dan resistansi sub-sel eksak untuk dinding cut-off tipis maupun tirai grouting (konversi USBR/Houlsby: <code>1 Lu ≈ 1,3×10⁻⁷ m/s</code>). Permukaan freatik diselesaikan iteratif hingga kondisi jenuh–tak jenuh seimbang.</div>
+      <div id="seepCompareBox" style="margin-top:8px;padding:7px 8px;border-radius:8px;background:rgba(2,6,23,.52);border:1px solid rgba(34,211,238,.25)">
+        <div class="hint" style="font-weight:900;color:#67e8f9;margin-bottom:4px">PERBANDINGAN TANPA vs DENGAN TREATMENT</div>
+        <div id="seepCompare"></div>
+      </div>
+
+      <div style="margin-top:7px;padding:6px 8px;border-radius:8px;background:rgba(2,6,23,.45);border:1px solid rgba(51,65,85,.6)" id="groutQtyBox"></div>
     </div>
 
     <div class="card" style="padding:11px;min-width:0">
-      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#6ee7b7;text-transform:uppercase;margin:0 0 8px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-calculator"></i> Hasil Rembesan</h2>
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#6ee7b7;text-transform:uppercase;margin:0 0 8px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-calculator"></i> Hasil Rembesan 2D</h2>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
-        <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">q per meter</div><div id="seepQ" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#7dd3fc">--</div></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">q total per meter</div><div id="seepQ" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#7dd3fc">--</div></div>
         <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">Q total bendungan</div><div id="seepQtot" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#7dd3fc">--</div></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">q tubuh / q pondasi</div><div id="seepSplit" class="mono" style="font-size:calc(10px*var(--ts));font-weight:900;color:#a5f3fc">--</div></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">Reduksi pondasi</div><div id="seepRed" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#6ee7b7">--</div></div>
         <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">Gradien keluar i</div><div id="seepI" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#fcd34d">--</div></div>
         <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">FS piping</div><div id="seepFS" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#6ee7b7">--</div></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">Lane creep Cw</div><div id="seepLane" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#6ee7b7">--</div></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">Uplift maks (hilir inti)</div><div id="seepUpl" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#f472b6">--</div></div>
         <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">Rasio filter D15f/D85s</div><div id="seepFilter" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#c4b5fd">--</div></div>
         <div class="sub" style="padding:6px 8px"><div class="hint" style="font-weight:800">Tinggi keluar freatik</div><div id="seepHexit" class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#fda4af">--</div></div>
       </div>
 
-      <div class="hint" style="font-weight:900;color:#c4b5fd;margin:9px 0 5px;border-top:1px solid rgba(30,41,59,.9);padding-top:7px">PARAMETER KONTROL REMBESAN</div>
+
+      <div class="hint" style="font-weight:900;color:#c4b5fd;margin:9px 0 5px;border-top:1px solid rgba(30,41,59,.9);padding-top:7px">PARAMETER KONTROL REMBESAN &amp; DRAIN</div>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
         <div><label class="hint" style="font-weight:800">D15 FILTER (mm)</label><input class="inp" id="sD15f" type="number" step="0.01" value="0.5" oninput="recalc(true)"></div>
         <div><label class="hint" style="font-weight:800">D85 INTI (mm)</label><input class="inp" id="sD85s" type="number" step="0.01" value="0.1" oninput="recalc(true)"></div>
@@ -1298,15 +1471,24 @@ html:not(.dark) .benchEdRow{color:#475569}
 
   <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px" id="seepBottom">
     <div class="card" style="padding:11px;min-width:0">
-      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fcd34d;text-transform:uppercase;margin:0 0 7px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-chart-area"></i> Sensitivitas Rembesan</h2>
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fcd34d;text-transform:uppercase;margin:0 0 7px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-chart-area"></i> Sensitivitas Cut-Off &amp; Piping</h2>
       <svg id="chSeep" class="chart" viewBox="0 0 520 220" preserveAspectRatio="none"></svg>
-      <div class="hint" style="margin-top:4px">Kiri: q terhadap permeabilitas inti. Kanan: FS piping terhadap tinggi air hulu.</div>
+      <div class="hint" style="margin-top:4px">Kiri: debit total &amp; pondasi vs kedalaman cut-off (D_cut). Kanan: FS piping vs elevasi muka air hulu (NWL).</div>
     </div>
 
     <div class="card" style="padding:11px;min-width:0">
-      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#c4b5fd;text-transform:uppercase;margin:0 0 7px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-list-ol"></i> Titik Garis Freatik</h2>
-      <div class="scrollbox" style="max-height:260px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+        <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#c4b5fd;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-list-ol"></i> Data Freatik &amp; Tekanan Uplift</h2>
+        <div style="display:flex;gap:4px">
+          <button type="button" class="seepMiniTab on" id="tabPhBtn" onclick="seepTblSwitch('ph')">Freatik</button>
+          <button type="button" class="seepMiniTab" id="tabUpBtn" onclick="seepTblSwitch('up')">Uplift Dasar</button>
+        </div>
+      </div>
+      <div class="scrollbox" id="tblPhWrap" style="max-height:260px">
         <table class="tbl" id="tblPhreatic"><thead><tr><th>#</th><th>Zona</th><th>x (m)</th><th>y / EL (m)</th><th>Tekanan u (kPa)</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="scrollbox" id="tblUpWrap" style="max-height:260px;display:none">
+        <table class="tbl" id="tblUplift"><thead><tr><th>#</th><th>x (m)</th><th>Posisi</th><th>Head H (EL m)</th><th>Uplift u (kPa)</th></tr></thead><tbody></tbody></table>
       </div>
     </div>
   </div>
@@ -1428,6 +1610,7 @@ html:not(.dark) .benchEdRow{color:#475569}
           <button class="btn btn-s" onclick="r3dPan(0,-8)" title="Geser bawah"><i class="fa-solid fa-arrow-down"></i></button>
           <button class="btn btn-s" onclick="r3dToggle('water')" id="b3w"><i class="fa-solid fa-droplet"></i> Air</button>
           <button class="btn btn-s" onclick="r3dToggle('seep')" id="b3seep"><i class="fa-solid fa-wave-square"></i> Rembesan 3D</button>
+          <button class="btn btn-s" onclick="r3dToggle('cut')" id="b3cut"><i class="fa-solid fa-shield-halved"></i> Cut-off &amp; Grout</button>
           <button class="btn btn-s" onclick="r3dToggle('xray')" id="b3xray"><i class="fa-solid fa-eye"></i> Transparan</button>
           <button class="btn btn-s" onclick="r3dToggle('slip')" id="b3s"><i class="fa-solid fa-circle-notch"></i> Bidang gelincir</button>
           <button class="btn btn-s" onclick="r3dToggle('rot')" id="b3r"><i class="fa-solid fa-arrows-spin"></i> Putar</button>
@@ -1442,6 +1625,8 @@ html:not(.dark) .benchEdRow{color:#475569}
         <span><i style="background:#a8905f"></i>Filter kasar</span>
         <span><i style="background:#6b7280"></i>Random batu</span>
         <span><i style="background:#4b5563"></i>Pondasi</span>
+        <span><i style="background:#713f12;border:1px solid #fbbf24"></i>Cut-off</span>
+        <span><i style="background:#0e7490;border:1px solid #67e8f9"></i>Tirai grouting</span>
         <span><i style="background:#22d3ee"></i>Reservoir</span>
       </div>
     </div>
@@ -1515,18 +1700,22 @@ html:not(.dark) .benchEdRow{color:#475569}
     </div>
 
     <div class="card" style="padding:12px;min-width:0">
-      <h2 class="font-tech" style="font-size:calc(11px*var(--ts));font-weight:900;color:#7dd3fc;text-transform:uppercase;margin:0 0 8px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-droplet"></i> 4 · Rembesan, Gradien &amp; Piping</h2>
-      <p class="kb">Hukum Darcy untuk aliran satu dimensi melalui inti:</p>
-      <div class="sub mono" style="padding:8px;text-align:center;font-size:calc(10.5px*var(--ts));color:#bae6fd;margin:6px 0">q = k · i · A = k · (Δh / b<sub>inti</sub>) · h<sub>rata</sub></div>
-      <p class="kb">dengan Δh = selisih muka air hulu–hilir, b<sub>inti</sub> lebar inti rata-rata, h<sub>rata</sub> tinggi aliran rata-rata.</p>
-
-      <div class="hint" style="font-weight:900;color:#7dd3fc;margin:9px 0 2px">GRADIEN KELUAR &amp; PIPING</div>
-      <div class="sub mono" style="padding:8px;font-size:calc(10px*var(--ts));color:#bae6fd;margin:6px 0;line-height:1.7">
-        i<sub>keluar</sub> = f<sub>d</sub> · Δh / L<sub>aliran</sub><br>
-        i<sub>kritis</sub> = (G<sub>s</sub> − 1) / (1 + e)<br>
-        FS<sub>piping</sub> = i<sub>kritis</sub> / i<sub>keluar</sub> ≥ 4
+      <h2 class="font-tech" style="font-size:calc(11px*var(--ts));font-weight:900;color:#7dd3fc;text-transform:uppercase;margin:0 0 8px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-droplet"></i> 4 · Rembesan 2D, Cut-Off &amp; Grouting</h2>
+      <p class="kb">Persamaan kontinuitas Darcy 2D heterogen anisotropik pada tubuh dan pondasi bendungan diselesaikan dengan <b>metode beda hingga (FDM-SOR)</b>:</p>
+      <div class="sub mono" style="padding:8px;text-align:center;font-size:calc(10px*var(--ts));color:#bae6fd;margin:6px 0">∂/∂x (k<sub>x</sub> · ∂H/∂x) + ∂/∂y (k<sub>y</sub> · ∂H/∂y) = 0</div>
+      <p class="kb">Untuk dinding <b>cut-off wall</b> atau <b>tirai grouting</b> tipis (t<sub>b</sub> &lt; Δx), digunakan resistansi seri sub-sel harmonik agar fluks tetap eksak:</p>
+      <div class="sub mono" style="padding:8px;font-size:calc(9.6px*var(--ts));color:#bae6fd;margin:6px 0;line-height:1.65">
+        Δx / k<sub>x,eff</sub> = (Δx − t<sub>b</sub>) / k<sub>tanah</sub> + t<sub>b</sub> / k<sub>barrier</sub><br>
+        k<sub>grout</sub> = Lu × 1,3×10⁻⁷ m/s (USBR / Houlsby)
       </div>
-      <p class="kb">L<sub>aliran</sub> adalah panjang garis freatik dari titik masuk hulu sampai titik keluar hilir. Faktor f<sub>d</sub> = 1,05 (chimney filter), 1,15 (toe drain/blanket), 1,55 (tanpa drain) mewakili pemusatan aliran di kaki hilir.</p>
+
+      <div class="hint" style="font-weight:900;color:#7dd3fc;margin:9px 0 2px">PIPING, UPLIFT &amp; LANE WEIGHTED CREEP</div>
+      <div class="sub mono" style="padding:8px;font-size:calc(9.8px*var(--ts));color:#bae6fd;margin:6px 0;line-height:1.7">
+        i<sub>keluar</sub> = |∂H/∂y|<sub>zona keluar</sub> · i<sub>kritis</sub> = (G<sub>s</sub> − 1) / (1 + e)<br>
+        FS<sub>piping</sub> = i<sub>kritis</sub> / i<sub>keluar</sub> ≥ 4 · u(x) = γ<sub>w</sub> · max(0, H(x, 0))<br>
+        C<sub>w</sub> = (Σ L<sub>vert</sub> + Σ L<sub>horiz</sub> / 3) / Δh ≥ C<sub>w,min</sub>
+      </div>
+      <p class="kb">Cut-off trench/wall idealnya menembus lapisan permeabel (F1 residu &amp; F2 saprolit) dan mengunci minimal 1 m ke batuan dasar (F3 andesit). Tirai grouting menurunkan permeabilitas kekar di bawah cut-off menjadi target 1–5 Lu.</p>
 
       <div class="hint" style="font-weight:900;color:#7dd3fc;margin:9px 0 2px">FILTER TERZAGHI</div>
       <div class="sub mono" style="padding:8px;font-size:calc(10px*var(--ts));color:#bae6fd;margin:6px 0;line-height:1.7">
@@ -1946,7 +2135,9 @@ const ZONE_DEF = {
   batu:   { name: 'Random batu hilir (shell)', short: 'Shell hilir', color: '#6b7280', pat: 'rock', g: 21.0, c: 0, phi: 40, k: 1.0e-1 },
   f1:     { name: 'Residu terpadatkan', short: 'Residu', color: '#4b5563', pat: 'soil', g: 19.0, c: 35, phi: 30, k: 1.0e-6 },
   f2:     { name: 'Saprolit / andesit lapuk', short: 'Saprolit', color: '#3f4a5a', pat: 'soil2', g: 19.5, c: 25, phi: 28, k: 1.0e-5 },
-  f3:     { name: 'Andesit terkekar (dasar)', short: 'Andesit', color: '#374151', pat: 'rock2', g: 22.0, c: 60, phi: 34, k: 1.0e-6 }
+  f3:     { name: 'Andesit terkekar (dasar)', short: 'Andesit', color: '#374151', pat: 'rock2', g: 22.0, c: 60, phi: 34, k: 1.0e-6 },
+  cut:    { name: 'Cut-off trench / wall', short: 'Cut-off', color: '#713f12', pat: 'cut', g: 18.5, c: 30, phi: 24, k: 1.0e-7 },
+  grout:  { name: 'Tirai grouting pondasi', short: 'Grout', color: '#0e7490', pat: 'grout', g: 22.5, c: 120, phi: 38, k: 3.9e-7 }
 };
 const ZONE_ORDER = ['inti', 'batu_u', 'fh_u', 'fk_u', 'batu', 'fh', 'fk', 'f1', 'f2', 'f3'];
 
@@ -1966,7 +2157,13 @@ const S = {
   showSlices: true, showFlow: true, showLabels: true,
   selZone: 'inti',
   drain: 'toe',
-  D15f: 0.5, D85s: 0.1, Gs: 2.65, eSoil: 0.65, fsMin: 4
+  D15f: 0.5, D85s: 0.1, Gs: 2.65, eSoil: 0.65, fsMin: 4,
+  // Pemodelan pondasi berlapis, cut-off trench / wall & grouting pondasi
+  f1Thick: 4.0, f2Thick: 6.0, foundDepth: 28.0, foundAniso: 2.0,
+  cutType: 'trench', cutDepth: 11.0, cutWidth: 6.0, cutSlope: 0.75, cutOffset: 0.0, cutK: 1.0e-7,
+  groutOn: true, groutRef: 'cutoff', groutDepth: 12.0, groutThick: 3.0, groutRows: 2, groutSpacing: 2.0, groutLu: 3.0,
+  contactGroutOn: true, contactDepth: 5.0, contactWidth: 16.0, contactLu: 5.0,
+  showUplift: true, showEquipot: true, showStream: true, showCompareNoTreat: true
 };
 
 const SCEN = {
@@ -2039,8 +2236,11 @@ function buildDam(st) {
   }
   ux -= st.mUp * uyPrev;
   up.push({ x: Math.max(0, ux), y: 0 });
-  const geo = { H, xcu, xcd, xc0: (xcu + xcd) / 2, toeX, dn, benches, dnElevs, st, crestY: H, up, upBenches, upAbs, nU, wU };
-  geo.phreatic = phreaticLine(st, geo);
+  syncTreatMats(st);
+  const found = getFoundSpec(st);
+  const geo = { H, xcu, xcd, xc0: (xcu + xcd) / 2, toeX, dn, benches, dnElevs, st, crestY: H, up, upBenches, upAbs, nU, wU, found };
+  geo.seep2d = solveSeep2D(geo, { grid: 'fast' });
+  geo.phreatic = (geo.seep2d && geo.seep2d.phreatic && geo.seep2d.phreatic.length >= 2) ? geo.seep2d.phreatic : phreaticLine(st, geo);
   geo.ywt = (x) => ywtAt(x, geo.phreatic);
   return geo;
 }
@@ -2086,6 +2286,96 @@ function groundY(x, geo) {
   return 0;
 }
 
+/* ---------------------------- PONDASI, CUT-OFF & GROUTING ---------------------------- */
+function getFoundSpec(st) {
+  st = st || S;
+  const f1T = clamp(+(st.f1Thick ?? 4.0), 1.0, 20.0);
+  const f2T = clamp(+(st.f2Thick ?? 6.0), 1.0, 30.0);
+  const depth = Math.max(f1T + f2T + 4.0, clamp(+(st.foundDepth ?? 28.0), 10.0, 60.0));
+  const aniso = clamp(+(st.foundAniso ?? 2.0), 0.5, 10.0);
+  const cutType = (st.cutType === 'wall' || st.cutType === 'trench') ? st.cutType : 'none';
+  const cutOn = cutType !== 'none' && (+(st.cutDepth ?? 0) > 0.2);
+  const cutDepth = cutOn ? clamp(+(st.cutDepth ?? 11.0), 0.5, depth - 1.0) : 0;
+  const cutWidth = clamp(+(st.cutWidth ?? (cutType === 'wall' ? 1.0 : 6.0)), cutType === 'wall' ? 0.3 : 1.0, 28.0);
+  const cutSlope = cutType === 'trench' ? clamp(+(st.cutSlope ?? 0.75), 0.0, 2.0) : 0.0;
+  const cutOffset = clamp(+(st.cutOffset ?? 0.0), -40.0, 40.0);
+  const cutK = clamp(+(st.cutK ?? (cutType === 'wall' ? 1.0e-8 : 1.0e-7)), 1.0e-11, 1.0e-4);
+  const groutOn = !!st.groutOn && (+(st.groutDepth ?? 0) > 0.2);
+  const groutRef = st.groutRef === 'surface' ? 'surface' : 'cutoff';
+  const groutTop = (groutRef === 'cutoff' && cutOn) ? -cutDepth : 0.0;
+  const maxGroutD = Math.max(0.5, depth + groutTop - 0.5);
+  const groutDepth = groutOn ? clamp(+(st.groutDepth ?? 12.0), 0.5, maxGroutD) : 0;
+  const groutBot = groutTop - groutDepth;
+  const groutThick = clamp(+(st.groutThick ?? 3.0), 0.5, 15.0);
+  const groutRows = clamp(Math.round(+(st.groutRows ?? 2)), 1, 5);
+  const groutSpacing = clamp(+(st.groutSpacing ?? 2.0), 0.5, 6.0);
+  const groutLu = clamp(+(st.groutLu ?? 3.0), 0.1, 30.0);
+  // Konversi USBR / Houlsby: 1 Lugeon ≈ 1,3×10⁻⁷ m/s
+  const groutK = groutLu * 1.3e-7;
+  const cgOn = !!st.contactGroutOn && (+(st.contactDepth ?? 0) > 0.2);
+  const cgDepth = cgOn ? clamp(+(st.contactDepth ?? 5.0), 0.5, Math.min(20.0, depth - 1.0)) : 0;
+  const cgWidth = clamp(+(st.contactWidth ?? 16.0), 4.0, 60.0);
+  const cgLu = clamp(+(st.contactLu ?? 5.0), 0.5, 30.0);
+  const cgK = cgLu * 1.3e-7;
+  const cutBottomLayer = cutDepth <= f1T ? 'F1 (Residu)' : (cutDepth <= f1T + f2T ? 'F2 (Saprolit)' : 'F3 (Andesit)');
+  const keyedF3 = cutOn && cutDepth > f1T + f2T;
+  return {
+    f1T, f2T, f1Bot: -f1T, f2Bot: -(f1T + f2T), depth, aniso,
+    cutOn, cutType, cutDepth, cutTop: 0, cutBot: -cutDepth, cutWidth, cutSlope,
+    cutTopWidth: cutWidth + 2 * cutDepth * cutSlope, cutOffset, cutK,
+    cutBottomLayer, keyedF3,
+    groutOn, groutRef, groutTop, groutBot, groutDepth, groutThick, groutRows, groutSpacing, groutLu, groutK,
+    cgOn, cgDepth, cgBot: -cgDepth, cgWidth, cgHalfW: cgWidth / 2, cgLu, cgK
+  };
+}
+
+function cutHalfWidthAt(y, spec) {
+  if (!spec || !spec.cutOn || y > 1e-6 || y < spec.cutBot - 1e-6) return 0;
+  const dFromBot = Math.max(0, y - spec.cutBot);
+  return spec.cutWidth / 2 + dFromBot * spec.cutSlope;
+}
+
+function syncTreatMats(st) {
+  if (!st || !st.mats) return;
+  const spec = getFoundSpec(st);
+  if (!st.mats.cut) st.mats.cut = JSON.parse(JSON.stringify(ZONE_DEF.cut));
+  if (!st.mats.grout) st.mats.grout = JSON.parse(JSON.stringify(ZONE_DEF.grout));
+  if (spec.cutType === 'wall') {
+    st.mats.cut.name = 'Cut-off wall (diaphragm/beton)';
+    st.mats.cut.short = 'Cut-off wall';
+    st.mats.cut.color = '#64748b';
+    st.mats.cut.g = 23.0; st.mats.cut.c = 450; st.mats.cut.phi = 35; st.mats.cut.k = spec.cutK;
+  } else {
+    st.mats.cut.name = 'Cut-off trench (inti lempung)';
+    st.mats.cut.short = 'Cut-off trench';
+    st.mats.cut.color = '#713f12';
+    st.mats.cut.g = (st.mats.inti && st.mats.inti.g) || 18.5;
+    st.mats.cut.c = (st.mats.inti && st.mats.inti.c) || 25;
+    st.mats.cut.phi = (st.mats.inti && st.mats.inti.phi) || 22;
+    st.mats.cut.k = spec.cutK;
+  }
+  st.mats.grout.k = spec.groutK;
+}
+
+function inCutOff(x, y, geo) {
+  const spec = geo.found || getFoundSpec(geo.st);
+  if (!spec.cutOn || y >= 0 || y < spec.cutBot) return false;
+  const hw = cutHalfWidthAt(y, spec);
+  return Math.abs(x - (geo.xc0 + spec.cutOffset)) <= hw;
+}
+
+function inGroutCurtain(x, y, geo) {
+  const spec = geo.found || getFoundSpec(geo.st);
+  if (!spec.groutOn || y > spec.groutTop || y < spec.groutBot) return false;
+  return Math.abs(x - (geo.xc0 + spec.cutOffset)) <= spec.groutThick / 2;
+}
+
+function inContactGrout(x, y, geo) {
+  const spec = geo.found || getFoundSpec(geo.st);
+  if (!spec.cgOn || y >= 0 || y < spec.cgBot) return false;
+  return Math.abs(x - geo.xc0) <= spec.cgHalfW;
+}
+
 function coreHalf(y, st, geo) {
   return Math.max(0.5, st.coreTopW / 2 + (geo.H - clamp(y, 0, geo.H)) * st.coreSlope);
 }
@@ -2093,9 +2383,13 @@ function coreHalf(y, st, geo) {
 function matAt(x, y, geo) {
   const st = geo.st;
   if (y < -1e-6) {
+    const spec = geo.found || getFoundSpec(st);
+    const x0 = geo.xc0 + spec.cutOffset;
+    if (spec.cutOn && y >= spec.cutBot && Math.abs(x - x0) <= cutHalfWidthAt(y, spec)) return 'cut';
+    if (spec.groutOn && y <= spec.groutTop && y >= spec.groutBot && Math.abs(x - x0) <= spec.groutThick / 2) return 'grout';
     const d = -y;
-    if (d <= 4) return 'f1';
-    if (d <= 10) return 'f2';
+    if (d <= spec.f1T) return 'f1';
+    if (d <= spec.f1T + spec.f2T) return 'f2';
     return 'f3';
   }
   const dx = x - geo.xc0;
@@ -2355,15 +2649,23 @@ function sliceModel(geo, xc, yc, R, N, opt) {
     const z = st.mats[zKey];
     let u = 0;
     if (opt.pore === 'ru') {
-      u = (zKey === 'inti' ? st.ruCore : 0) * z.g * h;
+      u = (zKey === 'inti' || zKey === 'cut' ? st.ruCore : 0) * z.g * h;
     } else {
       const ywt = Math.min(ywtAt(xm, geo.phreatic), groundY(xm, geo));
       // di bawah muka air luar: hidrostatik sudah ditangani berat terendam → u = 0
       if (yBot < ext) u = 0;
       else if (opt.rapid) {
-        const df = ({ inti: 1.0, fh: 0.8, fk: 0.5, batu: 0.15, f1: 0.6, f2: 0.6, f3: 0.6 })[zKey] || 0.5;
-        u = GW * Math.max(0, ywt - yBot) * df;
-      } else u = GW * Math.max(0, ywt - yBot);
+        const df = ({ inti: 1.0, cut: 1.0, grout: 0.4, fh: 0.8, fh_u: 0.8, fk: 0.5, fk_u: 0.5, batu: 0.15, batu_u: 0.15, f1: 0.6, f2: 0.6, f3: 0.6 })[zKey] || 0.5;
+        const hLoc = (geo.seep2d && yBot < 0) ? headAt2D(xm, yBot, geo.seep2d) : ywt;
+        u = GW * Math.max(0, hLoc - yBot) * df;
+      } else {
+        if (geo.seep2d) {
+          const hLoc = headAt2D(xm, yBot, geo.seep2d);
+          u = GW * Math.max(0, hLoc - yBot);
+        } else {
+          u = GW * Math.max(0, ywt - yBot);
+        }
+      }
     }
     if (h > maxDepth) maxDepth = h;
     slices.push({ i: i + 1, x: xm, b, h, W, alpha, c: z.c, phi: z.phi, u, L, yBot, yTop, g: gAvg, z: zKey });
@@ -2562,11 +2864,13 @@ function analyzeScen(geo, key) {
     : key === 'impound'
       ? `Impounding tahap ${fmt(st.impoundStage || 65, 0)}% (EL ${fmt(effResEl, 1)} m)`
       : cfg.water;
+  const r_fb = Math.max(1e-6, bishop(m, kh));
+  const fScale = best.F / r_fb;
   return {
     key, label: cfg.label, short: cfg.short, crit: cfg.crit, water: waterDesc,
-    F: best.F, Fb: best.F, Ff: fellenius(m, kh) * (best.F / Math.max(1e-6, r_fb = bishop(m, kh))),
-    Fj: janbu(m, kh) * (best.F / Math.max(1e-6, r_fb)),
-    Fs: { ...swedish(m), F: swedish(m).F * (best.F / Math.max(1e-6, r_fb)) },
+    F: best.F, Fb: best.F, Ff: fellenius(m, kh) * fScale,
+    Fj: janbu(m, kh) * fScale,
+    Fs: { ...swedish(m), F: swedish(m).F * fScale },
     kh, m, xc: best.xc, yc: best.yc, R: best.R, side: cfg.side, effResEl
   };
 }
@@ -2584,7 +2888,561 @@ function analyzeAll(geo) {
   return { all, gov };
 }
 
-/* ---------------------------- REMBESAN ---------------------------- */
+/* ---------------------------- REMBESAN 2D (FDM) ---------------------------- */
+const _SEEP_CACHE = new Map();
+
+function _seepSig(geo, st, opt) {
+  const f = getFoundSpec(st);
+  const m = st.mats;
+  const gMode = (opt && opt.grid) || 'std';
+  const scImp = (st.scen === 'impound' || (st === S && typeof S !== 'undefined' && S.scen === 'impound')) ? (st.impoundStage || 65) : 0;
+  return [
+    gMode, geo.H.toFixed(2), geo.toeX.toFixed(2), geo.xc0.toFixed(2),
+    st.ELf.toFixed(2), st.ELc.toFixed(2), st.ELnwl.toFixed(2), st.ELtw.toFixed(2),
+    st.mUp.toFixed(2), st.mDn.toFixed(2), st.nBench, st.benchW, st.nBenchU || 0, st.benchWU || 0,
+    (st.benchDElev || []).join(','), (st.benchUElev || []).join(','),
+    st.coreTopW.toFixed(2), st.coreSlope.toFixed(2), st.fF.toFixed(2), st.fC.toFixed(2),
+    st.fFu ?? st.fF, st.fCu ?? st.fC, st.drain || 'toe',
+    (st.upSeepFactor ?? 1).toFixed(2), scImp,
+    m.inti.k, m.fh.k, m.fk.k, m.batu.k, m.fh_u ? m.fh_u.k : m.fh.k, m.fk_u ? m.fk_u.k : m.fk.k, m.batu_u ? m.batu_u.k : m.batu.k,
+    m.f1.k, m.f2.k, m.f3.k,
+    f.f1T, f.f2T, f.depth, f.aniso,
+    f.cutType, f.cutDepth.toFixed(2), f.cutWidth.toFixed(2), f.cutSlope.toFixed(2), f.cutOffset.toFixed(2), f.cutK,
+    f.groutOn ? 1 : 0, f.groutRef, f.groutDepth.toFixed(2), f.groutThick.toFixed(2), f.groutRows, f.groutLu.toFixed(2),
+    f.cgOn ? 1 : 0, f.cgDepth.toFixed(2), f.cgWidth.toFixed(2), f.cgLu.toFixed(2)
+  ].join('|');
+}
+
+function _marchingSquares(field, active, xc, yc, nx, ny, levels) {
+  const out = [];
+  for (let li = 0; li < levels.length; li++) {
+    const lv = levels[li];
+    const segs = [];
+    for (let j = 0; j < ny - 1; j++) {
+      const y0 = yc[j], y1 = yc[j + 1];
+      for (let i = 0; i < nx - 1; i++) {
+        const p0 = j * nx + i, p1 = p0 + 1, p2 = p1 + nx, p3 = p0 + nx;
+        if (!active[p0] || !active[p1] || !active[p2] || !active[p3]) continue;
+        const v0 = field[p0] - lv, v1 = field[p1] - lv, v2 = field[p2] - lv, v3 = field[p3] - lv;
+        const mask = (v0 >= 0 ? 1 : 0) | (v1 >= 0 ? 2 : 0) | (v2 >= 0 ? 4 : 0) | (v3 >= 0 ? 8 : 0);
+        if (mask === 0 || mask === 15) continue;
+        const x0 = xc[i], x1 = xc[i + 1];
+        const interp = (va, vb, a, b) => {
+          const d = va - vb;
+          if (Math.abs(d) < 1e-12) return (a + b) * 0.5;
+          return a + (b - a) * clamp(va / d, 0, 1);
+        };
+        const e = [
+          [interp(v0, v1, x0, x1), y0],
+          [x1, interp(v1, v2, y0, y1)],
+          [interp(v3, v2, x0, x1), y1],
+          [x0, interp(v0, v3, y0, y1)]
+        ];
+        const add = (a, b) => segs.push([e[a][0], e[a][1], e[b][0], e[b][1]]);
+        switch (mask) {
+          case 1: case 14: add(3, 0); break;
+          case 2: case 13: add(0, 1); break;
+          case 3: case 12: add(3, 1); break;
+          case 4: case 11: add(1, 2); break;
+          case 5: add(3, 2); add(0, 1); break;
+          case 6: case 9: add(0, 2); break;
+          case 7: case 8: add(3, 2); break;
+          case 10: add(3, 0); add(1, 2); break;
+        }
+      }
+    }
+    out.push({ level: lv, segs });
+  }
+  return out;
+}
+
+function headAt2D(x, y, s2) {
+  if (!s2 || !s2.head) return 0;
+  const { xmin, xmax, ymin, ymax, dx, dyF, dyB, nx, nf, nb, ny, head, active } = s2;
+  const fx = clamp((x - xmin) / dx - 0.5, 0, nx - 1.0001);
+  const i0 = Math.floor(fx), i1 = Math.min(nx - 1, i0 + 1), tx = fx - i0;
+  let fy;
+  if (y < 0) fy = clamp((y - ymin) / dyF - 0.5, 0, nf - 1);
+  else fy = clamp(nf + y / dyB - 0.5, nf, ny - 1.0001);
+  const j0 = Math.floor(fy), j1 = Math.min(ny - 1, j0 + 1), ty = fy - j0;
+  const sample = (ii, jj) => {
+    const p = jj * nx + ii;
+    return active[p] ? head[p] : null;
+  };
+  const h00 = sample(i0, j0), h10 = sample(i1, j0), h01 = sample(i0, j1), h11 = sample(i1, j1);
+  let sum = 0, wSum = 0;
+  const add = (v, w) => { if (v !== null && w > 0) { sum += v * w; wSum += w; } };
+  add(h00, (1 - tx) * (1 - ty));
+  add(h10, tx * (1 - ty));
+  add(h01, (1 - tx) * ty);
+  add(h11, tx * ty);
+  return wSum > 0 ? sum / wSum : 0;
+}
+
+function velAt2D(x, y, s2) {
+  if (!s2 || !s2.head) return { vx: 0, vy: 0, k: 0, zone: 0 };
+  const { xmin, xmax, ymin, ymax, dx, dyF, dyB, nx, nf, nb, ny, head, kx, ky, active, zoneId } = s2;
+  if (x < xmin || x > xmax || y < ymin || y > ymax) return { vx: 0, vy: 0, k: 0, zone: 0 };
+  const i = clamp(Math.floor((x - xmin) / dx), 0, nx - 1);
+  const j = y < 0 ? clamp(Math.floor((y - ymin) / dyF), 0, nf - 1) : clamp(nf + Math.floor(y / dyB), nf, ny - 1);
+  const p = j * nx + i;
+  if (!active[p]) return { vx: 0, vy: 0, k: 0, zone: 0 };
+  const e = Math.min(dx * 0.45, (y < 0 ? dyF : dyB) * 0.6);
+  const hL = headAt2D(x - e, y, s2), hR = headAt2D(x + e, y, s2);
+  const yLo = Math.max(ymin, y - e), yHi = Math.min(ymax, y + e);
+  const hD = headAt2D(x, yLo, s2), hU = headAt2D(x, yHi, s2);
+  const gx = (hR - hL) / Math.max(1e-4, 2 * e);
+  const gy = (hU - hD) / Math.max(1e-4, yHi - yLo);
+  const vx = -kx[p] * gx;
+  const vy = -ky[p] * gy;
+  return { vx, vy, k: Math.max(kx[p], ky[p]), zone: zoneId[p] };
+}
+
+function solveSeep2D(geo, opt) {
+  opt = opt || {};
+  const st = opt.st || geo.st;
+  const key = _seepSig(geo, st, opt);
+  if (_SEEP_CACHE.has(key)) return _SEEP_CACHE.get(key);
+
+  const spec = getFoundSpec(st);
+  const H = geo.H;
+  const wl = clamp(st.ELnwl - st.ELf, 0, H);
+  const tw = clamp(st.ELtw - st.ELf, 0, H);
+  const dh = Math.max(0.01, wl - tw);
+
+  const xmin = -0.32 * geo.toeX;
+  const xmax = 1.32 * geo.toeX;
+  const ymin = -spec.depth;
+  const ymax = H;
+
+  const isLight = opt.grid === 'light';
+  const nx = isLight ? 60 : 80;
+  const nf = isLight ? 20 : 26;
+  const nb = isLight ? 18 : 22;
+  const ny = nf + nb;
+  const dx = (xmax - xmin) / nx;
+  const dyF = spec.depth / nf;
+  const dyB = ymax / nb;
+
+  const xc = new Float64Array(nx);
+  const yc = new Float64Array(ny);
+  const dyArr = new Float64Array(ny);
+  for (let i = 0; i < nx; i++) xc[i] = xmin + (i + 0.5) * dx;
+  for (let j = 0; j < ny; j++) {
+    dyArr[j] = j < nf ? dyF : dyB;
+    yc[j] = j < nf ? ymin + (j + 0.5) * dyF : (j - nf + 0.5) * dyB;
+  }
+
+  const N = nx * ny;
+  const idx = (i, j) => j * nx + i;
+  const active = new Uint8Array(N);
+  const bcType = new Uint8Array(N); // 0=free, 1=Dirichlet, 2=seepage face
+  const bcVal = new Float64Array(N);
+  const kx0 = new Float64Array(N);
+  const ky0 = new Float64Array(N);
+  const kx = new Float64Array(N);
+  const ky = new Float64Array(N);
+  const Cx = new Float64Array(N);
+  const Cy = new Float64Array(N);
+  const head = new Float64Array(N);
+  const zoneId = new Uint8Array(N); // 0=air,1=inti,2=fh,3=fk,4=shell,5=f1,6=f2,7=f3,8=cut,9=grout,10=cg
+
+  const maxFoundK = Math.max(st.mats.f1.k, st.mats.f2.k, st.mats.f3.k);
+  const kCap = Math.max(1.0e-3, 100 * maxFoundK);
+  const scImp = (st.scen === 'impound' || (st === S && typeof S !== 'undefined' && S.scen === 'impound')) ? clamp((st.impoundStage || 65) / 100, 0.1, 1.0) : 1.0;
+  const seepMult = clamp(st.upSeepFactor !== undefined ? st.upSeepFactor : 1.0, 0.2, 2.0) * scImp;
+  const drain = st.drain || 'toe';
+  const cutX0 = geo.xc0 + spec.cutOffset;
+  const groutX0 = geo.xc0 + spec.cutOffset;
+  const cgX0 = geo.xc0;
+  const ov1 = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+
+  for (let j = 0; j < ny; j++) {
+    const y = yc[j], dy = dyArr[j], y0 = y - dy * 0.5, y1 = y + dy * 0.5;
+    for (let i = 0; i < nx; i++) {
+      const x = xc[i], x0 = x - dx * 0.5, x1 = x + dx * 0.5;
+      const p = idx(i, j);
+      if (j < nf) {
+        active[p] = 1;
+        const d = -y;
+        let kb, zid;
+        if (d <= spec.f1T) { kb = st.mats.f1.k; zid = 5; }
+        else if (d <= spec.f1T + spec.f2T) { kb = st.mats.f2.k; zid = 6; }
+        else { kb = st.mats.f3.k; zid = 7; }
+        let a = kb * spec.aniso;
+        let b = kb;
+
+        // Grouting kontak / konsolidasi di bawah inti
+        if (spec.cgOn) {
+          const ovy = ov1(y0, y1, spec.cgBot, 0) / dy;
+          const ovx = ov1(x0, x1, cgX0 - spec.cgHalfW, cgX0 + spec.cgHalfW) / dx;
+          if (ovy > 0 && ovx > 0) {
+            const kt = Math.min(kb, spec.cgK);
+            const f = ovx * ovy;
+            a = 1 / ((1 - f) / a + f / (kt * Math.min(spec.aniso, 1.5)));
+            b = 1 / ((1 - f) / b + f / kt);
+            if (f > 0.35) zid = 10;
+          }
+        }
+        // Tirai grouting (sub-cell harmonic series untuk arah X!)
+        if (spec.groutOn) {
+          const ovy = ov1(y0, y1, spec.groutBot, spec.groutTop) / dy;
+          const ovx = ov1(x0, x1, groutX0 - spec.groutThick * 0.5, groutX0 + spec.groutThick * 0.5) / dx;
+          if (ovy > 0 && ovx > 0) {
+            const kg = Math.min(kb, spec.groutK);
+            const kSerX = 1 / ((1 - ovx) / a + ovx / kg);
+            a = ovy * kSerX + (1 - ovy) * a;
+            const kParY = (1 - ovx) * b + ovx * kg;
+            b = 1 / (ovy / kParY + (1 - ovy) / b);
+            if (ovy > 0.3 && ovx > 0.08) zid = 9;
+          }
+        }
+        // Cut-off trench / diaphragm wall (sub-cell harmonic series untuk arah X!)
+        if (spec.cutOn) {
+          const ovy = ov1(y0, y1, spec.cutBot, spec.cutTop) / dy;
+          const ym = clamp((Math.max(y0, spec.cutBot) + Math.min(y1, spec.cutTop)) * 0.5, spec.cutBot, spec.cutTop);
+          const hw = cutHalfWidthAt(ym, spec);
+          const ovx = ov1(x0, x1, cutX0 - hw, cutX0 + hw) / dx;
+          if (ovy > 0 && ovx > 0) {
+            const kc = spec.cutK;
+            const kSerX = 1 / ((1 - ovx) / a + ovx / kc);
+            a = ovy * kSerX + (1 - ovy) * a;
+            const kParY = (1 - ovx) * b + ovx * kc;
+            b = 1 / (ovy / kParY + (1 - ovy) / b);
+            if (ovy > 0.3 && ovx > 0.12) zid = 8;
+          }
+        }
+        kx0[p] = clamp(a, 1e-11, kCap);
+        ky0[p] = clamp(b, 1e-11, kCap);
+        zoneId[p] = zid;
+      } else {
+        const gy = groundY(x, geo);
+        if (x < 0 || x > geo.toeX || y > gy) { active[p] = 0; continue; }
+        active[p] = 1;
+        const hw = coreHalf(y, st, geo);
+        const dxC = x - geo.xc0;
+        const fFu = st.fFu ?? st.fF;
+        const fCu = st.fCu ?? st.fC;
+        let mKey;
+        if (Math.abs(dxC) <= hw) { mKey = 'inti'; zoneId[p] = 1; }
+        else if (dxC < 0) {
+          if (-dxC <= hw + fFu) { mKey = 'fh_u'; zoneId[p] = 2; }
+          else if (-dxC <= hw + fFu + fCu) { mKey = 'fk_u'; zoneId[p] = 3; }
+          else { mKey = 'batu_u'; zoneId[p] = 4; }
+        } else {
+          if (dxC <= hw + st.fF) { mKey = 'fh'; zoneId[p] = 2; }
+          else if (dxC <= hw + st.fF + st.fC) { mKey = 'fk'; zoneId[p] = 3; }
+          else { mKey = 'batu'; zoneId[p] = 4; }
+        }
+        let k = st.mats[mKey] ? st.mats[mKey].k : 1e-4;
+        if (mKey === 'inti') k *= seepMult;
+        k = clamp(k, 1e-11, kCap);
+        kx0[p] = k; ky0[p] = k;
+      }
+      kx[p] = kx0[p]; ky[p] = ky0[p];
+    }
+  }
+
+  // Kondisi batas
+  const xToeU = 0, xToeD = geo.toeX;
+  const coreBaseDn = geo.xc0 + coreHalf(0, st, geo);
+  const filtBaseDn = coreBaseDn + st.fF + st.fC;
+  const xToeDrainStart = Math.max(filtBaseDn, xToeD - Math.max(8, 0.16 * (xToeD - geo.xcd)));
+
+  for (let i = 0; i < nx; i++) {
+    const x = xc[i];
+    const pF = idx(i, nf - 1);
+    if (x <= xToeU + dx * 0.1) { bcType[pF] = 1; bcVal[pF] = wl; }
+    else if (x >= xToeD - dx * 0.1) { bcType[pF] = 1; bcVal[pF] = tw; }
+    else if (drain === 'toe' && x >= xToeDrainStart) { bcType[pF] = 1; bcVal[pF] = Math.max(tw, 0); }
+    else if (drain === 'blanket' && x >= filtBaseDn) { bcType[pF] = 1; bcVal[pF] = Math.max(tw, 0); }
+    else if (drain === 'chimney' && x >= coreBaseDn + st.fF * 0.5) { bcType[pF] = 1; bcVal[pF] = Math.max(tw, 0); }
+  }
+  for (let j = nf; j < ny; j++) {
+    const y = yc[j];
+    for (let i = 0; i < nx; i++) {
+      const p = idx(i, j);
+      if (!active[p]) continue;
+      const x = xc[i];
+      const isBound = i === 0 || !active[p - 1] || i === nx - 1 || !active[p + 1] || j === ny - 1 || !active[p + nx];
+      if (isBound) {
+        if (x <= geo.xcu && y <= wl) { bcType[p] = 1; bcVal[p] = wl; }
+        else if (x >= geo.xcd && y <= tw) { bcType[p] = 1; bcVal[p] = tw; }
+        else if (x > geo.xcu && drain === 'none' && y > tw) { bcType[p] = 2; bcVal[p] = y; }
+      }
+      if (drain === 'chimney' && y <= 0.92 * wl) {
+        const hw = coreHalf(y, st, geo);
+        const cxMid = geo.xc0 + hw + st.fF + 0.5 * st.fC;
+        if (Math.abs(x - cxMid) <= Math.max(dx * 0.6, st.fC * 0.6)) {
+          bcType[p] = 2; bcVal[p] = Math.max(tw, y);
+        }
+      }
+    }
+  }
+
+  // Inisialisasi tinggi tekan H
+  for (let p = 0; p < N; p++) {
+    if (!active[p]) continue;
+    if (bcType[p] === 1) head[p] = bcVal[p];
+    else head[p] = wl + (tw - wl) * clamp((xc[p % nx] - xToeU) / Math.max(1, xToeD - xToeU), 0, 1);
+  }
+
+  // Precompute konduktansi + iterasi Picard permukaan bebas (SOR)
+  const omega = 1.80;
+  const nOuter = isLight ? 4 : 6;
+  for (let out = 0; out < nOuter; out++) {
+    if (out > 0) {
+      for (let j = nf; j < ny; j++) {
+        const y = yc[j];
+        for (let i = 0; i < nx; i++) {
+          const p = idx(i, j);
+          if (!active[p]) continue;
+          const psi = head[p] - y;
+          const kr = psi >= 0 ? 1.0 : clamp(Math.exp(psi / 1.0), 1e-3, 1.0);
+          kx[p] = kx0[p] * kr; ky[p] = ky0[p] * kr;
+        }
+      }
+    }
+    for (let j = 0; j < ny; j++) {
+      const dy = dyArr[j];
+      for (let i = 0; i < nx; i++) {
+        const p = idx(i, j);
+        if (!active[p]) { Cx[p] = 0; Cy[p] = 0; continue; }
+        Cx[p] = (i < nx - 1 && active[p + 1]) ? dy / (0.5 * dx / kx[p] + 0.5 * dx / kx[p + 1]) : 0;
+        Cy[p] = (j < ny - 1 && active[p + nx]) ? dx / (0.5 * dy / ky[p] + 0.5 * dyArr[j + 1] / ky[p + nx]) : 0;
+      }
+    }
+    const maxIt = out === 0 ? (isLight ? 380 : 580) : (isLight ? 160 : 240);
+    for (let it = 0; it < maxIt; it++) {
+      let maxDiff = 0;
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const p = idx(i, j);
+          if (!active[p] || bcType[p] === 1) continue;
+          let sumC = 0, sumCH = 0;
+          if (i > 0) { const c = Cx[p - 1]; if (c > 0) { sumC += c; sumCH += c * head[p - 1]; } }
+          if (i < nx - 1) { const c = Cx[p]; if (c > 0) { sumC += c; sumCH += c * head[p + 1]; } }
+          if (j > 0) { const c = Cy[p - nx]; if (c > 0) { sumC += c; sumCH += c * head[p - nx]; } }
+          if (j < ny - 1) { const c = Cy[p]; if (c > 0) { sumC += c; sumCH += c * head[p + nx]; } }
+          if (sumC <= 0) continue;
+          let hNew = sumCH / sumC;
+          if (bcType[p] === 2 && hNew > bcVal[p]) hNew = bcVal[p];
+          const old = head[p];
+          const upd = old + omega * (hNew - old);
+          const diff = Math.abs(upd - old);
+          if (diff > maxDiff) maxDiff = diff;
+          head[p] = upd;
+        }
+      }
+      if (maxDiff < 1e-4 && it > 18) break;
+    }
+  }
+
+  // Debit rembesan tubuh & pondasi (m³/detik/m dan m³/hari/m)
+  const iMid = clamp(Math.floor((geo.xc0 - xmin) / dx), 1, nx - 2);
+  let qBody = 0, qFound = 0;
+  for (let j = 0; j < ny; j++) {
+    const p = idx(iMid, j);
+    const qij = Cx[p] * (head[p] - head[p + 1]);
+    if (j < nf) qFound += qij;
+    else qBody += qij;
+  }
+  qBody = Math.max(0, qBody);
+  qFound = Math.max(0, qFound);
+  const qTotal = qBody + qFound;
+
+  // Cek neraca massa di penampang hulu
+  const iUpSec = clamp(Math.floor((geo.xcu - xmin) / dx), 1, nx - 2);
+  let qSecUp = 0;
+  for (let j = 0; j < ny; j++) {
+    const p = idx(iUpSec, j);
+    qSecUp += Cx[p] * (head[p] - head[p + 1]);
+  }
+  const mbErr = Math.abs(qSecUp - qTotal) / Math.max(1e-12, qTotal) * 100;
+
+  // Gradien keluar (i_exit) rata-rata pada prisma tanah ~2,5 m di dasar sungai/kaki hilir tak terlindung
+  const jTopF = nf - 1;
+  const jDeepF = Math.max(0, nf - 1 - Math.max(2, Math.round(2.5 / dyF)));
+  let iExit = 0, xExitCrit = xToeD, iExitDrain = 0;
+  for (let i = 0; i < nx; i++) {
+    const x = xc[i];
+    const hTop = head[idx(i, jTopF)];
+    const hDep = head[idx(i, jDeepF)];
+    const dz = Math.max(0.5, yc[jTopF] - yc[jDeepF]);
+    const ig = (hTop <= tw + 0.05) ? Math.abs(hDep - tw) / dz : Math.abs(hDep - hTop) / dz;
+    if (x >= xToeD - dx * 0.6 && x <= xToeD + 0.25 * geo.toeX) {
+      if (ig > iExit) { iExit = ig; xExitCrit = x; }
+    }
+    if (drain !== 'none' && x >= filtBaseDn && x < xToeD - dx * 0.6) {
+      if (ig > iExitDrain) iExitDrain = ig;
+    }
+  }
+  // Evaluasi gradien keluar efektif berdasarkan proteksi drainase hilir
+  if (drain === 'none') {
+    const iSlope = 0.52 * dh / Math.max(10, geo.toeX - geo.xc0);
+    iExit = Math.max(iExit * 1.65, iSlope, 0.22);
+    xExitCrit = xToeD;
+  } else if (drain === 'toe') {
+    iExit = Math.max(iExit, 0.42 * iExitDrain);
+  } else if (drain === 'blanket') {
+    iExit = Math.max(iExit, 0.30 * iExitDrain);
+  } else if (drain === 'chimney') {
+    iExit = Math.max(iExit, 0.22 * iExitDrain);
+  }
+
+  // Profil tekanan uplift di dasar bendungan (y = 0)
+  const uplift = [];
+  let uMaxDn = 0, uTotal = 0;
+  const xCheckU = coreBaseDn;
+  const xCheckCut = spec.cutOn ? (cutX0 + cutHalfWidthAt(0, spec)) : xCheckU;
+  let uMaxAfterCut = 0;
+  for (let i = 0; i < nx; i++) {
+    const x = xc[i];
+    if (x < -0.05 * geo.toeX || x > 1.05 * geo.toeX) continue;
+    const h0 = head[idx(i, nf - 1)];
+    const u = GW * Math.max(0, h0);
+    uplift.push({ x, h: h0, u });
+    if (x >= 0 && x <= geo.toeX) uTotal += u * dx;
+    if (x >= xCheckU && x <= xToeD && u > uMaxDn) uMaxDn = u;
+    if (x >= xCheckCut && x <= xToeD && u > uMaxAfterCut) uMaxAfterCut = u;
+  }
+
+  // Kehilangan tinggi tekan pada cut-off, grouting, dan inti
+  const s2Tmp = { xmin, xmax, ymin, ymax, dx, dyF, dyB, nx, nf, nb, ny, head, kx, ky, active, zoneId };
+  let dhCut = 0, dhGrout = 0, dhBody = 0;
+  if (spec.cutOn) {
+    const ym = -spec.cutDepth * 0.5;
+    const hw = cutHalfWidthAt(ym, spec);
+    dhCut = Math.max(0, headAt2D(cutX0 - hw - dx * 0.9, ym, s2Tmp) - headAt2D(cutX0 + hw + dx * 0.9, ym, s2Tmp));
+  }
+  if (spec.groutOn) {
+    const ym = spec.groutTop - spec.groutDepth * 0.5;
+    dhGrout = Math.max(0, headAt2D(groutX0 - spec.groutThick * 0.5 - dx * 0.9, ym, s2Tmp) - headAt2D(groutX0 + spec.groutThick * 0.5 + dx * 0.9, ym, s2Tmp));
+  }
+  {
+    const ym = Math.max(1.0, wl * 0.4);
+    const hw = coreHalf(ym, st, geo);
+    dhBody = Math.max(0, headAt2D(geo.xc0 - hw - dx * 0.8, ym, s2Tmp) - headAt2D(geo.xc0 + hw + dx * 0.8, ym, s2Tmp));
+  }
+
+  // Ekstraksi garis freatik H(x, y) = y dari solusi 2D
+  const phreatic = [];
+  const xInW = xUpAt(wl, geo);
+  phreatic.push({ x: xInW, y: wl, z: 'Hulu' });
+  const nPh = 24;
+  for (let k = 1; k <= nPh; k++) {
+    const x = xInW + (xToeD - xInW) * k / nPh;
+    const gy = groundY(x, geo);
+    if (gy <= 0.1) continue;
+    let yPh = 0, foundPh = false;
+    const step = Math.max(0.25, gy / 40);
+    let prevP = headAt2D(x, 0, s2Tmp) - 0;
+    for (let y = step; y <= gy; y += step) {
+      const psi = headAt2D(x, y, s2Tmp) - y;
+      if (psi <= 0) {
+        const frac = prevP / Math.max(1e-6, prevP - psi);
+        yPh = Math.max(0, (y - step) + frac * step);
+        foundPh = true;
+        break;
+      }
+      prevP = psi;
+    }
+    if (!foundPh && prevP > 0) yPh = gy;
+    yPh = clamp(yPh, 0, gy);
+    if (drain !== 'none' && x >= (drain === 'chimney' ? coreBaseDn + st.fF : (drain === 'blanket' ? filtBaseDn : xToeDrainStart))) {
+      yPh = Math.min(yPh, Math.max(tw, 0.15));
+    }
+    const zK = matAt(x, Math.max(0.05, yPh * 0.5), geo);
+    const zLbl = zK === 'inti' ? 'Inti' : (zK === 'fh' || zK === 'fh_u') ? 'Filter halus' : (zK === 'fk' || zK === 'fk_u') ? 'Filter kasar' : (x < geo.xc0 ? 'Shell hulu' : 'Shell hilir');
+    phreatic.push({ x, y: yPh, z: zLbl });
+  }
+  const xOutP = drain === 'chimney' ? Math.min(xToeD, coreBaseDn + st.fF + st.fC) : (drain === 'blanket' ? Math.min(xToeD, filtBaseDn + 2) : xToeD);
+  const lastPhY = drain === 'none' ? (phreatic[phreatic.length - 1] ? phreatic[phreatic.length - 1].y : tw) : Math.max(tw, 0);
+  phreatic.push({ x: xOutP, y: Math.max(0, lastPhY), z: 'Keluar' });
+
+  // Kontur equipotensial (marching squares) & garis aliran (RK2) — hanya pada mode standar
+  let equipot = [], streamlines = [];
+  if (!isLight) {
+    const nEq = 11;
+    const levels = [];
+    for (let k = 1; k < nEq; k++) levels.push(tw + dh * k / nEq);
+    equipot = _marchingSquares(head, active, xc, yc, nx, ny, levels);
+
+    // Seed garis aliran: 3 di lereng hulu (tubuh) + 6 di pondasi hulu (membelok di bawah cut-off & grouting!)
+    const seeds = [];
+    for (let k = 1; k <= 3; k++) {
+      const yy = Math.max(1.2, wl * (0.22 + 0.24 * (k - 1)));
+      seeds.push({ x: xUpAt(yy, geo) + 1.0, y: yy, type: 'body' });
+    }
+    const nSF = 6;
+    for (let k = 0; k < nSF; k++) {
+      const frac = 0.08 + 0.80 * (k / (nSF - 1));
+      seeds.push({ x: -0.06 * geo.toeX, y: -spec.depth * frac, type: 'found' });
+    }
+    const stepDs = Math.max(1.6, dx * 0.72);
+    for (const sd of seeds) {
+      const pts = [[sd.x, sd.y]];
+      let x = sd.x, y = sd.y;
+      let stuck = 0;
+      for (let it = 0; it < 260; it++) {
+        const v1 = velAt2D(x, y, s2Tmp);
+        const sp1 = Math.hypot(v1.vx, v1.vy);
+        if (sp1 < 1e-14) break;
+        const ux1 = v1.vx / sp1, uy1 = v1.vy / sp1;
+        const xm = x + ux1 * stepDs * 0.5, ym = y + uy1 * stepDs * 0.5;
+        const v2 = velAt2D(xm, ym, s2Tmp);
+        const sp2 = Math.hypot(v2.vx, v2.vy);
+        const ux = sp2 > 1e-14 ? v2.vx / sp2 : ux1;
+        const uy = sp2 > 1e-14 ? v2.vy / sp2 : uy1;
+        const xn = x + ux * stepDs;
+        const yn = y + uy * stepDs;
+        if (xn > xmax - dx * 0.6 || xn < xmin + dx * 0.2) { pts.push([clamp(xn, xmin, xmax), clamp(yn, ymin, ymax)]); break; }
+        if (yn < ymin + dyF * 0.2) break;
+        if (sd.type === 'found' && yn >= -0.05 && xn > geo.xcu * 0.5) { pts.push([xn, 0]); break; }
+        if (sd.type === 'body' && yn > 0 && (xn > xToeD || yn > groundY(xn, geo))) { pts.push([clamp(xn, 0, xToeD), Math.max(0, groundY(xn, geo))]); break; }
+        if (yn > 0 && xn < 0) { pts.push([xn, 0]); break; }
+        if (Math.hypot(xn - x, yn - y) < stepDs * 0.2) { stuck++; if (stuck > 4) break; } else stuck = 0;
+        pts.push([xn, yn]);
+        x = xn; y = yn;
+        if (sd.type === 'found' && x > xToeD + 0.08 * geo.toeX && y >= -2.5) break;
+        if (sd.type === 'body' && x > xToeD - 0.5 && y <= tw + 0.5) break;
+      }
+      if (pts.length >= 4) streamlines.push({ type: sd.type, pts });
+    }
+  }
+
+  const res = {
+    xmin, xmax, ymin, ymax, dx, dyF, dyB, nx, nf, nb, ny, xc, yc,
+    head, kx, ky, active, zoneId,
+    qBody, qFound, qTotal,
+    qBodyL: qBody * 86400, qFoundL: qFound * 86400, qTotalL: qTotal * 86400,
+    mbErr, iExit, iExitDrain, xExitCrit, uplift, uMaxDn, uMaxAfterCut, uTotal,
+    dhCut, dhGrout, dhBody, dh, wl, tw,
+    phreatic, equipot, streamlines, spec,
+    drain, xToeDrainStart, coreBaseDn, filtBaseDn
+  };
+  if (_SEEP_CACHE.size > 64) _SEEP_CACHE.clear();
+  _SEEP_CACHE.set(key, res);
+  return res;
+}
+
+function laneCreepCalc(geo, spec, dh) {
+  // Metode Lane (1935) Weighted Creep Ratio: Cw = (Σ Lv + Σ Lh / 3) / Δh
+  const LhDam = geo.toeX;
+  const LvCut = spec.cutOn ? 2 * spec.cutDepth : 0;
+  const LvGrout = spec.groutOn ? 2 * spec.groutDepth : 0;
+  const LvTotal = LvCut + LvGrout;
+  // Cw efektif (cut-off utama penuh, tirai grouting diperhitungkan 60% bila Lu ≤ 5, diskalakan)
+  const groutEff = spec.groutOn ? clamp(1.0 - (spec.groutLu - 1) / 20, 0.25, 0.90) : 0;
+  const LWeighted = LvCut + groutEff * LvGrout + LhDam / 3.0;
+  const Cw = LWeighted / Math.max(0.05, dh);
+  const CwCutOnly = (LvCut + LhDam / 3.0) / Math.max(0.05, dh);
+  // Kriteria minimum Lane: tanah lempung/batuan lapuk ≈ 2.5–3.0; lanau/pasir halus ≈ 5.0–7.0
+  const kDom = Math.max(geo.st.mats.f1.k, geo.st.mats.f2.k);
+  const crit = kDom >= 5e-5 ? 5.0 : kDom >= 1e-5 ? 3.5 : 2.5;
+  return { Cw, CwCutOnly, LvCut, LvGrout, LhDam, LWeighted, crit, ok: Cw >= crit };
+}
+
 function seepageCalc(geo) {
   const st = geo.st;
   const H = geo.H;
@@ -2594,21 +3452,64 @@ function seepageCalc(geo) {
   const bCore = st.coreTopW + st.coreSlope * H;
   const hAvg = (wl + tw) / 2;
   const seepMult = clamp(st.upSeepFactor !== undefined ? st.upSeepFactor : 1.0, 0.2, 2.0)
-    * (S.scen === 'impound' ? clamp((st.impoundStage || 65) / 100, 0.1, 1.0) : 1.0);
+    * ((st.scen === 'impound' || (st === S && typeof S !== 'undefined' && S.scen === 'impound')) ? clamp((st.impoundStage || 65) / 100, 0.1, 1.0) : 1.0);
   const kc = st.mats.inti.k * seepMult;
-  const q = kc * (dh / Math.max(1, bCore)) * hAvg;           // m2/s per meter
-  const qL = q * 86400;                                       // m3/day/m
-  const Q = qL * st.damLen;                                   // m3/day
+
+  const spec = geo.found || getFoundSpec(st);
+  const s2 = geo.seep2d || solveSeep2D(geo, { grid: 'std' });
+  const pts = (s2 && s2.phreatic && s2.phreatic.length >= 2) ? s2.phreatic : geo.phreatic;
+
   let Lflow = 0;
-  const pts = geo.phreatic;
   for (let i = 1; i < pts.length; i++) Lflow += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-  const cf = st.drain === 'none' ? 1.55 : st.drain === 'chimney' ? 1.05 : 1.15;
-  const iExit = cf * dh / Math.max(5, Lflow);
+
+  const qBodyL = s2.qBodyL;
+  const qFoundL = s2.qFoundL;
+  const qL = s2.qTotalL;
+  const q = qL / 86400;
+  const Q = qL * st.damLen;
+  const Qbody = qBodyL * st.damLen;
+  const Qfound = qFoundL * st.damLen;
+
   const iCrit = (st.Gs - 1) / (1 + st.eSoil);
+  const iExit = Math.max(0.001, s2.iExit);
   const fsPip = iCrit / Math.max(1e-9, iExit);
   const ratio = st.D15f / Math.max(1e-9, st.D85s);
   const hExit = Math.max(0, pts[pts.length - 1].y);
-  return { q, qL, Q, dh, bCore, hAvg, iExit, iCrit, fsPip, ratio, hExit, Lflow, kc };
+
+  // Perbandingan tanpa cut-off & grouting (baseline pondasi alami)
+  let noTreat = null, redTotalPct = 0, redFoundPct = 0;
+  if (spec.cutOn || spec.groutOn || spec.cgOn) {
+    const st0 = { ...st, cutType: 'none', cutDepth: 0, groutOn: false, contactGroutOn: false };
+    const s0 = solveSeep2D(geo, { st: st0, grid: 'light' });
+    const fs0 = iCrit / Math.max(1e-9, Math.max(0.001, s0.iExit));
+    noTreat = {
+      qBodyL: s0.qBodyL, qFoundL: s0.qFoundL, qTotalL: s0.qTotalL,
+      iExit: s0.iExit, fsPip: fs0, uMaxDn: s0.uMaxDn, uTotal: s0.uTotal
+    };
+    redTotalPct = clamp((1 - qL / Math.max(1e-9, s0.qTotalL)) * 100, -100, 99.9);
+    redFoundPct = clamp((1 - qFoundL / Math.max(1e-9, s0.qFoundL)) * 100, -100, 99.9);
+  }
+
+  const lane = laneCreepCalc(geo, spec, dh);
+
+  // Estimasi kuantitas pengeboran tirai grouting & grouting kontak
+  const holesPerRow = Math.ceil(st.damLen / Math.max(0.5, spec.groutSpacing)) + 1;
+  const groutHoles = spec.groutOn ? holesPerRow * spec.groutRows : 0;
+  const groutMeters = groutHoles * spec.groutDepth;
+  const cgHoles = spec.cgOn ? Math.ceil(st.damLen / 3.0) * Math.max(2, Math.ceil(spec.cgWidth / 3.5)) : 0;
+  const cgMeters = cgHoles * spec.cgDepth;
+
+  return {
+    q, qL, Q, qBodyL, qFoundL, Qbody, Qfound,
+    dh, bCore, hAvg, iExit, iCrit, fsPip, ratio, hExit, Lflow, kc,
+    uMaxDn: s2.uMaxDn, uMaxAfterCut: s2.uMaxAfterCut, uTotal: s2.uTotal,
+    dhCut: s2.dhCut, dhGrout: s2.dhGrout, dhBody: s2.dhBody,
+    mbErr: s2.mbErr, xExitCrit: s2.xExitCrit,
+    laneCw: lane.Cw, laneCrit: lane.crit, laneOk: lane.ok, lane,
+    noTreat, redTotalPct, redFoundPct,
+    groutHoles, groutMeters, cgHoles, cgMeters, groutK: spec.groutK,
+    spec, seep2d: s2
+  };
 }
 
 function freeboardCalc(geo) {
@@ -2632,6 +3533,7 @@ function statusAll(geo, res) {
     checks.push({ name: 'FK ' + a.short, val: a.F, crit: a.crit, type: 'fk' });
   }
   checks.push({ name: 'FS piping', val: seep.fsPip, crit: st_fs(geo), type: 'pip' });
+  checks.push({ name: 'Lane creep Cw', val: seep.laneCw, crit: seep.laneCrit, type: 'lane' });
   checks.push({ name: 'Freeboard', val: free.fb, crit: 1.0, type: 'fb' });
   let fails = 0, hard = 0;
   checks.forEach(c => {
@@ -2644,7 +3546,7 @@ function statusAll(geo, res) {
 }
 function st_fs(geo) { return geo.st.fsMin; }
 
-if (typeof module !== 'undefined') module.exports = { S, SCEN, ZONE_DEF, buildDam, groundY, xUpAt, matAt, zonePolys, zoneVolumes, phreaticLine, sliceModel, bishop, fellenius, janbu, swedish, searchCritical, analyzeScen, analyzeAll, seepageCalc, freeboardCalc, statusAll, clamp, fmt };
+if (typeof module !== 'undefined') module.exports = { S, SCEN, ZONE_DEF, buildDam, groundY, xUpAt, matAt, zonePolys, zoneVolumes, phreaticLine, sliceModel, bishop, fellenius, janbu, swedish, searchCritical, analyzeScen, analyzeAll, seepageCalc, freeboardCalc, statusAll, clamp, fmt, getFoundSpec, cutHalfWidthAt, syncTreatMats, solveSeep2D, headAt2D, velAt2D, laneCreepCalc };
 </script>
 <script>
 /* ============================================================
@@ -2673,6 +3575,7 @@ function applyPreset(name) {
     if (p.mats.fh && !p.mats.fh_u) Object.assign(S.mats.fh_u, p.mats.fh, { name: 'Filter halus hulu', short: 'Filter halus (U)' });
     if (p.mats.fk && !p.mats.fk_u) Object.assign(S.mats.fk_u, p.mats.fk, { name: 'Filter kasar hulu', short: 'Filter kasar (U)' });
   }
+  syncTreatMats(S);
   S.preset = name;
   syncUI();
   recalc();
@@ -2741,6 +3644,7 @@ function syncUI() {
   }
   syncLabels();
   syncGeomForm();
+  if (typeof syncFoundUI === 'function') syncFoundUI();
 }
 
 function syncLabels() {
@@ -2977,29 +3881,91 @@ function updateTables() {
   $('stabBadge').textContent = SCEN[S.scen].short.toUpperCase();
   $('stabScenLbl').textContent = SCEN[S.scen].label;
 
-  // rembesan
-  const sp = STAT.seep;
-  $('seepQ').textContent = fmt(sp.qL, 2) + ' m³/hari/m';
-  $('seepQtot').textContent = fmt0(sp.Q) + ' m³/hari';
+  // rembesan 2D FDM + pondasi + cut-off + grouting
+  const sp = STAT.seep, fsSpec = sp.spec || getFoundSpec(S);
+  $('seepQ').textContent = fmt(sp.qL, 2) + ' m³/hr/m';
+  $('seepQtot').textContent = fmt0(sp.Q) + ' m³/hr';
+  if ($('seepSplit')) $('seepSplit').textContent = `${fmt(sp.qBodyL, 2)} / ${fmt(sp.qFoundL, 2)} m³/hr/m`;
+  if ($('seepRed')) {
+    $('seepRed').textContent = sp.noTreat ? `−${fmt(sp.redFoundPct, 1)}%` : '—';
+    $('seepRed').style.color = sp.noTreat && sp.redFoundPct >= 40 ? '#6ee7b7' : '#fcd34d';
+  }
   $('seepI').textContent = fmt(sp.iExit, 3);
   $('seepFS').textContent = fmt(sp.fsPip, 2);
   $('seepFS').style.color = sp.fsPip >= S.fsMin ? '#6ee7b7' : '#fda4af';
+  if ($('seepLane')) {
+    $('seepLane').textContent = `${fmt(sp.laneCw, 2)} (≥${fmt(sp.laneCrit, 1)})`;
+    $('seepLane').style.color = sp.laneOk ? '#6ee7b7' : '#fda4af';
+  }
+  if ($('seepUpl')) $('seepUpl').textContent = fmt(sp.uMaxDn, 1) + ' kPa';
   $('seepFilter').textContent = fmt(sp.ratio, 1);
   $('seepFilter').style.color = (sp.ratio >= 4 && sp.ratio <= 5) ? '#6ee7b7' : '#fcd34d';
   $('seepHexit').textContent = fmt(sp.hExit, 2) + ' m';
   $('seepBadge').textContent = (S.drain === 'toe' ? 'TOE DRAIN' : S.drain === 'blanket' ? 'BLANKET' : S.drain === 'chimney' ? 'CHIMNEY FILTER' : 'TANPA DRAIN');
+  if ($('seepMbBadge')) {
+    $('seepMbBadge').textContent = `FDM MB ${fmt(sp.mbErr || 0, 2)}%`;
+    $('seepMbBadge').className = 'badge ' + ((sp.mbErr || 0) < 2 ? 'b-em' : 'b-am');
+  }
+  if ($('flTreatBadge')) {
+    const parts = [];
+    if (fsSpec.cutOn) parts.push(`${fsSpec.cutType === 'wall' ? 'WALL' : 'TRENCH'} ${fmt(fsSpec.cutDepth, 0)}m`);
+    if (fsSpec.groutOn) parts.push(`GROUT ${fmt(fsSpec.groutDepth, 0)}m (${fmt(fsSpec.groutLu, 0)}Lu)`);
+    $('flTreatBadge').textContent = parts.length ? parts.join(' + ') : 'TANPA TREATMENT';
+    $('flTreatBadge').className = 'badge ' + (parts.length ? 'b-em' : 'b-rs');
+  }
+  if ($('cutKeyBadge')) {
+    if (!fsSpec.cutOn) { $('cutKeyBadge').textContent = 'TANPA CUT-OFF'; $('cutKeyBadge').className = 'badge b-rs'; }
+    else if (fsSpec.keyedF3) { $('cutKeyBadge').textContent = `MENGUNCI DI ${fsSpec.cutBottomLayer}`; $('cutKeyBadge').className = 'badge b-em'; }
+    else { $('cutKeyBadge').textContent = `BERHENTI DI ${fsSpec.cutBottomLayer}`; $('cutKeyBadge').className = 'badge b-am'; }
+  }
+  if ($('seepCompare')) {
+    if (sp.noTreat) {
+      const nt = sp.noTreat;
+      const dQ = ((sp.qL / Math.max(1e-9, nt.qTotalL) - 1) * 100);
+      const dI = ((sp.iExit / Math.max(1e-9, nt.iExit) - 1) * 100);
+      const dU = ((sp.uMaxDn / Math.max(1e-9, nt.uMaxDn) - 1) * 100);
+      $('seepCompare').innerHTML = `
+        <div class="cmpRow mono" style="color:#94a3b8;font-weight:800"><span>Parameter</span><span>Tanpa</span><span>Dengan</span><span>Ubah</span></div>
+        <div class="cmpRow mono"><span>q total</span><span style="color:#fda4af">${fmt(nt.qTotalL, 2)}</span><span style="color:#6ee7b7">${fmt(sp.qL, 2)}</span><span style="color:#6ee7b7">${fmt(dQ, 0)}%</span></div>
+        <div class="cmpRow mono"><span>q pondasi</span><span style="color:#fda4af">${fmt(nt.qFoundL, 2)}</span><span style="color:#6ee7b7">${fmt(sp.qFoundL, 2)}</span><span style="color:#6ee7b7">−${fmt(sp.redFoundPct, 0)}%</span></div>
+        <div class="cmpRow mono"><span>i keluar</span><span style="color:#fda4af">${fmt(nt.iExit, 3)}</span><span style="color:${sp.fsPip >= S.fsMin ? '#6ee7b7' : '#fcd34d'}">${fmt(sp.iExit, 3)}</span><span style="color:${dI <= 0 ? '#6ee7b7' : '#fda4af'}">${dI > 0 ? '+' : ''}${fmt(dI, 0)}%</span></div>
+        <div class="cmpRow mono"><span>FS piping</span><span style="color:${nt.fsPip >= S.fsMin ? '#6ee7b7' : '#fda4af'}">${fmt(nt.fsPip, 2)}</span><span style="color:${sp.fsPip >= S.fsMin ? '#6ee7b7' : '#fda4af'}">${fmt(sp.fsPip, 2)}</span><span style="color:${sp.fsPip >= nt.fsPip ? '#6ee7b7' : '#fda4af'}">${sp.fsPip >= nt.fsPip ? '+' : ''}${fmt(sp.fsPip - nt.fsPip, 2)}</span></div>
+        <div class="cmpRow mono"><span>Uplift maks</span><span style="color:#fda4af">${fmt(nt.uMaxDn, 1)}</span><span style="color:#f472b6">${fmt(sp.uMaxDn, 1)}</span><span style="color:${dU <= 0 ? '#6ee7b7' : '#fda4af'}">${dU > 0 ? '+' : ''}${fmt(dU, 0)}%</span></div>`;
+    } else {
+      $('seepCompare').innerHTML = `<div class="hint" style="color:#fcd34d">Aktifkan cut-off trench/wall atau tirai grouting untuk melihat reduksi rembesan &amp; uplift dibanding pondasi alami.</div>`;
+    }
+  }
+  if ($('groutQtyBox')) {
+    $('groutQtyBox').innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center">
+      <div><div class="hint" style="font-size:calc(7.6px*var(--ts))">Δh INTI / CUT / GROUT</div><div class="mono" style="font-size:calc(9px*var(--ts));font-weight:800;color:#fcd34d">${fmt(sp.dhBody, 1)} / ${fmt(sp.dhCut, 1)} / ${fmt(sp.dhGrout, 1)} m</div></div>
+      <div><div class="hint" style="font-size:calc(7.6px*var(--ts))">TIRAI GROUTING</div><div class="mono" style="font-size:calc(9px*var(--ts));font-weight:800;color:#67e8f9">${sp.groutHoles ? fmt0(sp.groutHoles) + ' lbg · ' + fmt0(sp.groutMeters) + ' m' : 'non-aktif'}</div></div>
+      <div><div class="hint" style="font-size:calc(7.6px*var(--ts))">GROUT KONTAK</div><div class="mono" style="font-size:calc(9px*var(--ts));font-weight:800;color:#6ee7b7">${sp.cgHoles ? fmt0(sp.cgHoles) + ' lbg · ' + fmt0(sp.cgMeters) + ' m' : 'non-aktif'}</div></div>
+    </div>`;
+  }
 
   const ev = [];
   const add = (ok, txt) => ev.push(`<div style="display:flex;gap:6px;align-items:flex-start;padding:4px 6px;border-radius:6px;background:${ok ? 'rgba(6,78,59,.35)' : 'rgba(76,5,25,.35)'};border:1px solid ${ok ? 'rgba(16,185,129,.35)' : 'rgba(244,63,94,.35)'}"><i class="fa-solid ${ok ? 'fa-check' : 'fa-xmark'}" style="color:${ok ? '#34d399' : '#fb7185'};font-size:9px;margin-top:3px"></i><span class="hint" style="line-height:1.4">${txt}</span></div>`);
-  add(sp.fsPip >= S.fsMin, `FS piping ${fmt(sp.fsPip, 2)} ≥ ${fmt(S.fsMin, 1)} (i keluar ${fmt(sp.iExit, 3)}, i kritis ${fmt(sp.iCrit, 2)})`);
+  add(sp.fsPip >= S.fsMin, `FS piping ${fmt(sp.fsPip, 2)} ${sp.fsPip >= S.fsMin ? '≥' : '<'} ${fmt(S.fsMin, 1)} (i keluar ${fmt(sp.iExit, 3)}, i kritis ${fmt(sp.iCrit, 2)})`);
+  add(sp.laneOk, `Lane weighted creep Cw = ${fmt(sp.laneCw, 2)} ${sp.laneOk ? '≥' : '<'} ${fmt(sp.laneCrit, 1)} (Lv ${fmt(sp.lane.LvCut + sp.lane.LvGrout, 1)} m)`);
+  add(fsSpec.keyedF3, fsSpec.cutOn ? `Cut-off ${fsSpec.cutType === 'wall' ? 'wall' : 'trench'} sedalam ${fmt(fsSpec.cutDepth, 1)} m (${fsSpec.keyedF3 ? 'mengunci di F3 andesit' : 'belum menembus ' + fsSpec.cutBottomLayer})` : 'Cut-off pondasi belum diaktifkan');
+  add(!fsSpec.groutOn || fsSpec.groutLu <= 5, fsSpec.groutOn ? `Tirai grouting ${fmt(fsSpec.groutLu, 1)} Lu (k = ${fsSpec.groutK.toExponential(1)} m/s · target ≤ 5 Lu)` : 'Tirai grouting tidak aktif');
   add(sp.ratio >= 4 && sp.ratio <= 5, `Rasio filter D15f/D85s = ${fmt(sp.ratio, 1)} (kriteria 4–5)`);
-  add(sp.hExit <= 0.5, `Tinggi keluar freatik ${fmt(sp.hExit, 2)} m (drain bekerja baik)`);
-  add(sp.qL < 5, `Rembesan ${fmt(sp.qL, 2)} m³/hari/m masih wajar untuk inti lempung`);
+  add(sp.hExit <= Math.max(0.8, (S.ELtw - S.ELf) + 0.5), `Tinggi keluar freatik ${fmt(sp.hExit, 2)} m`);
+  add(sp.qL < 5, `Debit total ${fmt(sp.qL, 2)} m³/hr/m (tubuh ${fmt(sp.qBodyL, 2)} + pondasi ${fmt(sp.qFoundL, 2)})`);
   $('seepEval').innerHTML = ev.join('');
 
   // freatik
   $('tblPhreatic').querySelector('tbody').innerHTML = GEO.phreatic.filter((p, i) => i % 2 === 0 || i === GEO.phreatic.length - 1).map((p, i) =>
     `<tr><td>${i + 1}</td><td>${p.z}</td><td>${fmt(p.x, 1)}</td><td>${fmt(p.y + S.ELf, 2)}</td><td>${fmt(Math.max(0, p.y) * GW, 0)}</td></tr>`).join('');
+  // uplift dasar pondasi
+  if ($('tblUplift') && sp.seep2d && sp.seep2d.uplift) {
+    const up = sp.seep2d.uplift;
+    const step = Math.max(1, Math.floor(up.length / 18));
+    $('tblUplift').querySelector('tbody').innerHTML = up.filter((_, i) => i % step === 0 || i === up.length - 1).map((p, i) => {
+      const pos = p.x < 0 ? 'Waduk hulu' : p.x > GEO.toeX ? 'Sungai hilir' : (Math.abs(p.x - GEO.xc0) <= coreHalf(0, S, GEO) ? 'Bawah inti' : (p.x < GEO.xc0 ? 'Bawah shell U' : 'Bawah shell D'));
+      return `<tr><td>${i + 1}</td><td>${fmt(p.x, 1)}</td><td>${pos}</td><td>${fmt(p.h + S.ELf, 2)}</td><td style="color:#f472b6;font-weight:700">${fmt(p.u, 1)}</td></tr>`;
+    }).join('');
+  }
 }
 
 function zoneEdit(k, key, v) {
@@ -3098,55 +4064,178 @@ function drawQuakeChart() {
 
 function drawSeepChart() {
   const el = $('chSeep'); if (!el) return;
-  const W = 520, H = 220, x0 = 38, x1 = 508, y0 = H - 28, y1 = 16, mid = (x0 + x1) / 2;
-  const qs = [], fs = [];
-  for (let i = 0; i <= 6; i++) {
-    const lg = -9 + i * (7 / 6);
-    const st2 = JSON.parse(JSON.stringify(S)); st2.mats.inti.k = Math.pow(10, lg);
-    const g2 = buildDam(st2); const sp = seepageCalc(g2);
-    qs.push({ lg, q: sp.qL });
+  const W = 520, H = 220, x0 = 40, x1 = 492, y0 = H - 30, y1 = 18, mid = (x0 + x1) / 2;
+  const spec = getFoundSpec(S);
+  const maxCut = Math.min(spec.depth - 2, Math.max(18, spec.f1T + spec.f2T + 10));
+  const qsTot = [], qsFnd = [], fsArr = [];
+  const nPts = 6;
+  for (let i = 0; i <= nPts; i++) {
+    const dc = maxCut * i / nPts;
+    const st2 = JSON.parse(JSON.stringify(S));
+    st2.cutType = dc < 0.3 ? 'none' : (S.cutType === 'wall' ? 'wall' : 'trench');
+    st2.cutDepth = dc;
+    const g2 = { ...GEO, st: st2, found: getFoundSpec(st2) };
+    const s2 = solveSeep2D(g2, { st: st2, grid: 'light' });
+    qsTot.push({ dc, q: s2.qTotalL });
+    qsFnd.push({ dc, q: s2.qFoundL });
   }
-  for (let i = 0; i <= 6; i++) {
-    const lv = S.ELf + 3 + (S.ELc - S.ELf - 4) * i / 6;
+  const iCrit = (S.Gs - 1) / (1 + S.eSoil);
+  for (let i = 0; i <= nPts; i++) {
+    const lv = S.ELf + 3 + (S.ELc - S.ELf - 4) * i / nPts;
     const st2 = JSON.parse(JSON.stringify(S)); st2.ELnwl = lv;
-    const g2 = buildDam(st2); const sp = seepageCalc(g2);
-    fs.push({ lv, f: sp.fsPip });
+    const g2 = { ...GEO, st: st2, found: getFoundSpec(st2) };
+    const s2 = solveSeep2D(g2, { st: st2, grid: 'light' });
+    fsArr.push({ lv, f: Math.min(20, iCrit / Math.max(1e-4, s2.iExit)) });
   }
-  const qmax = Math.max(0.08, ...qs.map(d => d.q)) * 1.25;
-  const fmax = Math.max(6, ...fs.map(d => d.f)) * 1.12;
+  const qmax = Math.max(0.5, ...qsTot.map(d => d.q)) * 1.18;
+  const fmax = Math.max(6, ...fsArr.map(d => d.f)) * 1.12;
   let g = '';
-  // grid horizontal
   for (let i = 0; i <= 4; i++) {
     const y = y1 + (y0 - y1) * i / 4;
-    g += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,.15)"/>`;
-    g += `<text x="${x0 - 4}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#67e8f9" font-size="8" font-family="JetBrains Mono,monospace">${(qmax * (1 - i / 4)).toFixed(2)}</text>`;
+    g += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,.14)"/>`;
+    g += `<text x="${x0 - 4}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#67e8f9" font-size="8" font-family="JetBrains Mono,monospace">${(qmax * (1 - i / 4)).toFixed(1)}</text>`;
     g += `<text x="${x1 + 4}" y="${(y + 3).toFixed(1)}" text-anchor="start" fill="#6ee7b7" font-size="8" font-family="JetBrains Mono,monospace">${(fmax * (1 - i / 4)).toFixed(1)}</text>`;
   }
   g += `<line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" stroke="rgba(148,163,184,.45)"/>`;
   g += `<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y0}" stroke="rgba(148,163,184,.45)"/>`;
   g += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="rgba(148,163,184,.45)"/>`;
-  g += `<line x1="${mid}" y1="${y1}" x2="${mid}" y2="${y0}" stroke="rgba(148,163,184,.22)" stroke-dasharray="2 3"/>`;
-  // kurva q (kiri)
-  const qp = qs.map((d, i) => [x0 + (mid - x0 - 8) * i / 6, y0 - (d.q / qmax) * (y0 - y1)]);
-  g += `<polyline points="${qp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="#22d3ee" stroke-width="2.2"/>`;
-  qp.forEach(p => g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="#67e8f9"/>`);
-  // kurva FS (kanan)
-  const fp = fs.map((d, i) => [mid + 8 + (x1 - mid - 12) * i / 6, y0 - (d.f / fmax) * (y0 - y1)]);
+  g += `<line x1="${mid}" y1="${y1}" x2="${mid}" y2="${y0}" stroke="rgba(148,163,184,.25)" stroke-dasharray="2 3"/>`;
+  // garis batas F2/F3 pada kurva kiri
+  const f2x = x0 + (mid - x0 - 10) * clamp((spec.f1T + spec.f2T) / maxCut, 0, 1);
+  g += `<line x1="${f2x.toFixed(1)}" y1="${y1}" x2="${f2x.toFixed(1)}" y2="${y0}" stroke="#fbbf24" stroke-dasharray="3 3" opacity=".55"/>`;
+  g += `<text x="${(f2x + 2).toFixed(1)}" y="${(y0 - 4).toFixed(1)}" fill="#fcd34d" font-size="7" font-family="JetBrains Mono,monospace">F3</text>`;
+  // kurva q total & q pondasi (kiri)
+  const qtPts = qsTot.map((d, i) => [x0 + (mid - x0 - 10) * i / nPts, y0 - (d.q / qmax) * (y0 - y1)]);
+  const qfPts = qsFnd.map((d, i) => [x0 + (mid - x0 - 10) * i / nPts, y0 - (d.q / qmax) * (y0 - y1)]);
+  g += `<polyline points="${qtPts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="#22d3ee" stroke-width="2.2"/>`;
+  g += `<polyline points="${qfPts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  qtPts.forEach(p => g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="#67e8f9"/>`);
+  // titik desain aktif
+  if (spec.cutOn) {
+    const cxD = x0 + (mid - x0 - 10) * clamp(spec.cutDepth / maxCut, 0, 1);
+    const cyD = y0 - (STAT.seep.qL / qmax) * (y0 - y1);
+    g += `<circle cx="${cxD.toFixed(1)}" cy="${cyD.toFixed(1)}" r="4" fill="#fbbf24" stroke="#020617" stroke-width="1"/>`;
+  }
+  // kurva FS piping (kanan)
+  const fp = fsArr.map((d, i) => [mid + 10 + (x1 - mid - 14) * i / nPts, y0 - (d.f / fmax) * (y0 - y1)]);
   g += `<polyline points="${fp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="#34d399" stroke-width="2.2"/>`;
-  fp.forEach(p => g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="#6ee7b7"/>`);
-  // batas FS 4
+  fp.forEach(p => g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="#6ee7b7"/>`);
   const yb = y0 - (S.fsMin / fmax) * (y0 - y1);
   g += `<line x1="${mid}" y1="${yb.toFixed(1)}" x2="${x1}" y2="${yb.toFixed(1)}" stroke="#fbbf24" stroke-dasharray="3 3" opacity=".8"/>`;
   g += `<text x="${x1 - 2}" y="${(yb - 3).toFixed(1)}" text-anchor="end" fill="#fcd34d" font-size="8" font-family="JetBrains Mono,monospace">FS ${fmt(S.fsMin, 0)}</text>`;
-  g += `<text x="${x0 + 2}" y="${y1 + 9}" fill="#67e8f9" font-size="8" font-family="JetBrains Mono,monospace">q m³/hari/m vs log k</text>`;
-  g += `<text x="${mid + 6}" y="${y1 + 9}" fill="#6ee7b7" font-size="8" font-family="JetBrains Mono,monospace">FS piping vs elevasi hulu</text>`;
-  g += `<text x="${mid - 6}" y="${y0 + 18}" text-anchor="end" fill="#7c8ea6" font-size="8" font-family="JetBrains Mono,monospace">-9</text>`;
-  g += `<text x="${x0 + 2}" y="${y0 + 18}" fill="#7c8ea6" font-size="8" font-family="JetBrains Mono,monospace">k 10⁻⁹</text>`;
-  g += `<text x="${x1 - 2}" y="${y0 + 18}" text-anchor="end" fill="#7c8ea6" font-size="8" font-family="JetBrains Mono,monospace">EL ${fmt(S.ELc, 0)}</text>`;
+  g += `<text x="${x0 + 2}" y="${y1 + 9}" fill="#67e8f9" font-size="8" font-family="JetBrains Mono,monospace">q total &amp; pondasi vs D_cut</text>`;
+  g += `<text x="${mid + 8}" y="${y1 + 9}" fill="#6ee7b7" font-size="8" font-family="JetBrains Mono,monospace">FS piping vs EL hulu</text>`;
+  g += `<text x="${x0 + 2}" y="${y0 + 18}" fill="#7c8ea6" font-size="8" font-family="JetBrains Mono,monospace">0 m</text>`;
+  g += `<text x="${mid - 8}" y="${y0 + 18}" text-anchor="end" fill="#7c8ea6" font-size="8" font-family="JetBrains Mono,monospace">${fmt(maxCut, 0)} m</text>`;
+  g += `<text x="${mid + 10}" y="${y0 + 18}" fill="#7c8ea6" font-size="8" font-family="JetBrains Mono,monospace">EL ${fmt(S.ELf + 3, 0)}</text>`;
+  g += `<text x="${x1 - 2}" y="${y0 + 18}" text-anchor="end" fill="#7c8ea6" font-size="8" font-family="JetBrains Mono,monospace">EL ${fmt(S.ELc - 1, 0)}</text>`;
   el.innerHTML = g;
 }
 
 /* ------------------------------ TAB ------------------------------ */
+/* ---------------------- KONTROL PONDASI, CUT-OFF & GROUTING ---------------------- */
+function syncFoundUI() {
+  const set = (id, v) => { const e = $(id); if (e && document.activeElement !== e) e.value = v; };
+  const chk = (id, v) => { const e = $(id); if (e) e.checked = !!v; };
+  const lbl = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+  const spec = getFoundSpec(S);
+  set('fF1T', S.f1Thick); set('fF2T', S.f2Thick); set('fDepth', S.foundDepth); set('fAniso', S.foundAniso);
+  set('fKf1', S.mats.f1.k); set('fKf2', S.mats.f2.k); set('fKf3', S.mats.f3.k);
+  set('fCutType', S.cutType); set('fCutD', S.cutDepth); set('fCutW', S.cutWidth);
+  set('fCutS', S.cutType === 'wall' ? 0 : S.cutSlope); set('fCutOff', S.cutOffset);
+  set('fCutKLog', Math.log10(Math.max(1e-11, S.cutK)));
+  if ($('fCutS')) $('fCutS').disabled = (S.cutType === 'wall' || S.cutType === 'none');
+  chk('fGroutOn', S.groutOn); set('fGroutRef', S.groutRef); set('fGroutD', S.groutDepth);
+  set('fGroutT', S.groutThick); set('fGroutLu', S.groutLu); set('fGroutRows', S.groutRows); set('fGroutSp', S.groutSpacing);
+  chk('fCgOn', S.contactGroutOn); set('fCgD', S.contactDepth); set('fCgW', S.contactWidth); set('fCgLu', S.contactLu);
+  chk('chkEq', S.showEquipot !== false); chk('chkStr', S.showStream !== false); chk('chkUpl', S.showUplift !== false);
+  lbl('lblFoundTot', 'D = ' + fmt(spec.depth, 0) + ' m');
+  lbl('lblCutEl', spec.cutOn ? 'EL ' + fmt(S.ELf - spec.cutDepth, 1) + ' m' : 'Non-aktif');
+  lbl('lblCutK', S.cutK.toExponential(1).replace('.', ',') + ' m/s');
+  lbl('lblGroutK', 'k = ' + spec.groutK.toExponential(1).replace('.', ',') + ' m/s');
+  if ($('foundElevInfo')) {
+    $('foundElevInfo').textContent = `EL dasar F1: ${fmt(S.ELf - spec.f1T, 1)} m · EL dasar F2: ${fmt(S.ELf - spec.f1T - spec.f2T, 1)} m · EL batas model: ${fmt(S.ELf - spec.depth, 1)} m.`;
+  }
+}
+function setFoundParam(key, val) {
+  const v = N(val); if (!isFinite(v)) return;
+  S[key] = v;
+  if (key === 'f1Thick') S.f1Thick = clamp(v, 1, 20);
+  if (key === 'f2Thick') S.f2Thick = clamp(v, 1, 30);
+  if (key === 'foundDepth') S.foundDepth = clamp(v, S.f1Thick + S.f2Thick + 4, 60);
+  if (key === 'foundAniso') S.foundAniso = clamp(v, 0.5, 10);
+  if (key === 'cutDepth') S.cutDepth = clamp(v, 0, Math.max(1, S.foundDepth - 1));
+  if (key === 'cutWidth') S.cutWidth = clamp(v, 0.3, 28);
+  if (key === 'cutSlope') S.cutSlope = clamp(v, 0, 2);
+  if (key === 'cutOffset') S.cutOffset = clamp(v, -40, 40);
+  if (key === 'groutDepth') S.groutDepth = clamp(v, 0.5, 45);
+  if (key === 'groutThick') S.groutThick = clamp(v, 0.5, 15);
+  if (key === 'groutLu') S.groutLu = clamp(v, 0.1, 30);
+  if (key === 'groutRows') S.groutRows = clamp(Math.round(v), 1, 5);
+  if (key === 'groutSpacing') S.groutSpacing = clamp(v, 0.5, 6);
+  if (key === 'contactDepth') S.contactDepth = clamp(v, 0.5, 20);
+  if (key === 'contactWidth') S.contactWidth = clamp(v, 4, 60);
+  if (key === 'contactLu') S.contactLu = clamp(v, 0.5, 30);
+  syncTreatMats(S);
+  syncFoundUI();
+  schedule(120);
+}
+function setFoundMatK(kKey, val) {
+  const v = N(val); if (!isFinite(v) || v <= 0) return;
+  if (S.mats[kKey]) S.mats[kKey].k = clamp(v, 1e-10, 1e-1);
+  schedule(120);
+}
+function setFoundBool(key, checked) { S[key] = !!checked; syncFoundUI(); schedule(80); }
+function setFoundStr(key, val) { S[key] = val; syncFoundUI(); schedule(80); }
+function setCutType(val) {
+  S.cutType = val;
+  if (val === 'wall') { S.cutWidth = 1.0; S.cutSlope = 0.0; S.cutK = 1.0e-8; if (S.cutDepth < 2) S.cutDepth = S.f1Thick + S.f2Thick + 2; }
+  else if (val === 'trench') { S.cutWidth = 6.0; S.cutSlope = 0.75; S.cutK = 1.0e-7; if (S.cutDepth < 2) S.cutDepth = S.f1Thick + S.f2Thick + 1; }
+  syncTreatMats(S);
+  syncFoundUI();
+  schedule(60);
+}
+function setCutKLog(val) {
+  S.cutK = Math.pow(10, N(val));
+  syncTreatMats(S);
+  const e = $('lblCutK'); if (e) e.textContent = S.cutK.toExponential(1).replace('.', ',') + ' m/s';
+  schedule(100);
+}
+function setCutMatPreset(kind) {
+  if (kind === 'clay') S.cutK = 1.0e-7;
+  else if (kind === 'slurry') S.cutK = 1.0e-8;
+  else if (kind === 'concrete') S.cutK = 1.0e-9;
+  syncTreatMats(S); syncFoundUI(); schedule(60);
+}
+function applyFoundPreset(kind) {
+  const dKey = Math.min(S.foundDepth - 3, S.f1Thick + S.f2Thick + 1.5);
+  if (kind === 'none') {
+    S.cutType = 'none'; S.cutDepth = 0; S.groutOn = false; S.contactGroutOn = false;
+  } else if (kind === 'trench') {
+    S.cutType = 'trench'; S.cutDepth = dKey; S.cutWidth = 6.0; S.cutSlope = 0.75; S.cutK = 1.0e-7;
+    S.groutOn = false; S.contactGroutOn = true; S.contactDepth = 5; S.contactWidth = 16; S.contactLu = 5;
+  } else if (kind === 'trench_grout') {
+    S.cutType = 'trench'; S.cutDepth = dKey; S.cutWidth = 6.0; S.cutSlope = 0.75; S.cutK = 1.0e-7;
+    S.groutOn = true; S.groutRef = 'cutoff'; S.groutDepth = 12; S.groutThick = 3.0; S.groutRows = 2; S.groutSpacing = 2.0; S.groutLu = 3.0;
+    S.contactGroutOn = true; S.contactDepth = 5; S.contactWidth = 16; S.contactLu = 5;
+  } else if (kind === 'wall_grout') {
+    S.cutType = 'wall'; S.cutDepth = dKey; S.cutWidth = 0.8; S.cutSlope = 0.0; S.cutK = 1.0e-8;
+    S.groutOn = true; S.groutRef = 'cutoff'; S.groutDepth = 14; S.groutThick = 2.5; S.groutRows = 2; S.groutSpacing = 1.5; S.groutLu = 2.0;
+    S.contactGroutOn = true; S.contactDepth = 5; S.contactWidth = 16; S.contactLu = 4;
+  }
+  syncTreatMats(S); syncFoundUI(); recalc();
+}
+function setSeepVis(key, checked) { S[key] = !!checked; paintSeep(); }
+function seepTblSwitch(which) {
+  const phW = $('tblPhWrap'), upW = $('tblUpWrap'), bP = $('tabPhBtn'), bU = $('tabUpBtn');
+  if (!phW || !upW) return;
+  const showPh = which === 'ph';
+  phW.style.display = showPh ? '' : 'none';
+  upW.style.display = showPh ? 'none' : '';
+  if (bP) bP.classList.toggle('on', showPh);
+  if (bU) bU.classList.toggle('on', !showPh);
+}
+
 function goTab(name) {
   document.querySelectorAll('.sec').forEach(s => s.classList.toggle('on', s.id === 'sec-' + name));
   document.querySelectorAll('.nb').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
@@ -3211,8 +4300,8 @@ function fitCanvas(cv, geo, factor) {
   const W = 1200;
   const cssW = (cv.parentElement && cv.parentElement.clientWidth) || 800;
   const mobile = cssW < 560;
-  const aspect = mobile ? 0.64 : 0.36;
-  const Hc = Math.round(clamp(W * aspect, 380, 780));
+  const aspect = mobile ? 0.68 : 0.44;
+  const Hc = Math.round(clamp(W * aspect, 440, 820));
   cv.width = W; cv.height = Hc;
   cv.style.aspectRatio = W + ' / ' + Hc;
   return { W, Hc };
@@ -3221,8 +4310,9 @@ function fitCanvas(cv, geo, factor) {
 function frameOf(cv, geo, zoom, panx, pany) {
   const W = cv.width, Hc = cv.height;
   const pad = { l: 46, r: 16, t: 12, b: 30 };
-  const xmin = -0.16 * geo.toeX, xmax = 1.14 * geo.toeX;
-  const ymin = -0.20 * geo.H, ymax = 1.24 * geo.H;
+  const specF = geo.found || getFoundSpec(geo.st);
+  const xmin = -0.20 * geo.toeX, xmax = 1.16 * geo.toeX;
+  const ymin = -Math.max(0.28 * geo.H, specF.depth + 2.5), ymax = 1.24 * geo.H;
   const sx0 = (W - pad.l - pad.r) / (xmax - xmin);
   const syNat = (Hc - pad.t - pad.b) / (ymax - ymin);
   const mobile = W < 700;
@@ -3239,10 +4329,32 @@ function frameOf(cv, geo, zoom, panx, pany) {
 /* pola material */
 const PATC = {};
 function pat(ctx, key) {
-  if (PATC[key]) return PATC[key];
-  const m = S.mats[key] || ZONE_DEF[key];
-  const c = document.createElement('canvas'); c.width = 10; c.height = 10;
+  const cacheKey = key === 'cut' ? ('cut_' + S.cutType) : key;
+  if (PATC[cacheKey]) return PATC[cacheKey];
+  const m = S.mats[key] || ZONE_DEF[key] || ZONE_DEF.f1;
+  const c = document.createElement('canvas'); c.width = 12; c.height = 12;
   const x = c.getContext('2d');
+  if (key === 'cut') {
+    if (S.cutType === 'wall') {
+      x.fillStyle = '#475569'; x.fillRect(0, 0, 12, 12);
+      x.strokeStyle = 'rgba(226,232,240,.35)'; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(0, 12); x.lineTo(12, 0); x.moveTo(-6, 6); x.lineTo(6, -6); x.moveTo(6, 18); x.lineTo(18, 6); x.stroke();
+      x.fillStyle = 'rgba(251,191,36,.35)'; x.fillRect(5, 5, 2, 2);
+    } else {
+      x.fillStyle = '#78350f'; x.fillRect(0, 0, 12, 12);
+      x.strokeStyle = 'rgba(251,191,36,.28)'; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(0, 3); x.lineTo(12, 3); x.moveTo(0, 9); x.lineTo(12, 9); x.stroke();
+    }
+    PATC[cacheKey] = ctx.createPattern(c, 'repeat');
+    return PATC[cacheKey];
+  }
+  if (key === 'grout') {
+    x.fillStyle = '#155e75'; x.fillRect(0, 0, 12, 12);
+    x.strokeStyle = 'rgba(103,232,249,.45)'; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(0, 6); x.lineTo(6, 0); x.lineTo(12, 6); x.lineTo(6, 12); x.closePath(); x.stroke();
+    PATC[cacheKey] = ctx.createPattern(c, 'repeat');
+    return PATC[cacheKey];
+  }
   x.fillStyle = m.color; x.fillRect(0, 0, 10, 10);
   x.strokeStyle = 'rgba(0,0,0,.28)'; x.fillStyle = 'rgba(0,0,0,.30)';
   if (m.pat === 'clay') { x.strokeStyle = 'rgba(255,255,255,.16)'; x.beginPath(); x.moveTo(0, 3); x.lineTo(10, 3); x.stroke(); }
@@ -3278,22 +4390,119 @@ function drawGrid(ctx, f, geo) {
 }
 
 function drawFoundation(ctx, f, geo) {
-  const bands = [[-4, 0, 'f1'], [-10, -4, 'f2'], [f.ymin, -10, 'f3']];
+  const spec = geo.found || getFoundSpec(geo.st);
+  const f1B = -spec.f1T, f2B = -(spec.f1T + spec.f2T), fBot = Math.min(f.ymin, -spec.depth);
+  const bands = [[f1B, 0, 'f1'], [f2B, f1B, 'f2'], [fBot, f2B, 'f3']];
   ctx.save();
+  // Lapisan pondasi F1, F2, F3
   bands.forEach(([a, b, k]) => {
     const Y0 = f.Y(b), Y1 = f.Y(Math.max(a, f.ymin));
+    if (Y1 <= Y0) return;
     ctx.fillStyle = pat(ctx, k);
-    ctx.globalAlpha = .85;
+    ctx.globalAlpha = 0.88;
     ctx.fillRect(f.X(f.xmin), Y0, f.X(f.xmax) - f.X(f.xmin), Y1 - Y0);
     ctx.globalAlpha = 1;
   });
-  ctx.strokeStyle = 'rgba(15,23,42,.55)'; ctx.lineWidth = 1;
-  [0, -4, -10].forEach(y => { const Y = f.Y(y); ctx.beginPath(); ctx.moveTo(f.X(f.xmin), Y); ctx.lineTo(f.X(f.xmax), Y); ctx.stroke(); });
-  ctx.fillStyle = 'rgba(203,213,225,.55)'; ctx.font = '8px JetBrains Mono,monospace'; ctx.textAlign = 'left';
+  // Garis batas lapisan + batas bawah domain model
+  ctx.strokeStyle = 'rgba(15,23,42,.75)'; ctx.lineWidth = 1;
+  [0, f1B, f2B].forEach(y => {
+    if (y < f.ymin) return;
+    const Y = f.Y(y);
+    ctx.beginPath(); ctx.moveTo(f.X(f.xmin), Y); ctx.lineTo(f.X(f.xmax), Y); ctx.stroke();
+  });
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(148,163,184,.45)';
+  ctx.beginPath(); ctx.moveTo(f.X(f.xmin), f.Y(-spec.depth)); ctx.lineTo(f.X(f.xmax), f.Y(-spec.depth)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Grouting kontak / konsolidasi di bawah inti
+  if (spec.cgOn) {
+    const xL = f.X(geo.xc0 - spec.cgHalfW), xR = f.X(geo.xc0 + spec.cgHalfW);
+    const yT = f.Y(0), yB = f.Y(spec.cgBot);
+    ctx.fillStyle = 'rgba(16,185,129,.22)';
+    ctx.fillRect(xL, yT, xR - xL, yB - yT);
+    ctx.strokeStyle = 'rgba(52,211,153,.65)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.strokeRect(xL, yT, xR - xL, yB - yT);
+    ctx.setLineDash([]);
+    // Pola titik injeksi konsolidasi
+    ctx.fillStyle = 'rgba(110,231,183,.55)';
+    const nCol = Math.max(3, Math.round(spec.cgWidth / 3.2));
+    for (let i = 0; i <= nCol; i++) {
+      const gx = xL + (xR - xL) * i / nCol;
+      ctx.beginPath(); ctx.moveTo(gx, yT + 1); ctx.lineTo(gx, yB - 1);
+      ctx.strokeStyle = 'rgba(52,211,153,.28)'; ctx.lineWidth = 0.8; ctx.stroke();
+    }
+  }
+
+  // Tirai grouting (grout curtain)
+  const gx0 = geo.xc0 + spec.cutOffset;
+  if (spec.groutOn) {
+    const xL = f.X(gx0 - spec.groutThick * 0.5), xR = f.X(gx0 + spec.groutThick * 0.5);
+    const wG = Math.max(6, xR - xL), xMid = (xL + xR) * 0.5;
+    const yT = f.Y(spec.groutTop), yB = f.Y(spec.groutBot);
+    ctx.fillStyle = pat(ctx, 'grout');
+    ctx.globalAlpha = 0.92;
+    ctx.fillRect(xMid - wG * 0.5, yT, wG, yB - yT);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.4;
+    ctx.strokeRect(xMid - wG * 0.5, yT, wG, yB - yT);
+    // Garis lubang bor sesuai jumlah baris
+    ctx.strokeStyle = 'rgba(207,250,254,.75)'; ctx.lineWidth = 0.9; ctx.setLineDash([4, 3]);
+    for (let r = 0; r < spec.groutRows; r++) {
+      const frac = spec.groutRows === 1 ? 0.5 : (0.2 + 0.6 * r / (spec.groutRows - 1));
+      const rx = (xMid - wG * 0.5) + wG * frac;
+      ctx.beginPath(); ctx.moveTo(rx, yT); ctx.lineTo(rx, yB); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // Label tirai grouting
+    ctx.font = 'bold 9.5px JetBrains Mono,monospace';
+    const gLbl = `Grout ${fmt(spec.groutDepth, 0)}m · ${fmt(spec.groutLu, 1)} Lu (${spec.groutRows}r)`;
+    const gTw = ctx.measureText(gLbl).width + 8, gTx = xMid + wG * 0.5 + 6, gTy = (yT + yB) * 0.5 - 7;
+    ctx.fillStyle = 'rgba(2,10,22,.82)'; roundRect(ctx, gTx - 3, gTy, gTw, 15, 4); ctx.fill();
+    ctx.strokeStyle = 'rgba(34,211,238,.45)'; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.fillStyle = '#67e8f9'; ctx.textAlign = 'left';
+    ctx.fillText(gLbl, gTx + 1, gTy + 11);
+  }
+
+  // Cut-off trench (trapesium inti lempung) atau cut-off wall (dinding vertikal)
+  if (spec.cutOn) {
+    const hwTop = cutHalfWidthAt(0, spec);
+    const hwBot = cutHalfWidthAt(spec.cutBot, spec);
+    const xTL = f.X(gx0 - hwTop), xTR = f.X(gx0 + hwTop);
+    const xBL = f.X(gx0 - hwBot), xBR = f.X(gx0 + hwBot);
+    const yT = f.Y(0), yB = f.Y(spec.cutBot);
+    const minPix = spec.cutType === 'wall' ? 5 : 0;
+    const xBL2 = minPix ? Math.min(xBL, (xBL + xBR) * 0.5 - minPix * 0.5) : xBL;
+    const xBR2 = minPix ? Math.max(xBR, (xBL + xBR) * 0.5 + minPix * 0.5) : xBR;
+    const xTL2 = minPix ? Math.min(xTL, (xTL + xTR) * 0.5 - minPix * 0.5) : xTL;
+    const xTR2 = minPix ? Math.max(xTR, (xTL + xTR) * 0.5 + minPix * 0.5) : xTR;
+    ctx.beginPath();
+    ctx.moveTo(xTL2, yT); ctx.lineTo(xBL2, yB); ctx.lineTo(xBR2, yB); ctx.lineTo(xTR2, yT); ctx.closePath();
+    ctx.fillStyle = pat(ctx, 'cut'); ctx.fill();
+    ctx.strokeStyle = spec.cutType === 'wall' ? '#e2e8f0' : '#fbbf24';
+    ctx.lineWidth = spec.cutType === 'wall' ? 1.8 : 1.5;
+    ctx.stroke();
+    ctx.font = 'bold 9.5px JetBrains Mono,monospace';
+    const cutTag = spec.cutType === 'wall'
+      ? `Wall ${fmt(spec.cutDepth, 1)}m · B=${fmt(spec.cutWidth, 1)}m`
+      : `Cut-off trench ${fmt(spec.cutDepth, 1)}m`;
+    const cTw = ctx.measureText(cutTag).width + 8, cTx = xTR2 + 7, cTy = (yT + yB) * 0.5 - 7;
+    ctx.fillStyle = 'rgba(2,10,22,.84)'; roundRect(ctx, cTx - 3, cTy, cTw, 15, 4); ctx.fill();
+    ctx.strokeStyle = spec.cutType === 'wall' ? 'rgba(226,232,240,.5)' : 'rgba(251,191,36,.55)'; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.fillStyle = spec.cutType === 'wall' ? '#e2e8f0' : '#fcd34d'; ctx.textAlign = 'left';
+    ctx.fillText(cutTag, cTx + 1, cTy + 11);
+  }
+
+  // Label lapisan pondasi di sisi kiri + elevasi (dengan latar kontras)
+  ctx.font = 'bold 9px JetBrains Mono,monospace'; ctx.textAlign = 'left';
   const lx = f.X(f.xmin) + 6;
-  ctx.fillText('F1 residu', lx, f.Y(-2) + 3);
-  ctx.fillText('F2 saprolit', lx, f.Y(-7) + 3);
-  ctx.fillText('F3 andesit', lx, f.Y(-13) + 3);
+  const fTag = (t, yy) => {
+    const w = ctx.measureText(t).width + 8;
+    ctx.fillStyle = 'rgba(2,10,22,.72)'; roundRect(ctx, lx - 3, yy - 9, w, 14, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(226,232,240,.92)'; ctx.fillText(t, lx + 1, yy + 1.5);
+  };
+  fTag(`F1 residu (${fmt(spec.f1T, 0)}m)`, f.Y(f1B * 0.5));
+  fTag(`F2 saprolit (${fmt(spec.f2T, 0)}m)`, f.Y((f1B + f2B) * 0.5));
+  if (f.Y(-spec.depth) - f.Y(f2B) > 18) fTag(`F3 andesit (EL ${fmt(geo.st.ELf - spec.depth, 0)})`, f.Y((f2B - spec.depth) * 0.5));
   ctx.restore();
 }
 
@@ -3337,6 +4546,30 @@ function drawBody(ctx, f, geo) {
   // Inti kedap
   polyPath(ctx, f, zp.inti); ctx.fillStyle = pat(ctx, 'inti'); ctx.fill();
 
+  // Drainase hilir (toe drain / horizontal blanket / chimney filter)
+  const stD = geo.st, drType = stD.drain || 'toe';
+  const coreDn0 = geo.xc0 + coreHalf(0, stD, geo);
+  const filtDn0 = coreDn0 + stD.fF + stD.fC;
+  const xToeDr = Math.max(filtDn0, geo.toeX - Math.max(8, 0.16 * (geo.toeX - geo.xcd)));
+  if (drType === 'toe') {
+    const hT = Math.min(4.5, geo.H * 0.18);
+    ctx.beginPath(); ctx.moveTo(f.X(xToeDr), f.Y(0)); ctx.lineTo(f.X(xToeDr + 3), f.Y(hT)); ctx.lineTo(f.X(geo.toeX + 2), f.Y(0)); ctx.closePath();
+    ctx.fillStyle = 'rgba(14,165,233,.48)'; ctx.fill(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2; ctx.stroke();
+  } else if (drType === 'blanket') {
+    ctx.fillStyle = 'rgba(14,165,233,.42)';
+    ctx.fillRect(f.X(filtDn0), f.Y(1.8), f.X(geo.toeX) - f.X(filtDn0), f.Y(0) - f.Y(1.8));
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1; ctx.strokeRect(f.X(filtDn0), f.Y(1.8), f.X(geo.toeX) - f.X(filtDn0), f.Y(0) - f.Y(1.8));
+  } else if (drType === 'chimney') {
+    ctx.fillStyle = 'rgba(14,165,233,.42)';
+    ctx.fillRect(f.X(filtDn0), f.Y(1.8), f.X(geo.toeX) - f.X(filtDn0), f.Y(0) - f.Y(1.8));
+    const yChTop = clamp((stD.ELnwl - stD.ELf) * 0.92, 2, geo.H - 1.5);
+    ctx.beginPath();
+    ctx.moveTo(f.X(coreDn0 + stD.fF), f.Y(0));
+    ctx.lineTo(f.X(geo.xc0 + coreHalf(yChTop, stD, geo) + stD.fF), f.Y(yChTop));
+    ctx.lineTo(f.X(geo.xc0 + coreHalf(yChTop, stD, geo) + stD.fF + stD.fC), f.Y(yChTop));
+    ctx.lineTo(f.X(filtDn0), f.Y(0)); ctx.closePath();
+    ctx.fillStyle = 'rgba(56,189,248,.48)'; ctx.fill(); ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1; ctx.stroke();
+  }
   // Garis batas zona
   ctx.strokeStyle = 'rgba(2,6,23,.52)'; ctx.lineWidth = 1;
   [zp.inti, zp.fhL, zp.fhR, zp.fkL, zp.fkR].forEach(p => { polyPath(ctx, f, p); ctx.stroke(); });
@@ -3387,7 +4620,7 @@ function drawWater(ctx, f, geo) {
   // label elevasi air
   ctx.font = 'bold 9px JetBrains Mono,monospace'; ctx.textAlign = 'left';
   ctx.fillStyle = '#67e8f9';
-  ctx.fillText('NWL ' + fmt(st.ELnwl, 1), f.X(f.xmin) + 4, f.Y(wl) - 4);
+  ctx.fillText('NWL ' + fmt(st.ELnwl, 1), f.X(f.xmin) + 6, f.Y(wl) + 12);
   if (tw > 0.05) ctx.fillText('TW ' + fmt(st.ELtw, 1), f.X(geo.toeX) + 6, f.Y(tw) - 4);
   ctx.restore();
 }
@@ -3554,33 +4787,92 @@ function drawSlices(ctx, f, geo, res) {
   ctx.restore();
 }
 
-function drawFlowNet(ctx, f, geo) {
+function drawFlowNet(ctx, f, geo, opt) {
   if (!S.showFlow) return;
-  const pts = geo.phreatic;
+  opt = opt || {};
+  const s2 = geo.seep2d;
+  if (!s2 || !s2.equipot) return;
+  const showEq = opt.showEq !== undefined ? opt.showEq : (S.showEquipot !== false);
+  const showStr = opt.showStr !== undefined ? opt.showStr : (S.showStream !== false);
   ctx.save();
-  ctx.strokeStyle = 'rgba(34,211,238,.35)'; ctx.lineWidth = 1;
-  const n = 9;
-  for (let i = 1; i < n; i++) {
-    const t = i / n;
-    const x = pts[0].x + (geo.toeX - pts[0].x) * t;
-    const yTop = ywtAt(x, pts);
-    ctx.beginPath();
-    ctx.moveTo(f.X(x), f.Y(0));
-    ctx.quadraticCurveTo(f.X(x + 1.5), f.Y(yTop * 0.5), f.X(x), f.Y(yTop));
-    ctx.stroke();
+  // Kontur equipotensial (marching squares dari solusi 2D FDM)
+  if (showEq && s2.equipot.length) {
+    const nL = s2.equipot.length;
+    s2.equipot.forEach((lvObj, idx) => {
+      const frac = idx / Math.max(1, nL - 1);
+      ctx.strokeStyle = `rgba(34,211,238,${(0.28 + 0.34 * frac).toFixed(2)})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      lvObj.segs.forEach(sg => {
+        ctx.moveTo(f.X(sg[0]), f.Y(sg[1]));
+        ctx.lineTo(f.X(sg[2]), f.Y(sg[3]));
+      });
+      ctx.stroke();
+    });
   }
-  ctx.strokeStyle = 'rgba(167,243,208,.32)';
-  for (let j = 1; j <= 4; j++) {
-    const fr = j / 5;
-    ctx.beginPath();
-    for (let k = 0; k <= 24; k++) {
-      const x = pts[0].x + (geo.toeX - pts[0].x) * k / 24;
-      const y = ywtAt(x, pts) * fr;
-      const X = f.X(x), Y = f.Y(y);
-      k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
-    }
-    ctx.stroke();
+  // Garis aliran (RK2 streamlines pada tubuh & pondasi)
+  if (showStr && s2.streamlines.length) {
+    s2.streamlines.forEach(stLine => {
+      const pts = stLine.pts;
+      if (!pts || pts.length < 2) return;
+      ctx.strokeStyle = stLine.type === 'found' ? 'rgba(167,243,208,.78)' : 'rgba(125,211,252,.78)';
+      ctx.lineWidth = stLine.type === 'found' ? 1.45 : 1.3;
+      ctx.beginPath();
+      pts.forEach((p, i) => { const X = f.X(p[0]), Y = f.Y(p[1]); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+      ctx.stroke();
+      // Panah arah aliran
+      const idxs = pts.length > 18 ? [Math.floor(pts.length * 0.3), Math.floor(pts.length * 0.68)] : [Math.floor(pts.length * 0.55)];
+      idxs.forEach(k => {
+        if (k <= 0 || k >= pts.length) return;
+        const a = pts[k - 1], b = pts[k];
+        const ang = Math.atan2(f.Y(b[1]) - f.Y(a[1]), f.X(b[0]) - f.X(a[0]));
+        const ax = f.X(b[0]), ay = f.Y(b[1]);
+        ctx.fillStyle = stLine.type === 'found' ? '#a7f3d0' : '#7dd3fc';
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(ax - 6 * Math.cos(ang - 0.45), ay - 6 * Math.sin(ang - 0.45));
+        ctx.lineTo(ax - 6 * Math.cos(ang + 0.45), ay - 6 * Math.sin(ang + 0.45));
+        ctx.closePath(); ctx.fill();
+      });
+    });
   }
+  ctx.restore();
+}
+
+function drawUpliftDiagram(ctx, f, geo) {
+  if (S.showUplift === false) return;
+  const s2 = geo.seep2d;
+  if (!s2 || !s2.uplift || s2.uplift.length < 2) return;
+  const up = s2.uplift;
+  const uMax = Math.max(10, ...up.map(p => p.u));
+  const scaleH = Math.min(geo.H * 0.42, 11.0); // tinggi diagram ke atas dari y=0 (atau proporsional)
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(f.X(up[0].x), f.Y(0));
+  up.forEach(p => {
+    const yy = -(p.u / uMax) * Math.min(s2.spec.depth * 0.34, 8.5);
+    ctx.lineTo(f.X(p.x), f.Y(yy));
+  });
+  ctx.lineTo(f.X(up[up.length - 1].x), f.Y(0));
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(244,114,182,.20)';
+  ctx.fill();
+  ctx.beginPath();
+  up.forEach((p, i) => {
+    const yy = -(p.u / uMax) * Math.min(s2.spec.depth * 0.34, 8.5);
+    const X = f.X(p.x), Y = f.Y(yy);
+    i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+  });
+  ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 1.6;
+  ctx.stroke();
+  // Label uplift maks di sisi hilir inti
+  const xLab = geo.xc0 + coreHalf(0, geo.st, geo) + 2;
+  ctx.font = 'bold 9.5px JetBrains Mono,monospace';
+  const uTxt = `Uplift hilir maks: ${fmt(STAT ? STAT.seep.uMaxDn : 0, 1)} kPa`;
+  const uTw = ctx.measureText(uTxt).width + 8, uTx = f.X(xLab), uTy = f.Y(-Math.min(s2.spec.depth * 0.34, 8.5) - 0.6);
+  ctx.fillStyle = 'rgba(2,10,22,.82)'; roundRect(ctx, uTx - 3, uTy - 10, uTw, 15, 4); ctx.fill();
+  ctx.fillStyle = '#f9a8d4'; ctx.textAlign = 'left';
+  ctx.fillText(uTxt, uTx + 1, uTy + 1);
   ctx.restore();
 }
 
@@ -3707,7 +4999,7 @@ function paintSeep() {
   drawFoundation(ctx, f, GEO);
   drawBody(ctx, f, GEO);
   drawWater(ctx, f, GEO);
-  // zona jenuh
+  // Zona jenuh di tubuh bendungan
   const pts = GEO.phreatic;
   ctx.save();
   ctx.beginPath();
@@ -3715,32 +5007,62 @@ function paintSeep() {
   pts.forEach(p => ctx.lineTo(f.X(p.x), f.Y(p.y)));
   ctx.lineTo(f.X(pts[pts.length - 1].x), f.Y(0));
   ctx.closePath();
-  ctx.fillStyle = 'rgba(34,211,238,.13)'; ctx.fill();
+  ctx.fillStyle = 'rgba(34,211,238,.12)'; ctx.fill();
   ctx.restore();
-  drawFlowNet(ctx, f, GEO);
-  drawPhreatic(ctx, f, GEO);
-  // panah aliran
-  ctx.save();
-  ctx.strokeStyle = 'rgba(167,243,208,.55)'; ctx.lineWidth = 1.2;
-  for (let i = 0; i < 3; i++) {
-    const yb = GEO.H * (0.18 + i * 0.16);
-    ctx.beginPath();
-    for (let k = 0; k <= 20; k++) {
-      const x = pts[0].x + (GEO.toeX - pts[0].x) * k / 20;
-      const yy = Math.min(yb, ywtAt(x, pts) * 0.85);
-      const X = f.X(x), Y = f.Y(yy);
-      k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+  // Shading tekanan head lembut pada pondasi
+  const s2 = GEO.seep2d;
+  if (s2 && s2.head) {
+    ctx.save();
+    for (let j = 0; j < s2.nf; j++) {
+      const y0 = s2.yc[j] - s2.dyF * 0.5, y1 = s2.yc[j] + s2.dyF * 0.5;
+      const Y0 = f.Y(y1), Hpx = f.Y(y0) - Y0 + 0.6;
+      for (let i = 0; i < s2.nx; i++) {
+        const x0 = s2.xc[i] - s2.dx * 0.5, x1 = s2.xc[i] + s2.dx * 0.5;
+        if (x1 < f.xmin || x0 > f.xmax) continue;
+        const h = s2.head[j * s2.nx + i];
+        const t = clamp((h - s2.tw) / Math.max(0.1, s2.dh), 0, 1);
+        ctx.fillStyle = `rgba(34,211,238,${(0.03 + 0.16 * t).toFixed(3)})`;
+        ctx.fillRect(f.X(x0), Y0, f.X(x1) - f.X(x0) + 0.5, Hpx);
+      }
     }
-    ctx.stroke();
+    ctx.restore();
   }
-  ctx.restore();
-  // titik keluar
+  drawUpliftDiagram(ctx, f, GEO);
+  drawFlowNet(ctx, f, GEO, { showEq: S.showEquipot !== false, showStr: S.showStream !== false });
+  drawPhreatic(ctx, f, GEO);
+  // Titik keluar & gradien kritis
+  const xEx = (STAT && STAT.seep && isFinite(STAT.seep.xExitCrit)) ? STAT.seep.xExitCrit : GEO.toeX;
   ctx.save();
   ctx.fillStyle = '#fb7185';
-  ctx.beginPath(); ctx.arc(f.X(GEO.toeX), f.Y(0), 4, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(f.X(xEx), f.Y(0), 4.5, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(251,113,133,.55)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(f.X(xEx), f.Y(0), 8, 0, 7); ctx.stroke();
   ctx.font = 'bold 8.5px JetBrains Mono,monospace'; ctx.textAlign = 'right';
-  ctx.fillText('zona keluar · i = ' + fmt(STAT.seep.iExit, 3), f.X(GEO.toeX) - 8, f.Y(0) - 8);
+  const lblCol = STAT && STAT.seep.fsPip >= S.fsMin ? '#6ee7b7' : '#fda4af';
+  ctx.fillStyle = lblCol;
+  ctx.fillText(`zona keluar · i=${fmt(STAT.seep.iExit, 3)} (FS ${fmt(STAT.seep.fsPip, 2)})`, f.X(Math.min(f.xmax - 2, xEx + 12)), f.Y(0) - 10);
   ctx.restore();
+  // Callout Δh pada cut-off / grouting di pojok kiri atas
+  if (STAT && STAT.seep) {
+    const sp = STAT.seep;
+    ctx.save();
+    const bh = sp.noTreat ? 76 : 64;
+    roundRect(ctx, 10, 8, 250, bh, 8);
+    ctx.fillStyle = 'rgba(2,10,22,.92)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(34,211,238,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.font = 'bold 9.5px JetBrains Mono,monospace'; ctx.fillStyle = '#67e8f9'; ctx.textAlign = 'left';
+    ctx.fillText('RINGKASAN REMBESAN 2D FDM', 18, 23);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '9.5px JetBrains Mono,monospace';
+    ctx.fillText(`q total : ${fmt(sp.qL, 2)} m³/hr/m`, 18, 37);
+    ctx.fillText(`tubuh ${fmt(sp.qBodyL, 2)} | pondasi ${fmt(sp.qFoundL, 2)}`, 18, 50);
+    ctx.fillStyle = '#fcd34d';
+    ctx.fillText(`Δh cut ${fmt(sp.dhCut, 1)} m | grout ${fmt(sp.dhGrout, 1)} m`, 18, 63);
+    if (sp.noTreat) {
+      ctx.fillStyle = '#6ee7b7';
+      ctx.fillText(`Reduksi pondasi: −${fmt(sp.redFoundPct, 1)}%`, 18, 76);
+    }
+    ctx.restore();
+  }
   drawDims(ctx, f, GEO);
   drawFkPanel(ctx, f, RES ? RES.gov.res : null);
 }
@@ -3915,7 +5237,8 @@ function buildRisalah(light) {
 
   const nar = [];
   nar.push(`<p><b>1. Geometri dan zonasi.</b> Penampang dibentuk dari elevasi dasar EL ${fmt(S.ELf, 1)} ke puncak EL ${fmt(S.ELc, 1)}. Lebar dasar mencapai ${fmt(GEO.toeX, 1)} m, terdiri dari kaki hulu, inti tegak di tengah, filter halus ${fmt(S.fF, 1)} m dan filter kasar ${fmt(S.fC, 1)} m di kedua sisi, serta shell random batu. Inti memiliki lebar ${fmt(S.coreTopW, 1)} m di puncak dan melebar ke bawah dengan kemiringan sisi 1:${fmt(S.coreSlope, 2)}, sehingga lebar inti di dasar mencapai ${fmt(2 * coreHalf(0, S, GEO), 1)} m. Rasio luas inti terhadap seluruh tubuh adalah ${fmt((zv.area.inti || 0) / Math.max(1, zv.total) * 100, 1)}%.</p>`);
-  nar.push(`<p><b>2. Rembesan.</b> Selisih muka air hulu dan hilir sebesar ${fmt(sp.dh, 1)} m mendorong aliran melalui inti. Dengan permeabilitas inti ${sp.kc.toExponential(1)} m/s dan lebar inti rata-rata ${fmt(sp.bCore, 1)} m, debit rembesan dihitung q = k·(Δh/b)·h = ${fmt(sp.qL, 3)} m³/hari per meter panjang bendungan. Garis freatik turun dari elevasi NWL di hulu, melewati inti dengan kehilangan tinggi, lalu melandaikan menuju kaki hilir. Panjang lintasan aliran ${fmt(sp.Lflow, 1)} m menghasilkan gradien keluar ${fmt(sp.iExit, 3)}, masih di bawah gradien kritis ${fmt(sp.iCrit, 2)} dengan FS ${fmt(sp.fsPip, 2)}.</p>`);
+  const _fsR = sp.spec || getFoundSpec(S);
+  nar.push(`<p><b>2. Rembesan 2D, Cut-Off &amp; Grouting.</b> Analisis beda hingga 2D heterogen anisotropik (FDM-SOR) pada tubuh dan pondasi berlapis (F1 ${fmt(_fsR.f1T, 1)} m, F2 ${fmt(_fsR.f2T, 1)} m, kedalaman domain ${fmt(_fsR.depth, 1)} m) dengan Δh = ${fmt(sp.dh, 1)} m menghasilkan debit total <b>${fmt(sp.qL, 3)} m³/hari/m</b> (tubuh ${fmt(sp.qBodyL, 3)} + pondasi ${fmt(sp.qFoundL, 3)} m³/hari/m; total ${fmt0(sp.Q)} m³/hari). ${_fsR.cutOn ? `Cut-off ${_fsR.cutType === 'wall' ? 'wall' : 'trench'} sedalam ${fmt(_fsR.cutDepth, 1)} m (${_fsR.keyedF3 ? 'mengunci di F3 andesit' : 'berhenti di ' + _fsR.cutBottomLayer}) menahan Δh = ${fmt(sp.dhCut, 1)} m.` : 'Belum ada cut-off.'} ${_fsR.groutOn ? `Tirai grouting ${fmt(_fsR.groutDepth, 1)} m (${_fsR.groutRows} baris, target ${fmt(_fsR.groutLu, 1)} Lu) menahan Δh = ${fmt(sp.dhGrout, 1)} m (${fmt0(sp.groutHoles)} lubang, ${fmt0(sp.groutMeters)} m bor).` : ''} ${sp.noTreat ? `Kombinasi treatment menurunkan rembesan pondasi sebesar <b>${fmt(sp.redFoundPct, 1)}%</b>.` : ''} Gradien keluar ${fmt(sp.iExit, 3)} (FS piping ${fmt(sp.fsPip, 2)}), rasio Lane creep Cw = ${fmt(sp.laneCw, 2)} (≥ ${fmt(sp.laneCrit, 1)}), dan uplift maksimum hilir inti ${fmt(sp.uMaxDn, 1)} kPa.</p>`);
   nar.push(`<p><b>3. Stabilitas lereng.</b> Bidang gelincir kritis pada skenario penentu berada di ${g.side === 'up' ? 'lereng hulu' : g.side === 'down' ? 'lereng hilir' : 'tubuh bendungan'}, dengan pusat (${fmt(g.xc, 1)}; ${fmt(g.yc, 1)}) m, jari-jari ${fmt(g.R, 1)} m, dan kedalaman ${fmt(g.m.maxDepth, 1)} m. Metode Bishop disederhanakan memberi FK ${fmt(g.Fb, 2)}, Fellenius ${fmt(g.Ff, 2)}, dan Janbu ${fmt(g.Fj, 2)}. Selisih antar metode ${fmt(Math.abs(g.Fb - g.Ff), 2)} menunjukkan bidang gelincir tidak terlalu sensitif terhadap asumsi gaya antar-irisan.</p>`);
   nar.push(`<p><b>4. Kondisi khusus.</b> Penurunan cepat dari EL ${fmt(S.ELnwl, 1)} ke EL ${fmt(S.ELdd, 1)} memberi FK ${fmt(RES.all.rapid ? RES.all.rapid.F : 0, 2)}. Gempa dengan koefisien kh ${fmt(S.kh, 2)} memberi FK ${fmt(RES.all.quake ? RES.all.quake.F : 0, 2)}. Akhir konstruksi dengan tekanan pori inti r_u ${fmt(S.ruCore, 2)} memberi FK ${fmt(RES.all.eoc ? RES.all.eoc.F : 0, 2)}. Tekanan pori dihitung dari garis freatik untuk kondisi tunak, dan dari rasio r_u untuk kondisi konstruksi.</p>`);
   nar.push(`<p><b>5. Freeboard.</b> Dengan kecepatan angin ${fmt(S.windU, 0)} km/jam dan fetch ${fmt(S.fetch, 1)} km, tinggi gelombang signifikan ${fmt(fr.Hs, 2)} m dan runup ${fmt(fr.R, 2)} m. Setelah dikurangi penurunan ${fmt(fr.settle, 2)} m dan cadangan gempa ${fmt(S.eqAllow, 1)} m, freeboard efektif menjadi ${fmt(fr.fb, 2)} m ${fr.ok ? 'dan memenuhi syarat minimum 1,0 m' : 'dan BELUM memenuhi syarat minimum 1,0 m'}.</p>`);
@@ -4050,12 +5373,24 @@ function chapterHTML(i) {
     <p>Tubuh bendungan terdiri dari inti lempung kedap di tengah, filter halus dan filter kasar sebagai transisi, serta random batu sebagai penopang. Inti memiliki lebar ${fmt(S.coreTopW, 1)} m di puncak dan melebar dengan kemiringan 1:${fmt(S.coreSlope, 2)}, dengan luas ${fmt(zv.area.inti || 0, 0)} m² atau ${fmt((zv.area.inti || 0) / Math.max(1, zv.total) * 100, 1)}% dari luas tubuh.</p>
     ${tblHTML(['Zona', 'γ (kN/m³)', 'c′ (kPa)', 'φ′ (°)', 'k (m/s)', 'Volume (m³)'], ZONE_ORDER.map(k => [S.mats[k].name, fmt(S.mats[k].g, 1), fmt(S.mats[k].c, 0), fmt(S.mats[k].phi, 1), S.mats[k].k.toExponential(1), fmt0(zv.vol[k] || 0)]))}
     <p>Total volume tubuh ${fmt(vol, 2)} juta m³. Inti berfungsi menahan rembesan, filter mencegah migrasi butiran, dan shell menopang stabilitas. Kriteria filter Terzaghi D15 filter / D85 inti = ${fmt(sp.ratio, 1)}.</p>`;
-  if (i === 3) return `<h1>Bab 4 · Analisis Rembesan dan Piping</h1>
-    <p>Selisih muka air hulu dan hilir ${fmt(sp.dh, 1)} m. Debit rembesan dihitung dengan hukum Darcy melalui inti: q = k·(Δh/b)·h, dengan k = ${S.mats.inti.k.toExponential(1)} m/s, lebar inti rata-rata ${fmt(sp.bCore, 1)} m, dan tinggi aliran rata-rata ${fmt(sp.hAvg, 1)} m.</p>
-    <p>Hasil: q = ${fmt(sp.qL, 3)} m³/hari per meter, total ${fmt0(sp.Q)} m³/hari. Panjang lintasan freatik ${fmt(sp.Lflow, 1)} m, gradien keluar ${fmt(sp.iExit, 3)}, gradien kritis ${fmt(sp.iCrit, 2)}, FS piping ${fmt(sp.fsPip, 2)} (kriteria ≥ ${fmt(S.fsMin, 1)}).</p>
+  if (i === 3) {
+    const _fw = sp.spec || getFoundSpec(S);
+    return `<h1>Bab 4 · Analisis Rembesan 2D, Cut-Off &amp; Grouting Pondasi</h1>
+    <p>Analisis rembesan dilakukan menggunakan solver beda hingga 2D heterogen anisotropik (FDM-SOR) yang memodelkan tubuh bendungan, pondasi berlapis (F1 residu ${fmt(_fw.f1T, 1)} m, F2 saprolit ${fmt(_fw.f2T, 1)} m, F3 andesit terkekar hingga kedalaman ${fmt(_fw.depth, 1)} m), cut-off trench/wall, serta tirai grouting dan grouting kontak.</p>
+    ${tblHTML(['Parameter', 'Nilai', 'Keterangan'], [
+      ['Tipe / Kedalaman Cut-off', _fw.cutOn ? `${_fw.cutType === 'wall' ? 'Cut-off wall' : 'Cut-off trench'} · ${fmt(_fw.cutDepth, 1)} m` : 'Tanpa cut-off', _fw.cutOn ? `${_fw.keyedF3 ? 'Mengunci di F3' : 'Berhenti di ' + _fw.cutBottomLayer} · k=${_fw.cutK.toExponential(1)} m/s` : '-'],
+      ['Tirai Grouting', _fw.groutOn ? `${fmt(_fw.groutDepth, 1)} m · ${_fw.groutRows} baris · ${fmt(_fw.groutLu, 1)} Lu` : 'Non-aktif', _fw.groutOn ? `k=${_fw.groutK.toExponential(1)} m/s · ${fmt0(sp.groutHoles)} lubang (${fmt0(sp.groutMeters)} m)` : '-'],
+      ['Grouting Kontak', _fw.cgOn ? `${fmt(_fw.cgDepth, 1)} × ${fmt(_fw.cgWidth, 1)} m · ${fmt(_fw.cgLu, 1)} Lu` : 'Non-aktif', _fw.cgOn ? `${fmt0(sp.cgHoles)} lubang (${fmt0(sp.cgMeters)} m)` : '-'],
+      ['Debit q tubuh / q pondasi', `${fmt(sp.qBodyL, 3)} / ${fmt(sp.qFoundL, 3)} m³/hari/m`, `Total q = ${fmt(sp.qL, 3)} m³/hari/m (${fmt0(sp.Q)} m³/hari)`],
+      ['Reduksi Rembesan Pondasi', sp.noTreat ? `−${fmt(sp.redFoundPct, 1)}%` : '-', sp.noTreat ? `Tanpa treatment: ${fmt(sp.noTreat.qFoundL, 2)} m³/hari/m` : '-'],
+      ['Gradien Keluar / FS Piping', `${fmt(sp.iExit, 3)} / ${fmt(sp.fsPip, 2)}`, `Kriteria FS ≥ ${fmt(S.fsMin, 1)} (i_kritis ${fmt(sp.iCrit, 2)})`],
+      ['Lane Weighted Creep Cw', fmt(sp.laneCw, 2), `Kriteria ≥ ${fmt(sp.laneCrit, 1)}`],
+      ['Uplift Maks Hilir Inti', fmt(sp.uMaxDn, 1) + ' kPa', `Δh cut-off ${fmt(sp.dhCut, 1)} m · Δh grouting ${fmt(sp.dhGrout, 1)} m`]
+    ])}
     <img src="${$('cvSeep').toDataURL()}">
-    <p class="meta">Gambar 4.1 Jaringan aliran dan garis freatik.</p>
+    <p class="meta">Gambar 4.1 Jaringan aliran 2D FDM, garis freatik, cut-off, tirai grouting, dan diagram uplift dasar pondasi.</p>
     ${tblHTML(['Titik', 'Zona', 'x (m)', 'EL (m)'], GEO.phreatic.filter((p, k) => k % 3 === 0).map((p, k) => [k + 1, p.z, fmt(p.x, 1), fmt(p.y + S.ELf, 2)]))}`;
+  }
   if (i === 4) return `<h1>Bab 5 · Stabilitas Lereng Statik</h1>
     <p>Analisis stabilitas dilakukan dengan metode Bishop disederhanakan, Fellenius, dan Janbu pada bidang gelincir lingkaran yang dicari otomatis dengan grid dan refinement. Skenario statik meliputi hilir rembesan tunak, hulu muka air normal, dan akhir konstruksi.</p>
     ${tblHTML(['Skenario', 'Metode', 'FK', 'Kriteria', 'Status'], Object.keys(SCEN).filter(k => k !== 'quake').map(k => { const a = RES.all[k]; return [a.label, 'Bishop', fmt(a.F, 2), fmt(a.crit, 2), a.F >= a.crit ? 'OK' : 'GAGAL']; }))}
@@ -4636,7 +5971,7 @@ function chatQuick(t) { const i = $('chatInput'); if (i) { i.value = t; chatSend
    3D + utilitas (jam, screensaver, tema, font)
    ============================================================ */
 let R3 = null;
-function sig3d() { return [S.ELc, S.ELf, S.crestW, S.mUp, S.mDn, S.nBench, S.benchW, S.coreTopW, S.coreSlope, S.fF, S.fC, S.ELnwl, S.ELtw, S.damLen, RES ? RES.gov.key : '', RES ? RES.gov.res.R.toFixed(1) : ''].join('|'); }
+function sig3d() { return [S.ELc, S.ELf, S.crestW, S.mUp, S.mDn, S.nBench, S.benchW, S.coreTopW, S.coreSlope, S.fF, S.fC, S.ELnwl, S.ELtw, S.damLen, S.f1Thick, S.f2Thick, S.foundDepth, S.cutType, S.cutDepth, S.cutWidth, S.cutSlope, S.cutOffset, S.groutOn, S.groutRef, S.groutDepth, S.groutThick, S.contactGroutOn, S.contactDepth, RES ? RES.gov.key : '', RES ? RES.gov.res.R.toFixed(1) : ''].join('|'); }
 
 function init3D() {
   if (!GEO || typeof THREE === 'undefined') {
@@ -4697,11 +6032,44 @@ function build3D() {
   group.add(mk(zp.fhR, 'fh', L, false));
   group.add(mk(zp.inti, 'inti', L, false));
 
-  // Fondasi
-  const fg = new THREE.BoxGeometry(geo.toeX * 1.45, 14, L);
-  const fm = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 1 }));
-  fm.position.set(geo.toeX / 2, -7, L / 2);
-  group.add(fm);
+  // Fondasi berlapis + Cut-off Trench/Wall + Tirai Grouting
+  const spec3 = geo.found || getFoundSpec(S);
+  const fW3 = geo.toeX * 1.45;
+  const f1Mesh = new THREE.Mesh(new THREE.BoxGeometry(fW3, spec3.f1T, L), new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 1, transparent: true, opacity: 0.45 }));
+  f1Mesh.position.set(geo.toeX / 2, -spec3.f1T / 2, L / 2);
+  group.add(f1Mesh); bodyMats.push({ meshMat: f1Mesh.material, baseOpacity: 0.45, isShell: true });
+  const f2Mesh = new THREE.Mesh(new THREE.BoxGeometry(fW3, spec3.f2T, L), new THREE.MeshStandardMaterial({ color: 0x3f4a5a, roughness: 1, transparent: true, opacity: 0.42 }));
+  f2Mesh.position.set(geo.toeX / 2, -spec3.f1T - spec3.f2T / 2, L / 2);
+  group.add(f2Mesh); bodyMats.push({ meshMat: f2Mesh.material, baseOpacity: 0.42, isShell: true });
+  const f3H = Math.max(4, spec3.depth - spec3.f1T - spec3.f2T);
+  const f3Mesh = new THREE.Mesh(new THREE.BoxGeometry(fW3, f3H, L), new THREE.MeshStandardMaterial({ color: 0x263142, roughness: 1, transparent: true, opacity: 0.55 }));
+  f3Mesh.position.set(geo.toeX / 2, -spec3.f1T - spec3.f2T - f3H / 2, L / 2);
+  group.add(f3Mesh); bodyMats.push({ meshMat: f3Mesh.material, baseOpacity: 0.55, isShell: true });
+
+  const cutGroup3 = new THREE.Group();
+  group.add(cutGroup3);
+  const cxCut = geo.xc0 + spec3.cutOffset;
+  if (spec3.cgOn) {
+    const cgM = new THREE.Mesh(new THREE.BoxGeometry(spec3.cgWidth, spec3.cgDepth, L), new THREE.MeshStandardMaterial({ color: 0x10b981, transparent: true, opacity: 0.28, roughness: 0.8 }));
+    cgM.position.set(geo.xc0, -spec3.cgDepth / 2, L / 2);
+    cutGroup3.add(cgM);
+  }
+  if (spec3.cutOn) {
+    const hwT = cutHalfWidthAt(0, spec3), hwB = cutHalfWidthAt(spec3.cutBot, spec3);
+    const shC = new THREE.Shape();
+    shC.moveTo(cxCut - hwT, 0); shC.lineTo(cxCut - hwB, spec3.cutBot);
+    shC.lineTo(cxCut + hwB, spec3.cutBot); shC.lineTo(cxCut + hwT, 0); shC.closePath();
+    const gC = new THREE.ExtrudeGeometry(shC, { depth: L + 0.6, bevelEnabled: false, steps: 1 });
+    const mC = new THREE.Mesh(gC, new THREE.MeshStandardMaterial({ color: spec3.cutType === 'wall' ? 0x94a3b8 : 0x78350f, roughness: 0.7, metalness: spec3.cutType === 'wall' ? 0.2 : 0.05 }));
+    mC.position.z = -0.3;
+    cutGroup3.add(mC);
+  }
+  if (spec3.groutOn) {
+    const gG = new THREE.BoxGeometry(Math.max(1.2, spec3.groutThick), spec3.groutDepth, L + 0.4);
+    const mG = new THREE.Mesh(gG, new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.25, transparent: true, opacity: 0.68, roughness: 0.4 }));
+    mG.position.set(cxCut, spec3.groutTop - spec3.groutDepth / 2, L / 2);
+    cutGroup3.add(mG);
+  }
 
   // Reservoir hulu & tailwater hilir
   const wl = clamp(S.ELnwl - S.ELf, 0, geo.H);
@@ -4885,6 +6253,7 @@ function build3D() {
     toggle(what) {
       if (what === 'water') { wm.visible = !wm.visible; if (tm) tm.visible = wm.visible; }
       if (what === 'seep') { seepGroup.visible = !seepGroup.visible; }
+      if (what === 'cut' && typeof cutGroup3 !== 'undefined') { cutGroup3.visible = !cutGroup3.visible; }
       if (what === 'xray') {
         xray = !xray;
         bodyMats.forEach(item => {
@@ -4918,7 +6287,7 @@ function r3dReset() { if (R3) R3.reset(); }
 function r3dToggle(w) {
   if (!R3) return;
   R3.toggle(w);
-  const map = { water: 'b3w', seep: 'b3seep', xray: 'b3xray', slip: 'b3s', rot: 'b3r' };
+  const map = { water: 'b3w', seep: 'b3seep', cut: 'b3cut', xray: 'b3xray', slip: 'b3s', rot: 'b3r' };
   const btn = $(map[w]);
   if (btn) btn.style.opacity = btn.style.opacity === '0.55' ? '1' : '0.55';
 }
@@ -5552,28 +6921,22 @@ function floatInit() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', floatInit);
 else floatInit();
 /* ============================================================
-   ANIMASI POLA REMBESAN (dye tracing) — mengikuti muka air waduk
+   ANIMASI POLA REMBESAN 2D (dye tracing berbasis medan kecepatan Darcy FDM)
    ============================================================ */
 const AN = { wl: null, geo: null, sp: null, bg: null, f: null, parts: [], playing: true, speed: 1, last: 0, raf: null, cssW: 0 };
 
-function flowSpawn() { return { s: Math.random(), d: 0.08 + Math.random() * 0.84, r: 0.7 + Math.random() * 1.3, trail: [] }; }
-
-function flowZone(x, y, geo) {
-  const st = geo.st;
-  const yy = clamp(y, 0, geo.H);
-  const ch = coreHalf(yy, st, geo);
-  const dx = x - geo.xc0;
-  const fFu = st.fFu ?? st.fF;
-  const fCu = st.fCu ?? st.fC;
-  if (Math.abs(dx) <= ch) return 'core';
-  if (dx < 0) {
-    if (-dx <= ch + fFu) return 'fh';
-    if (-dx <= ch + fFu + fCu) return 'fk';
-    return 'shell';
+function flowSpawn(geo) {
+  const isFound = Math.random() < 0.62;
+  const spec = (geo && geo.found) ? geo.found : getFoundSpec(S);
+  const wl = geo ? clamp((AN.wl ?? S.ELnwl) - S.ELf, 1, geo.H) : 18;
+  if (isFound) {
+    const x = -0.18 * (geo ? geo.toeX : 140) + Math.random() * 0.14 * (geo ? geo.toeX : 140);
+    const y = -0.5 - Math.random() * (spec.depth - 1.5);
+    return { x, y, type: 'found', age: Math.random() * 8, r: 0.9 + Math.random() * 1.2, trail: [] };
   }
-  if (dx <= ch + st.fF) return 'fh';
-  if (dx <= ch + st.fF + st.fC) return 'fk';
-  return 'shell';
+  const y = 0.8 + Math.random() * Math.max(1, wl - 1.5);
+  const x = geo ? (xUpAt(y, geo) + 0.5) : 15;
+  return { x, y, type: 'body', age: Math.random() * 8, r: 0.9 + Math.random() * 1.2, trail: [] };
 }
 
 function flowRebuild() {
@@ -5584,12 +6947,13 @@ function flowRebuild() {
   const wl = $('flWl');
   if (wl) { wl.min = (S.ELf + 1).toFixed(1); wl.max = (S.ELc - 0.2).toFixed(1); wl.value = AN.wl.toFixed(1); }
   const lbl = $('flWlLbl'); if (lbl) lbl.textContent = fmt(AN.wl, 2) + ' m';
-  AN.geo = buildDam({ ...S, ELnwl: AN.wl });
+  const stAn = { ...S, ELnwl: AN.wl };
+  AN.geo = buildDam(stAn);
   AN.sp = seepageCalc(AN.geo);
   AN.cssW = cv.parentElement ? cv.parentElement.clientWidth : 0;
   const cssW = cv.clientWidth || 800;
   const W = Math.round(clamp(cssW, 560, 1500));
-  const Hc = Math.round(clamp(W * 0.31, 210, 460));
+  const Hc = Math.round(clamp(W * 0.40, 260, 520));
   cv.width = W; cv.height = Hc;
   cv.style.aspectRatio = W + ' / ' + Hc;
   const f = frameOf(cv, AN.geo, 1, 0, 0);
@@ -5602,6 +6966,7 @@ function flowRebuild() {
   drawFoundation(bctx, bf, AN.geo);
   drawBody(bctx, bf, AN.geo);
   drawWater(bctx, bf, AN.geo);
+  drawFlowNet(bctx, bf, AN.geo, { showEq: true, showStr: false });
   drawPhreatic(bctx, bf, AN.geo);
   drawDims(bctx, bf, AN.geo);
   bctx.save();
@@ -5611,16 +6976,18 @@ function flowRebuild() {
   bctx.fillText('WADUK', bf.X(bf.xmin) + 8, bf.Y(AN.geo.H * 0.72));
   bctx.textAlign = 'center';
   bctx.fillStyle = 'rgba(251,191,36,.95)';
-  bctx.fillText('INTI', bf.X(AN.geo.xc0), bf.Y(AN.geo.H * 0.26));
+  bctx.fillText('INTI', bf.X(AN.geo.xc0), bf.Y(AN.geo.H * 0.30));
   bctx.fillStyle = 'rgba(103,232,249,.9)';
   bctx.fillText('FILTER', bf.X(AN.geo.xc0 + coreHalf(AN.geo.H * 0.3, S, AN.geo) + S.fF + S.fC * 0.5), bf.Y(AN.geo.H * 0.14));
   bctx.fillStyle = 'rgba(226,232,240,.8)';
   bctx.fillText('HILIR', bf.X(AN.geo.toeX * 0.93), bf.Y(AN.geo.H * 0.2));
   bctx.restore();
   AN.bg = bg;
-  const dhf = clamp(AN.sp.dh / 24, 0.15, 1.3);
-  const n = Math.round(70 + 60 * dhf);
-  if (AN.parts.length !== n) AN.parts = Array.from({ length: n }, flowSpawn);
+  const dhf = clamp(AN.sp.dh / 24, 0.2, 1.3);
+  const n = Math.round(90 + 70 * dhf);
+  AN.parts = Array.from({ length: n }, () => flowSpawn(AN.geo));
+  // Pre-seed beberapa langkah agar partikel langsung tersebar merata mengikuti streamline
+  for (let w = 0; w < 22; w++) flowStep(35, true);
   flowStats();
 }
 
@@ -5635,11 +7002,13 @@ function flowStats() {
   const sp = AN.sp;
   const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
   set('flDh', fmt(sp.dh, 1) + ' m');
-  set('flQ', fmt(sp.qL, 2) + ' m³/h');
+  set('flQ', fmt(sp.qL, 2) + ' m³/hr/m');
   set('flI', fmt(sp.iExit, 3));
   set('flFs', fmt(sp.fsPip, 2));
+  set('flRed', sp.noTreat ? '−' + fmt(sp.redFoundPct, 0) + '%' : '—');
   set('flN', String(AN.parts.length));
   const fs = $('flFs'); if (fs) fs.style.color = sp.fsPip >= S.fsMin ? '#6ee7b7' : '#fb7185';
+  const rd = $('flRed'); if (rd) rd.style.color = sp.noTreat && sp.redFoundPct >= 40 ? '#6ee7b7' : '#fcd34d';
   const b = $('flBadge');
   if (b) {
     const d = AN.wl - S.ELnwl;
@@ -5649,82 +7018,95 @@ function flowStats() {
   }
 }
 
-function flowStep(dt) {
-  const geo = AN.geo, ph = geo.phreatic;
-  const x0 = -0.03 * geo.toeX, x1 = geo.toeX * 1.02;
-  const dhf = clamp(AN.sp.dh / 24, 0.15, 1.3);
-  AN.parts.forEach(p => {
-    const x = x0 + (x1 - x0) * p.s;
-    const yt = ywtAt(clamp(x, 0, geo.toeX), ph);
-    const y = Math.max(0.12, yt * p.d);
-    const z = flowZone(x, y, geo);
-    const v = z === 'core' ? 0.30 : z === 'fh' ? 0.62 : z === 'fk' ? 0.85 : 1.55;
-    p.s += dt * 0.00012 * AN.speed * v * (0.55 + 0.9 * dhf);
-    p.trail.push([x, y]);
-    if (p.trail.length > 6) p.trail.shift();
-    if (p.s >= 1) { p.s = 0; p.d = 0.08 + Math.random() * 0.84; p.trail = []; }
-  });
+function flowZoneCol(zId) {
+  if (zId === 1 || zId === 8) return '251,191,36';   // inti / cut-off (lambat)
+  if (zId === 2) return '167,243,208';                // filter halus
+  if (zId === 3 || zId === 9 || zId === 10) return '103,232,249'; // filter kasar / grout
+  if (zId === 5 || zId === 7) return '192,132,252';   // fondasi F1 / F3
+  return '34,211,238';                                // shell / F2 saprolit (cepat)
+}
+
+function flowStep(dt, silent) {
+  const geo = AN.geo, s2 = geo && geo.seep2d;
+  if (!s2) return;
+  const spec = geo.found || getFoundSpec(geo.st);
+  const dhf = clamp(AN.sp.dh / 22, 0.25, 1.4);
+  for (let i = 0; i < AN.parts.length; i++) {
+    const p = AN.parts[i];
+    const v = velAt2D(p.x, p.y, s2);
+    const sp = Math.hypot(v.vx, v.vy);
+    p.zone = v.zone;
+    if (sp < 1e-13 || p.age > 26 || p.x > geo.toeX * 1.15 || p.x < -0.25 * geo.toeX || p.y < -spec.depth + 0.3 || (p.y > 0.05 && p.y > groundY(p.x, geo)) || (p.type === 'found' && p.y >= -0.05 && p.x > geo.xcu * 0.6)) {
+      const np = flowSpawn(geo);
+      p.x = np.x; p.y = np.y; p.type = np.type; p.age = 0; p.trail = [];
+      continue;
+    }
+    // Kecepatan visual mengikuti arah vektor Darcy + kontras permeabilitas zona
+    const zSpd = (v.zone === 1 || v.zone === 8) ? 0.35 : (v.zone === 9 || v.zone === 10) ? 0.50 : (v.zone === 2) ? 0.72 : (v.zone === 5 || v.zone === 7) ? 0.85 : 1.35;
+    const stepLen = dt * 0.011 * AN.speed * zSpd * dhf;
+    p.x += (v.vx / sp) * stepLen;
+    p.y += (v.vy / sp) * stepLen;
+    p.age += dt * 0.001;
+    if (!silent) {
+      p.trail.push([p.x, p.y]);
+      if (p.trail.length > 7) p.trail.shift();
+    }
+  }
 }
 
 function flowDraw() {
   const cv = $('cvFlow'); if (!cv || !AN.bg || !AN.geo) return;
   const ctx = cv.getContext('2d');
-  const f = AN.f, geo = AN.geo;
+  const f = AN.f, geo = AN.geo, s2 = geo.seep2d;
   ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.drawImage(AN.bg, 0, 0);
-  const x0 = -0.03 * geo.toeX, x1 = geo.toeX * 1.02;
-  // garis aliran
+  // garis aliran latar dari RK2
   ctx.save();
-  ctx.setLineDash([5, 8]);
-  ctx.lineDashOffset = -(performance.now() / 45) % 13;
-  for (let k = 1; k <= 5; k++) {
-    const d = k / 6;
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const x = x0 + (x1 - x0) * i / 40;
-      const yt = ywtAt(clamp(x, 0, geo.toeX), geo.phreatic);
-      const y = Math.max(0.1, yt * d);
-      const X = f.X(x), Y = f.Y(y);
-      i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
-    }
-    ctx.strokeStyle = 'rgba(34,211,238,.16)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
+  if (s2 && s2.streamlines) {
+    ctx.setLineDash([5, 7]);
+    ctx.lineDashOffset = -(performance.now() / 42) % 12;
+    s2.streamlines.forEach(stLine => {
+      ctx.beginPath();
+      stLine.pts.forEach((pt, i) => {
+        const X = f.X(pt[0]), Y = f.Y(pt[1]);
+        i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+      });
+      ctx.strokeStyle = stLine.type === 'found' ? 'rgba(167,243,208,.25)' : 'rgba(103,232,249,.25)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
   }
-  ctx.setLineDash([]);
   // partikel
   AN.parts.forEach(p => {
-    const x = x0 + (x1 - x0) * p.s;
-    const yt = ywtAt(clamp(x, 0, geo.toeX), geo.phreatic);
-    const y = Math.max(0.12, yt * p.d);
-    const z = flowZone(x, y, geo);
-    const col = z === 'core' ? '251,191,36' : z === 'fh' ? '167,243,208' : z === 'fk' ? '103,232,249' : '34,211,238';
+    const col = flowZoneCol(p.zone || 0);
     if (p.trail.length > 1) {
       for (let i = 1; i < p.trail.length; i++) {
         const a = p.trail[i - 1], b = p.trail[i];
-        ctx.strokeStyle = `rgba(${col},${(0.05 + 0.09 * i / p.trail.length).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${col},${(0.06 + 0.10 * i / p.trail.length).toFixed(3)})`;
         ctx.lineWidth = p.r * 1.15;
         ctx.beginPath(); ctx.moveTo(f.X(a[0]), f.Y(a[1])); ctx.lineTo(f.X(b[0]), f.Y(b[1])); ctx.stroke();
       }
     }
-    const X = f.X(x), Y = f.Y(y);
-    ctx.fillStyle = `rgba(${col},.18)`;
-    ctx.beginPath(); ctx.arc(X, Y, p.r * 2.8, 0, 7); ctx.fill();
+    const X = f.X(p.x), Y = f.Y(p.y);
+    ctx.fillStyle = `rgba(${col},.20)`;
+    ctx.beginPath(); ctx.arc(X, Y, p.r * 2.6, 0, 7); ctx.fill();
     ctx.fillStyle = `rgba(${col},.96)`;
     ctx.beginPath(); ctx.arc(X, Y, p.r, 0, 7); ctx.fill();
   });
   ctx.restore();
-  // denyut zona keluar
+  // denyut zona keluar kritis
   const t = performance.now() / 1000;
-  const gx = f.X(geo.toeX), gy = f.Y(0);
+  const xEx = (AN.sp && isFinite(AN.sp.xExitCrit)) ? AN.sp.xExitCrit : geo.toeX;
+  const gx = f.X(xEx), gy = f.Y(0);
   const g = ctx.createRadialGradient(gx, gy, 1, gx, gy, 28);
-  g.addColorStop(0, `rgba(251,113,133,${(0.30 + 0.18 * Math.sin(t * 2)).toFixed(3)})`);
+  g.addColorStop(0, `rgba(251,113,133,${(0.32 + 0.18 * Math.sin(t * 2)).toFixed(3)})`);
   g.addColorStop(1, 'rgba(251,113,133,0)');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(gx, gy, 28, 0, 7); ctx.fill();
-  // kilau muka air
+  // kilau muka air (gunakan xUpAt akurat untuk berm hulu)
   const wl = clamp(AN.wl - S.ELf, 0, geo.H);
-  const xIn = wl / geo.H * geo.xcu;
+  const xIn = xUpAt(wl, geo);
   ctx.save();
   ctx.strokeStyle = `rgba(165,243,252,${(0.35 + 0.25 * Math.sin(t * 1.6)).toFixed(3)})`;
   ctx.lineWidth = 1.6;
@@ -5738,13 +7120,16 @@ function flowDraw() {
   ctx.restore();
   // label elevasi mengikuti slider
   ctx.save();
-  ctx.font = 'bold 9px JetBrains Mono,monospace';
-  ctx.fillStyle = 'rgba(165,243,252,.95)';
-  ctx.textAlign = 'left';
-  ctx.fillText('EL ' + fmt(AN.wl, 2), f.X(f.xmin) + 8, f.Y(wl) - 6);
-  ctx.fillStyle = 'rgba(124,142,166,.85)';
+  const elTxt = `WADUK EL ${fmt(AN.wl, 2)} m · Δh ${fmt(AN.sp ? AN.sp.dh : 0, 1)} m`;
+  ctx.font = 'bold 9.5px JetBrains Mono,monospace';
+  const elW = ctx.measureText(elTxt).width + 14;
+  ctx.fillStyle = 'rgba(2,10,22,.85)'; roundRect(ctx, 10, 10, elW, 20, 6); ctx.fill();
+  ctx.strokeStyle = 'rgba(34,211,238,.5)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#a5f3fc'; ctx.textAlign = 'left';
+  ctx.fillText(elTxt, 17, 23.5);
+  ctx.fillStyle = 'rgba(124,142,166,.88)';
   ctx.font = '8px JetBrains Mono,monospace';
-  ctx.fillText('dye tracing · kecepatan mengikuti permeabilitas zona', f.X(f.xmin) + 8, f.Hc - 8);
+  ctx.fillText('dye tracing 2D FDM · partikel mengikuti vektor Darcy melewati cut-off & grouting', f.X(f.xmin) + 8, f.Hc - 8);
   ctx.restore();
 }
 
