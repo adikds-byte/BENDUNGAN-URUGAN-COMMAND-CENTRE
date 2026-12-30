@@ -214,11 +214,11 @@ html:not(.dark) .fpLog{color:#334155}
 .flRow label{font-family:'JetBrains Mono',monospace;font-size:calc(8.8px*var(--ts));color:#94a3b8;font-weight:800;letter-spacing:.03em;min-width:150px}
 .flRow input[type=range]{flex:1;min-width:120px;accent-color:#22d3ee}
 .flRow b{color:#67e8f9}
-.flStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-@media(max-width:620px){.flStats{grid-template-columns:repeat(3,minmax(0,1fr))}.flRow label{min-width:100%}}
-.flStat{background:rgba(2,10,22,.5);border:1px solid rgba(51,65,85,.6);border-radius:8px;padding:5px 7px}
+.flStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:6px}
+@media(max-width:620px){.flStats{grid-template-columns:repeat(2,minmax(0,1fr))}.flRow label{min-width:100%}}
+.flStat{background:rgba(2,10,22,.55);border:1px solid rgba(51,65,85,.65);border-radius:8px;padding:6px 8px}
 .flStat span{display:block;font-family:'JetBrains Mono',monospace;font-size:calc(7.8px*var(--ts));color:#7c8ea6;font-weight:800;letter-spacing:.04em}
-.flStat b{display:block;font-family:'Orbitron',sans-serif;font-size:calc(11px*var(--ts));color:#6ee7b7;font-weight:900;margin-top:1px}
+.flStat b{display:block;font-family:'Orbitron',sans-serif;font-size:calc(11px*var(--ts));color:#6ee7b7;font-weight:900;margin-top:2px}
 .flChk{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:calc(8.6px*var(--ts));color:#94a3b8;min-width:auto!important}
 
 
@@ -655,6 +655,33 @@ html:not(.dark) .benchEdRow{color:#475569}
 .presetChip:hover{background:rgba(14,116,144,.65);border-color:#22d3ee}
 .seepMiniTab{padding:3px 8px;border-radius:6px;border:1px solid rgba(51,65,85,.7);background:rgba(2,6,23,.45);color:#94a3b8;font-size:calc(8.5px*var(--ts));font-weight:800;cursor:pointer}
 .seepMiniTab.on{background:rgba(8,145,178,.35);border-color:#22d3ee;color:#a5f3fc}
+
+/* Simulasi Rembesan Normal vs Berbahaya, Daerah Rentan Bahaya & Instrumentasi */
+.regBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(2,6,23,.65);border:1px solid rgba(51,65,85,.75);margin-bottom:8px}
+.regBtn{font-family:'JetBrains Mono',monospace;font-size:calc(8.6px*var(--ts));font-weight:800;padding:5px 10px;border-radius:8px;border:1px solid rgba(71,85,105,.7);background:rgba(15,23,42,.85);color:#cbd5e1;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.16s}
+.regBtn:hover{border-color:#38bdf8;color:#fff}
+.regBtn.on-norm{background:linear-gradient(135deg,#065f46,#047857);border-color:#34d399;color:#ecfdf5;box-shadow:0 0 12px rgba(16,185,129,.35)}
+.regBtn.on-warn{background:linear-gradient(135deg,#92400e,#b45309);border-color:#fbbf24;color:#fffbeb;box-shadow:0 0 12px rgba(245,158,11,.35)}
+.regBtn.on-crit{background:linear-gradient(135deg,#881337,#be123c);border-color:#fb7185;color:#fff1f2;box-shadow:0 0 14px rgba(244,63,94,.45)}
+.regBtn.on-pipe{background:linear-gradient(135deg,#7f1d1d,#dc2626);border-color:#fca5a5;color:#fef2f2;box-shadow:0 0 14px rgba(239,68,68,.5)}
+.regBanner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 11px;border-radius:10px;margin-bottom:8px;border:1px solid}
+.regBanner.norm{background:rgba(6,78,59,.32);border-color:rgba(16,185,129,.45);color:#a7f3d0}
+.regBanner.warn{background:rgba(69,26,3,.42);border-color:rgba(245,158,11,.55);color:#fde68a}
+.regBanner.crit{background:rgba(76,5,25,.48);border-color:rgba(244,63,94,.65);color:#fecdd3}
+.hzGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.hzCard{padding:9px 10px;border-radius:10px;background:rgba(2,6,23,.58);border:1px solid rgba(51,65,85,.75);display:flex;flex-direction:column;gap:4px}
+.hzCard.norm{border-left:3.5px solid #10b981}
+.hzCard.warn{border-left:3.5px solid #f59e0b;background:rgba(69,26,3,.22)}
+.hzCard.crit{border-left:3.5px solid #f43f5e;background:rgba(76,5,25,.28)}
+.techCols{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:960px){.techCols{grid-template-columns:1fr 1fr}}
+.instKpiGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin-bottom:9px}
+.instBox{padding:7px 9px;border-radius:9px;background:rgba(2,6,23,.6);border:1px solid rgba(51,65,85,.7)}
+.instBox.warn{border-color:rgba(245,158,11,.6);background:rgba(69,26,3,.26)}
+.instBox.crit{border-color:rgba(244,63,94,.65);background:rgba(76,5,25,.32)}
+.fabDock.mini .fabTog{width:auto;padding:4px 10px;gap:5px;color:#a7f3d0;border-color:rgba(16,185,129,.55);background:rgba(4,15,28,.94);box-shadow:0 6px 18px rgba(0,0,0,.55)}
+html:not(.dark) .regBar,html:not(.dark) .hzCard,html:not(.dark) .instBox{background:rgba(248,250,252,.95);border-color:#cbd5e1;color:#1e293b}
+html:not(.dark) .regBtn{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
 </style>
 </head>
 <body>
@@ -1219,48 +1246,83 @@ html:not(.dark) .benchEdRow{color:#475569}
 <!-- ======================= 03 REMBESAN ======================= -->
 <section id="sec-seep" class="sec">
 
-  <!-- ANIMASI POLA REMBESAN -->
+  <!-- ANIMASI POLA REMBESAN NORMAL VS BERBAHAYA -->
   <div class="card" id="flowAnimCard" style="padding:11px;margin-bottom:10px;min-width:0">
     <div class="flHead">
-      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#22d3ee;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-water"></i> Animasi Pola Rembesan 2D (Tubuh &amp; Pondasi)</h2>
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#22d3ee;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-water"></i> Simulasi Animasi Rembesan 2D · Normal vs Berbahaya</h2>
       <div class="flTools">
         <span class="badge b-em" id="flTreatBadge">TRENCH 11m + GROUT 12m</span>
-        <span class="badge b-cy" id="flBadge">STEADY · NWL</span>
+        <span class="badge b-cy" id="flBadge">NORMAL · NWL</span>
+        <button class="btn btn-w" id="flFloodAnimBtn" onclick="flowAnimateFlood()" style="padding:3px 9px" title="Animasikan kenaikan muka air dari Normal ke Banjir & Pori Tinggi"><i class="fa-solid fa-wave-square"></i> Simulasi Banjir</button>
         <button class="btn btn-s" id="flPlay" onclick="flowToggle()" style="padding:3px 9px"><i class="fa-solid fa-pause"></i> Jeda</button>
-        <button class="btn btn-s" onclick="flowReset()" style="padding:3px 9px"><i class="fa-solid fa-rotate-left"></i> Kembali ke NWL</button>
+        <button class="btn btn-s" onclick="flowReset()" style="padding:3px 9px"><i class="fa-solid fa-rotate-left"></i> Reset Normal</button>
       </div>
     </div>
+
+    <div class="regBar">
+      <span class="hint" style="font-weight:900;color:#e2e8f0;margin-right:2px">KONDISI SIMULASI:</span>
+      <button type="button" class="regBtn on-norm" id="regBtn_normal" onclick="flowSetRegime('normal')"><i class="fa-solid fa-shield-check"></i> Normal (NWL Tunak)</button>
+      <button type="button" class="regBtn" id="regBtn_flood" onclick="flowSetRegime('flood')"><i class="fa-solid fa-water-rise"></i> Waspada · Banjir Q1000</button>
+      <button type="button" class="regBtn" id="regBtn_highpore" onclick="flowSetRegime('highpore')"><i class="fa-solid fa-triangle-exclamation"></i> Berbahaya · Banjir + Tekanan Pori Tinggi</button>
+      <button type="button" class="regBtn" id="regBtn_piping" onclick="flowSetRegime('piping')"><i class="fa-solid fa-burst"></i> Berbahaya · Piping &amp; Kegagalan Proteksi</button>
+      <div style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap">
+        <label class="seepChk"><input type="checkbox" id="flChkPore" checked onchange="flowVisToggle()"> Tekanan Pori (u)</label>
+        <label class="seepChk"><input type="checkbox" id="flChkHaz" checked onchange="flowVisToggle()"> Daerah Rentan</label>
+        <label class="seepChk"><input type="checkbox" id="flChkInst" checked onchange="flowVisToggle()"> Instrumen</label>
+      </div>
+    </div>
+
+    <div id="flRegBanner" class="regBanner norm">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <i id="flRegIcon" class="fa-solid fa-circle-check" style="font-size:15px"></i>
+        <div style="min-width:0">
+          <div id="flRegTitle" class="font-tech" style="font-size:calc(9.8px*var(--ts));font-weight:900">KONDISI NORMAL (TUNAK · NWL)</div>
+          <div id="flRegDesc" class="hint" style="color:inherit;opacity:.92">Rembesan terkendali melalui inti kedap, cut-off &amp; drainase hilir; tekanan pori dan gradien keluar aman.</div>
+        </div>
+      </div>
+      <span id="flRegRiskBadge" class="badge b-em">RISIKO RENDAH</span>
+    </div>
+
     <div class="cvwrap cvscroll"><canvas id="cvFlow" width="1200" height="520" style="aspect-ratio:1200/520"></canvas></div>
     <div class="hint cvhint" style="margin-top:4px;display:none">Geser kanvas ke samping untuk melihat seluruh penampang.</div>
     <div class="flCtl">
-      <div class="flRow">
-        <label for="flWl">ELEVASI MUKA AIR WADUK <b id="flWlLbl">96,00 m</b></label>
-        <input id="flWl" type="range" min="76" max="100.8" step="0.1" value="96" oninput="flowSetWl(this.value)">
-        <button class="btn btn-i" onclick="flowApply()" style="padding:4px 10px"><i class="fa-solid fa-check"></i> Terapkan ke model</button>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px">
+        <div class="flRow">
+          <label for="flWl">ELEVASI WADUK <b id="flWlLbl">96,00 m</b></label>
+          <input id="flWl" type="range" min="76" max="100.9" step="0.1" value="96" oninput="flowSetWl(this.value)">
+        </div>
+        <div class="flRow">
+          <label for="flPoreMult">TEKANAN PORI / GANGGUAN <b id="flPoreLbl">1,00× (Normal)</b></label>
+          <input id="flPoreMult" type="range" min="1.0" max="2.4" step="0.05" value="1.0" oninput="flowSetPoreMult(this.value)">
+        </div>
       </div>
       <div class="flStats">
         <div class="flStat"><span>BEDA TINGGI Δh</span><b id="flDh">--</b></div>
         <div class="flStat"><span>DEBIT TOTAL q</span><b id="flQ">--</b></div>
         <div class="flStat"><span>GRADIEN KELUAR i</span><b id="flI">--</b></div>
         <div class="flStat"><span>FS PIPING</span><b id="flFs">--</b></div>
-        <div class="flStat"><span>REDUKSI PONDASI</span><b id="flRed">--</b></div>
-        <div class="flStat"><span>PARTIKEL</span><b id="flN">--</b></div>
+        <div class="flStat"><span>PORI MAKS u</span><b id="flUmax">--</b></div>
+        <div class="flStat"><span>RASIO PORI r_u</span><b id="flRu">--</b></div>
+        <div class="flStat"><span>FS HEAVE</span><b id="flHeave">--</b></div>
+        <div class="flStat"><span>INDEKS BAHAYA</span><b id="flHazIdx">--</b></div>
       </div>
       <div class="flRow">
         <label for="flSpd">KECEPATAN ANIMASI <b id="flSpdLbl">1,0×</b></label>
         <input id="flSpd" type="range" min="0.2" max="3" step="0.1" value="1" oninput="flowSpeed(this.value)">
         <label class="flChk"><input type="checkbox" id="flSync" checked onchange="flowSyncToggle()"> Ikuti muka air model</label>
+        <button class="btn btn-i" onclick="flowApply()" style="padding:4px 10px;margin-left:auto"><i class="fa-solid fa-check"></i> Terapkan Elevasi ke Model</button>
       </div>
     </div>
     <div class="legend" style="margin-top:7px">
       <span><i style="background:#fbbf24"></i>Inti / Cut-off (lambat)</span>
       <span><i style="background:#a7f3d0"></i>Filter halus</span>
       <span><i style="background:#67e8f9"></i>Filter kasar / Tirai grouting</span>
-      <span><i style="background:#22d3ee"></i>Shell / Pondasi F2 (cepat)</span>
-      <span><i style="background:#c084fc"></i>Pondasi F1/F3</span>
-      <span><i style="background:#fb7185"></i>Zona keluar</span>
+      <span><i style="background:#22d3ee"></i>Shell / F2 (cepat)</span>
+      <span><i style="background:#ef4444"></i>Tekanan Pori Tinggi / Piping / Boiling</span>
+      <span><i style="background:#f59e0b"></i>Daerah Rentan Bahaya</span>
+      <span><i style="background:#34d399;border-radius:50%"></i>Instrumen (VW / SP / VN)</span>
     </div>
-    <div class="note" style="margin-top:7px">Partikel menggunakan <b>medan kecepatan Darcy 2D (vx, vy) hasil solver FDM</b> pada tubuh bendungan sekaligus pondasi berlapis: aliran membelok turun melewati bagian bawah <b>cut-off trench / cut-off wall</b> dan <b>tirai grouting</b>, melambat drastis di inti &amp; penghalang kedap, lalu naik menuju drainase/kaki hilir.</div>
+    <div class="note" style="margin-top:7px"><b>Simulasi Fisik 2D FDM:</b> Pada kondisi <b>Normal</b>, partikel mengalir tenang melalui inti dan membelok di bawah cut-off menuju filter/toe drain. Pada kondisi <b>Berbahaya (Banjir + Tekanan Pori Tinggi)</b>, elevasi waduk naik, zona tekanan pori kritis (merah) meluas ke hilir &amp; fondasi F2, kecepatan aliran melonjak, gelembung <i>sand boiling/heave</i> muncul di kaki hilir, dan titik instrumen berubah status <b>SIAGA / AWAS</b>.</div>
   </div>
 
   <!-- PEMODELAN PONDASI, CUT-OFF TRENCH/WALL & GROUTING -->
@@ -1489,6 +1551,94 @@ html:not(.dark) .benchEdRow{color:#475569}
       </div>
       <div class="scrollbox" id="tblUpWrap" style="max-height:260px;display:none">
         <table class="tbl" id="tblUplift"><thead><tr><th>#</th><th>x (m)</th><th>Posisi</th><th>Head H (EL m)</th><th>Uplift u (kPa)</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERBANDINGAN NORMAL VS BERBAHAYA & DAERAH RENTAN BAHAYA -->
+  <div class="card" id="seepHazardCard" style="padding:11px;margin-top:10px;min-width:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(30,41,59,.9)">
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fb7185;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-radiation"></i> Perbandingan Normal vs Berbahaya &amp; Daerah Rentan Bahaya</h2>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+        <span class="badge b-em" id="hzOverallBadge">STATUS: AMAN</span>
+        <button class="btn btn-i" onclick="wordSeepageHazard()" style="padding:4px 10px"><i class="fa-solid fa-file-word"></i> Ekspor Word Rembesan &amp; Instrumen (.docx)</button>
+      </div>
+    </div>
+
+    <div class="scrollbox" style="max-height:none;margin-bottom:10px">
+      <table class="tbl" id="tblNormalVsHazard">
+        <thead>
+          <tr>
+            <th>Metrik Teknis Rembesan</th>
+            <th>Kondisi Normal (NWL)</th>
+            <th>Simulasi Aktif / Berbahaya</th>
+            <th>Delta / Ambang Batas</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="hint" style="font-weight:900;color:#fcd34d;margin-bottom:6px">IDENTIFIKASI DAERAH RENTAN BAHAYA (5 ZONA KRITIS PENAMPANG)</div>
+    <div id="hazardZoneGrid" class="hzGrid"></div>
+  </div>
+
+  <!-- BACAAN INSTRUMEN GEOTEKNIK & HIDROMETRI -->
+  <div class="card" id="seepInstrCard" style="padding:11px;margin-top:10px;min-width:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(30,41,59,.9)">
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#34d399;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-gauge"></i> Bacaan Instrumen Geoteknik &amp; Hidrometri (Normal vs Banjir/Pori Tinggi)</h2>
+      <span class="badge b-cy" id="instrAlertBadge">SEMUA INSTRUMEN NORMAL</span>
+    </div>
+
+    <div id="instrKpiGrid" class="instKpiGrid"></div>
+
+    <div class="techCols">
+      <div class="scrollbox" style="max-height:360px">
+        <table class="tbl" id="tblInstr">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Instrumen &amp; Lokasi</th>
+              <th>Normal (NWL)</th>
+              <th>Aktif / Banjir</th>
+              <th>Ambang Siaga / Awas</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="hint" style="font-weight:900;color:#7dd3fc;margin-bottom:4px">PROFIL TEKANAN PORI &amp; HEAD PIEZOMETER (NORMAL vs BERBAHAYA)</div>
+        <svg id="chInstr" class="chart" viewBox="0 0 540 230" preserveAspectRatio="none"></svg>
+        <div class="hint" style="margin-top:4px">Batang hijau/cyan = Kondisi Normal (NWL). Batang oranye/merah = Simulasi Aktif / Banjir + Tekanan Pori Tinggi. Garis putus = Ambang Awas.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALISIS TEKNIS, RISALAH, SARAN TEKNIS & KESIMPULAN REMBESAN -->
+  <div class="card" id="seepTechCard" style="padding:11px;margin-top:10px;min-width:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(30,41,59,.9)">
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#c4b5fd;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-clipboard-check"></i> Analisis Teknis, Risalah Teknis, Saran Teknis &amp; Kesimpulan</h2>
+      <span class="hint">Otomatis diperbarui sesuai kondisi simulasi (Normal / Banjir / Tekanan Pori Tinggi)</span>
+    </div>
+    <div class="techCols">
+      <div class="sub" style="padding:10px">
+        <h3 class="font-tech" style="font-size:calc(9.5px*var(--ts));font-weight:900;color:#67e8f9;text-transform:uppercase;margin:0 0 6px"><i class="fa-solid fa-microscope"></i> Analisis Teknis Mekanisme Rembesan</h3>
+        <div id="seepTechAnal" class="kb">—</div>
+      </div>
+      <div class="sub" style="padding:10px">
+        <h3 class="font-tech" style="font-size:calc(9.5px*var(--ts));font-weight:900;color:#fcd34d;text-transform:uppercase;margin:0 0 6px"><i class="fa-solid fa-file-lines"></i> Risalah Teknis Rembesan &amp; Bahaya</h3>
+        <div id="seepTechRisalah" class="kb">—</div>
+      </div>
+      <div class="sub" style="padding:10px">
+        <h3 class="font-tech" style="font-size:calc(9.5px*var(--ts));font-weight:900;color:#fda4af;text-transform:uppercase;margin:0 0 6px"><i class="fa-solid fa-screwdriver-wrench"></i> Saran Teknis &amp; Mitigasi Operasional</h3>
+        <div id="seepTechSaran" class="kb">—</div>
+      </div>
+      <div class="sub" style="padding:10px">
+        <h3 class="font-tech" style="font-size:calc(9.5px*var(--ts));font-weight:900;color:#6ee7b7;text-transform:uppercase;margin:0 0 6px"><i class="fa-solid fa-flag-checkered"></i> Kesimpulan Akhir</h3>
+        <div id="seepTechConcl" class="kb">—</div>
       </div>
     </div>
   </div>
@@ -1784,6 +1934,14 @@ html:not(.dark) .benchEdRow{color:#475569}
   </div>
 
   <div class="card" style="padding:12px;margin-top:10px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px">
+      <h3 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fb7185;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-radiation"></i> Matriks Rembesan Normal vs Berbahaya, Daerah Rentan &amp; Bacaan Instrumen</h3>
+      <button class="btn btn-i" onclick="wordSeepageHazard()" style="padding:3px 9px"><i class="fa-solid fa-file-word"></i> Ekspor Word (.docx)</button>
+    </div>
+    <div id="risSeepHazBox" class="kb">—</div>
+  </div>
+
+  <div class="card" style="padding:12px;margin-top:10px">
     <h3 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#7dd3fc;text-transform:uppercase;margin:0 0 7px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-diagram-project"></i> Alur Kerja Analisis (8 Tahap)</h3>
     <div id="risFlow" style="display:grid;gap:6px"></div>
   </div>
@@ -1794,18 +1952,21 @@ html:not(.dark) .benchEdRow{color:#475569}
     <div style="display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap">
       <div style="padding:8px;background:rgba(8,51,68,.6);border:1px solid rgba(34,211,238,.4);border-radius:9px"><i class="fa-solid fa-file-word" style="color:#67e8f9;font-size:19px"></i></div>
       <div style="flex:1 1 220px;min-width:0">
-        <h2 class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#6ee7b7;text-transform:uppercase;margin:0">Laporan Teknis Siap Unduh</h2>
-        <p class="hint" style="margin:3px 0 0;line-height:1.45">Dokumen Word (.doc) berisi tabel, angka hasil, gambar penampang, dan narasi teknis. Angka diambil langsung dari model yang sedang aktif.</p>
+        <h2 class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:#6ee7b7;text-transform:uppercase;margin:0">Laporan Teknis Word (.docx) Siap Unduh</h2>
+        <p class="hint" style="margin:3px 0 0;line-height:1.45">Dokumen Word asli (<b>.docx OOXML</b>) berisi sampul, metrik teknis, perbandingan rembesan <b>Normal vs Berbahaya (Banjir &amp; Pori Tinggi)</b>, identifikasi <b>daerah rentan bahaya</b>, <b>bacaan instrumen</b>, gambar penampang PNG tersemat, analisis, saran teknis, dan kesimpulan.</p>
       </div>
-      <button class="btn btn-p" onclick="wordFull()" style="flex:0 0 auto"><i class="fa-solid fa-download"></i> Laporan lengkap</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto">
+        <button class="btn btn-p" onclick="wordFull()"><i class="fa-solid fa-download"></i> Laporan Lengkap (.docx)</button>
+        <button class="btn btn-i" onclick="wordSeepageHazard()"><i class="fa-solid fa-water"></i> Khusus Rembesan &amp; Instrumen (.docx)</button>
+      </div>
     </div>
     <div id="wordInfo" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px"></div>
   </div>
 
   <div class="card" style="padding:12px">
-    <h3 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fcd34d;text-transform:uppercase;margin:0 0 8px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-folder-open"></i> Paket Dokumen per Bab</h3>
+    <h3 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fcd34d;text-transform:uppercase;margin:0 0 8px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-folder-open"></i> Paket Dokumen per Bab (.docx)</h3>
     <div id="wordPkg" style="display:grid;grid-template-columns:1fr;gap:7px"></div>
-    <div class="note" style="margin-top:9px">Setiap paket berisi satu bab lengkap dengan tabel dan gambar. Format .doc dapat dibuka di Microsoft Word, WPS, atau Google Docs. Untuk PDF, buka file lalu simpan sebagai PDF.</div>
+    <div class="note" style="margin-top:9px">Setiap dokumen diekspor dalam format <b>.docx</b> standar Microsoft Word (OOXML) dengan gambar PNG resolusi penuh tersemat langsung di dalam berkas, kompatibel dengan Microsoft Word, Google Docs, LibreOffice Writer, dan WPS Office.</div>
   </div>
 </section>
 <!-- ======================= 09 CHATBOT ======================= -->
@@ -2052,8 +2213,8 @@ html:not(.dark) .benchEdRow{color:#475569}
   <div class="benchEdNote">dasar <span id="benchEdBase">75,00</span> · puncak <span id="benchEdTop">101,00</span></div>
 </div>
 <!-- ======================= DOCK MELAYANG + CHAT + MUSIK ======================= -->
-<div class="fabDock" id="fabDock">
-  <button class="fabTog" id="fabTog" onclick="dockToggle()" title="Sembunyikan / tampilkan tombol"><i class="fa-solid fa-chevron-down" id="fabTogIcon"></i></button>
+<div class="fabDock mini" id="fabDock">
+  <button class="fabTog" id="fabTog" onclick="dockToggle()" title="Sembunyikan / tampilkan menu cepat"><i class="fa-solid fa-chevron-up" id="fabTogIcon"></i><span id="fabTogLbl" style="font-size:8.5px;font-weight:800;font-family:'JetBrains Mono',monospace">MENU</span></button>
   <button class="fabBtn" id="mpFab" onclick="mpOpen()" title="Player musik"><i class="fa-solid fa-music"></i><span>MUSIK</span></button>
   <button class="fabBtn" id="chatFab" onclick="fcOpen()" title="Chatbot melayang"><i class="fa-solid fa-robot"></i><span>CHAT</span></button>
   <button class="fabBtn" id="ssFab" onclick="ssToggle(true)" title="Screensaver Bumi 3D"><i class="fa-solid fa-earth-asia"></i><span>BUMI</span></button>
@@ -4690,31 +4851,40 @@ function drawZoneLabels(ctx, f, geo) {
   const fFu = st.fFu ?? st.fF;
   const fCu = st.fCu ?? st.fC;
   const items = [
-    ['inti', geo.xc0, geo.H * 0.54],
-    ['batu_u', geo.xc0 - coreHalf(geo.H * 0.35, st, geo) - fFu - fCu - 0.15 * geo.xcu, geo.H * 0.30],
-    ['fh_u', geo.xc0 - coreHalf(geo.H * 0.62, st, geo) - fFu * 0.5, geo.H * 0.62],
-    ['fh', geo.xc0 + coreHalf(geo.H * 0.52, st, geo) + st.fF * 0.5, geo.H * 0.52],
-    ['fk', geo.xc0 + coreHalf(geo.H * 0.40, st, geo) + st.fF + st.fC * 0.5, geo.H * 0.40],
-    ['batu', geo.xc0 + coreHalf(geo.H * 0.35, st, geo) + st.fF + st.fC + 0.16 * (geo.toeX - geo.xc0), geo.H * 0.30]
+    ['inti', geo.xc0, geo.H * 0.68],
+    ['fh_u', geo.xc0 - coreHalf(geo.H * 0.50, st, geo) - fFu * 0.5, geo.H * 0.50],
+    ['batu_u', geo.xc0 - coreHalf(geo.H * 0.25, st, geo) - fFu - fCu - 0.19 * geo.xcu, geo.H * 0.24],
+    ['fh', geo.xc0 + coreHalf(geo.H * 0.52, st, geo) + st.fF * 0.5, geo.H * 0.50],
+    ['fk', geo.xc0 + coreHalf(geo.H * 0.34, st, geo) + st.fF + st.fC * 0.5, geo.H * 0.34],
+    ['batu', geo.xc0 + coreHalf(geo.H * 0.20, st, geo) + st.fF + st.fC + 0.22 * (geo.toeX - geo.xc0), geo.H * 0.18]
   ];
+  const placed = [];
   ctx.save();
-  ctx.font = '8.5px JetBrains Mono,monospace';
+  ctx.font = '8px JetBrains Mono,monospace';
   items.forEach(([k, x, y]) => {
     const m = S.mats[k];
     if (!m) return;
-    const txt = `${m.short} · c′${fmt(m.c, 0)} φ′${fmt(m.phi, 0)}° γ${fmt(m.g, 1)}`;
+    const txt = `${m.short} · c′${fmt(m.c, 0)} φ′${fmt(m.phi, 0)}°`;
     const w = ctx.measureText(txt).width + 10;
-    const X = f.X(x) - w / 2, Y = f.Y(y) - 7;
-    if (X < 2 || X + w > f.W - 2) return;
-    ctx.fillStyle = 'rgba(2,10,22,.86)';
+    const h = 14;
+    let X = clamp(f.X(x) - w / 2, 4, f.W - w - 4);
+    let Y = f.Y(y) - h / 2;
+    for (let t = 0; t < 8; t++) {
+      const hit = placed.some(b => X < b.x + b.w + 4 && X + w + 4 > b.x && Y < b.y + b.h + 3 && Y + h + 3 > b.y);
+      if (!hit) break;
+      Y += h + 4;
+    }
+    if (Y + h > f.Hc - 18) Y = Math.max(8, f.Y(y) - h * 2.2);
+    placed.push({ x: X, y: Y, w, h });
+    ctx.fillStyle = 'rgba(2,10,22,.88)';
     ctx.strokeStyle = 'rgba(34,211,238,.45)';
     ctx.lineWidth = 1;
-    roundRect(ctx, X, Y, w, 15, 4); ctx.fill(); ctx.stroke();
+    roundRect(ctx, X, Y, w, h, 4); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#a7f3d0'; ctx.textAlign = 'left';
-    ctx.fillText(txt, X + 5, Y + 10.5);
+    ctx.fillText(txt, X + 5, Y + 10);
     ctx.fillStyle = 'rgba(251,191,36,.9)';
-    ctx.beginPath(); ctx.arc(X + w - 3.5, Y + 3.5, 1.6, 0, 7); ctx.fill();
-    HITS.push({ x: X, y: Y, w, h: 15, key: k });
+    ctx.beginPath(); ctx.arc(X + w - 3.5, Y + 3.5, 1.5, 0, 7); ctx.fill();
+    HITS.push({ x: X, y: Y, w, h, key: k });
   });
   ctx.restore();
 }
@@ -5222,7 +5392,7 @@ function downloadCanvas(cv, name) {
 function pngMain() { if (GEO) downloadCanvas($('cvMain'), 'Penampang_Bendungan_' + fmt0(S.damLen) + 'm.png'); }
 function pngStab() { if (GEO) downloadCanvas($('cvStab'), 'Bidang_Gelincir_' + S.scen + '.png'); }
 /* ============================================================
-   RISALAH + LAPORAN WORD
+   RISALAH + LAPORAN WORD (.DOCX OOXML ASLI)
    ============================================================ */
 function stCol(s) { return s === 'AMAN' ? '#34d399' : s === 'MARGINAL' ? '#fbbf24' : '#fb7185'; }
 
@@ -5231,14 +5401,18 @@ function buildRisalah(light) {
   const g = RES.gov.res, sp = STAT.seep, fr = STAT.free, zv = zoneVolumes(GEO);
   const col = stCol(STAT.status);
   const vol = zv.total * S.damLen / 1e6;
+  const hz = window.LAST_HAZ_REPORT || (typeof AN !== 'undefined' ? AN.report : null);
   if ($('risSummary')) $('risSummary').innerHTML = `
     <p>Bendungan tipe urugan dengan tinggi <b>${fmt(GEO.H, 1)} m</b> (EL ${fmt(S.ELf, 1)} sampai EL ${fmt(S.ELc, 1)}), panjang puncak <b>${fmt0(S.damLen)} m</b>, lebar puncak ${fmt(S.crestW, 1)} m, kemiringan hulu 1:${fmt(S.mUp, 2)} dan hilir 1:${fmt(S.mDn, 2)}. Tubuh bendungan terdiri dari inti lempung kedap, dua lapis filter, dan random batu sebagai penopang, dengan volume tubuh <b>${fmt(vol, 2)} juta m³</b>.</p>
-    <p>Hasil analisis: faktor keamanan minimum <b style="color:${col}">${fmt(g.F, 2)}</b> pada skenario <b>${g.label}</b> (kriteria ≥ ${fmt(g.crit, 2)}). Rembesan ${fmt(sp.qL, 2)} m³/hari/m atau ${fmt0(sp.Q)} m³/hari total, gradien keluar ${fmt(sp.iExit, 3)} dengan FS piping <b>${fmt(sp.fsPip, 2)}</b>. Freeboard efektif <b>${fmt(fr.fb, 2)} m</b>. Status keseluruhan: <b style="color:${col}">${STAT.status}</b>.</p>`;
+    <p>Hasil analisis: faktor keamanan minimum <b style="color:${col}">${fmt(g.F, 2)}</b> pada skenario <b>${g.label}</b> (kriteria ≥ ${fmt(g.crit, 2)}). Rembesan tunak ${fmt(sp.qL, 2)} m³/hari/m (${fmt0(sp.Q)} m³/hari total), gradien keluar ${fmt(sp.iExit, 3)} dengan FS piping <b>${fmt(sp.fsPip, 2)}</b>, dan freeboard efektif <b>${fmt(fr.fb, 2)} m</b>. Status keseluruhan desain: <b style="color:${col}">${STAT.status}</b>.${hz ? ` Pada simulasi rembesan aktif (EL ${fmt(S.ELf + hz.cur.wl, 1)} m, faktor pori ${fmt(hz.cur.poreMult, 2)}×): indeks bahaya <b>${hz.cur.hazIdx}% (${hz.cur.riskLevel})</b>, <b>${hz.nAwas}</b> sensor AWAS &amp; <b>${hz.nSiaga}</b> SIAGA.` : ''}</p>`;
 
   const nar = [];
   nar.push(`<p><b>1. Geometri dan zonasi.</b> Penampang dibentuk dari elevasi dasar EL ${fmt(S.ELf, 1)} ke puncak EL ${fmt(S.ELc, 1)}. Lebar dasar mencapai ${fmt(GEO.toeX, 1)} m, terdiri dari kaki hulu, inti tegak di tengah, filter halus ${fmt(S.fF, 1)} m dan filter kasar ${fmt(S.fC, 1)} m di kedua sisi, serta shell random batu. Inti memiliki lebar ${fmt(S.coreTopW, 1)} m di puncak dan melebar ke bawah dengan kemiringan sisi 1:${fmt(S.coreSlope, 2)}, sehingga lebar inti di dasar mencapai ${fmt(2 * coreHalf(0, S, GEO), 1)} m. Rasio luas inti terhadap seluruh tubuh adalah ${fmt((zv.area.inti || 0) / Math.max(1, zv.total) * 100, 1)}%.</p>`);
   const _fsR = sp.spec || getFoundSpec(S);
   nar.push(`<p><b>2. Rembesan 2D, Cut-Off &amp; Grouting.</b> Analisis beda hingga 2D heterogen anisotropik (FDM-SOR) pada tubuh dan pondasi berlapis (F1 ${fmt(_fsR.f1T, 1)} m, F2 ${fmt(_fsR.f2T, 1)} m, kedalaman domain ${fmt(_fsR.depth, 1)} m) dengan Δh = ${fmt(sp.dh, 1)} m menghasilkan debit total <b>${fmt(sp.qL, 3)} m³/hari/m</b> (tubuh ${fmt(sp.qBodyL, 3)} + pondasi ${fmt(sp.qFoundL, 3)} m³/hari/m; total ${fmt0(sp.Q)} m³/hari). ${_fsR.cutOn ? `Cut-off ${_fsR.cutType === 'wall' ? 'wall' : 'trench'} sedalam ${fmt(_fsR.cutDepth, 1)} m (${_fsR.keyedF3 ? 'mengunci di F3 andesit' : 'berhenti di ' + _fsR.cutBottomLayer}) menahan Δh = ${fmt(sp.dhCut, 1)} m.` : 'Belum ada cut-off.'} ${_fsR.groutOn ? `Tirai grouting ${fmt(_fsR.groutDepth, 1)} m (${_fsR.groutRows} baris, target ${fmt(_fsR.groutLu, 1)} Lu) menahan Δh = ${fmt(sp.dhGrout, 1)} m (${fmt0(sp.groutHoles)} lubang, ${fmt0(sp.groutMeters)} m bor).` : ''} ${sp.noTreat ? `Kombinasi treatment menurunkan rembesan pondasi sebesar <b>${fmt(sp.redFoundPct, 1)}%</b>.` : ''} Gradien keluar ${fmt(sp.iExit, 3)} (FS piping ${fmt(sp.fsPip, 2)}), rasio Lane creep Cw = ${fmt(sp.laneCw, 2)} (≥ ${fmt(sp.laneCrit, 1)}), dan uplift maksimum hilir inti ${fmt(sp.uMaxDn, 1)} kPa.</p>`);
+  if (hz) {
+    nar.push(`<p><b>2B. Simulasi Rembesan Berbahaya (Banjir &amp; Tekanan Pori Tinggi) &amp; Instrumen.</b> Pada kondisi simulasi aktif EL ${fmt(S.ELf + hz.cur.wl, 2)} m dengan faktor pori ${fmt(hz.cur.poreMult, 2)}×, debit meningkat dari ${fmt(hz.norm.qLEff, 2)} menjadi <b>${fmt(hz.cur.qLEff, 2)} m³/hari/m</b> (${fmt(hz.qLsC, 2)} L/s di V-Notch VN-1), gradien keluar ${fmt(hz.cur.iExitEff, 3)} (FS piping ${fmt(hz.cur.fsPipEff, 2)}, FS heave ${fmt(hz.cur.fsHeave, 2)}), rasio pori r_u maks <b>${fmt(hz.cur.ruMax, 2)}</b>, dan uplift hilir <b>${fmt(hz.cur.uMaxDnEff, 1)} kPa</b>. Status bahaya: <b>${hz.cur.riskLevel}</b> (${hz.nAwas} sensor AWAS, ${hz.nSiaga} SIAGA).</p>`);
+  }
   nar.push(`<p><b>3. Stabilitas lereng.</b> Bidang gelincir kritis pada skenario penentu berada di ${g.side === 'up' ? 'lereng hulu' : g.side === 'down' ? 'lereng hilir' : 'tubuh bendungan'}, dengan pusat (${fmt(g.xc, 1)}; ${fmt(g.yc, 1)}) m, jari-jari ${fmt(g.R, 1)} m, dan kedalaman ${fmt(g.m.maxDepth, 1)} m. Metode Bishop disederhanakan memberi FK ${fmt(g.Fb, 2)}, Fellenius ${fmt(g.Ff, 2)}, dan Janbu ${fmt(g.Fj, 2)}. Selisih antar metode ${fmt(Math.abs(g.Fb - g.Ff), 2)} menunjukkan bidang gelincir tidak terlalu sensitif terhadap asumsi gaya antar-irisan.</p>`);
   nar.push(`<p><b>4. Kondisi khusus.</b> Penurunan cepat dari EL ${fmt(S.ELnwl, 1)} ke EL ${fmt(S.ELdd, 1)} memberi FK ${fmt(RES.all.rapid ? RES.all.rapid.F : 0, 2)}. Gempa dengan koefisien kh ${fmt(S.kh, 2)} memberi FK ${fmt(RES.all.quake ? RES.all.quake.F : 0, 2)}. Akhir konstruksi dengan tekanan pori inti r_u ${fmt(S.ruCore, 2)} memberi FK ${fmt(RES.all.eoc ? RES.all.eoc.F : 0, 2)}. Tekanan pori dihitung dari garis freatik untuk kondisi tunak, dan dari rasio r_u untuk kondisi konstruksi.</p>`);
   nar.push(`<p><b>5. Freeboard.</b> Dengan kecepatan angin ${fmt(S.windU, 0)} km/jam dan fetch ${fmt(S.fetch, 1)} km, tinggi gelombang signifikan ${fmt(fr.Hs, 2)} m dan runup ${fmt(fr.R, 2)} m. Setelah dikurangi penurunan ${fmt(fr.settle, 2)} m dan cadangan gempa ${fmt(S.eqAllow, 1)} m, freeboard efektif menjadi ${fmt(fr.fb, 2)} m ${fr.ok ? 'dan memenuhi syarat minimum 1,0 m' : 'dan BELUM memenuhi syarat minimum 1,0 m'}.</p>`);
@@ -5268,39 +5442,43 @@ function buildRisalah(light) {
   if (STAT.checks.some(c => c.name.includes('Penurunan') && c.val < c.crit)) adv.push(['P1', 'Perbaiki drainase hulu', `Pasang drainage blanket di hulu atau perluas shell agar tekanan pori saat penurunan cepat turun. FK ${fmt(RES.all.rapid.F, 2)} < ${fmt(RES.all.rapid.crit, 2)}.`]);
   if (sp.fsPip < S.fsMin) adv.push(['P1', 'Perpanjang lintasan rembesan', `Perlebar inti atau tambahkan chimney filter. FS piping ${fmt(sp.fsPip, 2)} < ${fmt(S.fsMin, 1)}.`]);
   if (fr.fb < 1) adv.push(['P1', 'Naikkan puncak atau turunkan banjir', `Freeboard efektif ${fmt(fr.fb, 2)} m. Naikkan EL puncak minimal ${fmt(1 - fr.fb, 2)} m atau tambahkan parapet.`]);
+  if (hz && hz.saranList) {
+    hz.saranList.slice(0, 3).forEach(item => adv.push(item));
+  }
   if (!adv.length) adv.push(['P2', 'Pertahankan desain', 'Semua kriteria utama terpenuhi. Fokus pada kendali mutu pelaksanaan dan instrumentasi.']);
-  adv.push(['P2', 'Instrumentasi', 'Pasang piezometer di inti dan fondasi, inclinometer pada lereng hilir, serta patok penurunan di puncak. Ambang peringatan: kenaikan muka air freatik 0,5 m dari desain.']);
   adv.push(['P2', 'Kendali mutu material', `Verifikasi kepadatan lapangan ≥ 95% γd maksimum, kadar air ±2% OMC, dan permeabilitas inti ≤ ${S.mats.inti.k.toExponential(0)} m/s.`]);
   adv.push(['P3', 'Pemantauan jangka panjang', 'Lakukan evaluasi stabilitas ulang setiap 5 tahun atau setelah gempa besar, dengan pembaruan parameter dari pengujian lapangan.']);
   if ($('risAdvice')) $('risAdvice').innerHTML = adv.map(a => `<div style="display:flex;gap:7px;margin-bottom:6px"><span class="badge ${a[0] === 'P1' ? 'b-rs' : a[0] === 'P2' ? 'b-am' : 'b-cy'}" style="flex:0 0 auto">${a[0]}</span><div><b>${a[1]}.</b> ${a[2]}</div></div>`).join('');
 
   if ($('risConcl')) $('risConcl').innerHTML = `
-    <p>Berdasarkan geometri, zonasi, dan parameter yang dimodelkan, bendungan urugan ini berada pada status <b style="color:${col}">${STAT.status}</b>. Faktor keamanan penentu ${fmt(g.F, 2)} terjadi pada ${g.label.toLowerCase()} dengan kriteria ${fmt(g.crit, 2)}. Rembesan terkendali oleh inti dengan FS piping ${fmt(sp.fsPip, 2)}, dan freeboard efektif ${fmt(fr.fb, 2)} m.</p>
-    <p>${STAT.status === 'AMAN' ? 'Desain memenuhi kriteria SNI 8460:2017 dan praktik USACE untuk kondisi yang ditinjau. Rekomendasi difokuskan pada kendali mutu dan pemantauan.' : 'Diperlukan perbaikan pada butir saran P1 sebelum desain dapat diterima. Perbaikan dapat berupa penyesuaian geometri, perbaikan drainase, atau peningkatan parameter material.'}</p>`;
+    <p>Berdasarkan geometri, zonasi, dan parameter yang dimodelkan, bendungan urugan ini berada pada status <b style="color:${col}">${STAT.status}</b>. Faktor keamanan penentu ${fmt(g.F, 2)} terjadi pada ${g.label.toLowerCase()} dengan kriteria ${fmt(g.crit, 2)}. Rembesan tunak terkendali dengan FS piping ${fmt(sp.fsPip, 2)}, dan freeboard efektif ${fmt(fr.fb, 2)} m.</p>
+    ${hz ? hz.conclHTML : ''}
+    <p>${STAT.status === 'AMAN' ? 'Desain memenuhi kriteria SNI 8460:2017 dan praktik USACE untuk kondisi yang ditinjau. Rekomendasi difokuskan pada kendali mutu, operasi banjir, dan pemantauan instrumen.' : 'Diperlukan perbaikan pada butir saran P1 sebelum desain dapat diterima. Perbaikan dapat berupa penyesuaian geometri, perbaikan drainase, atau peningkatan parameter material.'}</p>`;
 
   const flow = [
     ['01', 'Pengumpulan data', 'Topografi, penyelidikan tanah, muka air, dan parameter uji lab.'],
     ['02', 'Penentuan geometri', 'Elevasi puncak, tinggi, lebar puncak, kemiringan, dan berm.'],
     ['03', 'Zonasi material', 'Inti, filter halus, filter kasar, shell, dan fondasi.'],
-    ['04', 'Analisis rembesan', 'Garis freatik, debit, gradien keluar, piping, dan filter.'],
-    ['05', 'Stabilitas statik', 'Hilir tunak, hulu NWL, dan akhir konstruksi.'],
-    ['06', 'Kondisi khusus', 'Penurunan cepat dan gempa pseudo-statik.'],
+    ['04', 'Analisis rembesan 2D FDM', 'Normal vs Banjir/Pori Tinggi, daerah rentan, piping, & filter.'],
+    ['05', 'Instrumentasi pemantauan', 'Bacaan VW Piezometer, Standpipe, TPC, V-Notch, Inclinometer.'],
+    ['06', 'Stabilitas statik & khusus', 'Hilir tunak, hulu NWL, akhir konstruksi, penurunan cepat, & gempa.'],
     ['07', 'Freeboard & proteksi', 'Runup, penurunan, cadangan gempa, dan riprap.'],
-    ['08', 'Verifikasi & laporan', 'Cek kriteria, saran perbaikan, instrumentasi, dan dokumentasi.']
+    ['08', 'Verifikasi & laporan .docx', 'Cek kriteria, saran perbaikan, instrumen, dan ekspor Word asli.']
   ];
   if ($('risFlow')) $('risFlow').innerHTML = flow.map(f => `<div style="display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;padding:5px 7px;border-radius:7px;background:rgba(2,6,23,.45);border:1px solid rgba(51,65,85,.55)"><div class="font-tech" style="font-weight:900;color:#34d399;font-size:calc(10px*var(--ts))">${f[0]}</div><div><div style="font-weight:800;color:#e2e8f0;font-size:calc(9.5px*var(--ts))">${f[1]}</div><div class="hint">${f[2]}</div></div></div>`).join('');
 }
 
-/* ------------------------------ WORD ------------------------------ */
+/* ------------------------------ WORD (.DOCX OOXML ENGINE) ------------------------------ */
 function wordInfoData() {
   const zv = zoneVolumes(GEO);
+  const hz = window.LAST_HAZ_REPORT || (typeof AN !== 'undefined' ? AN.report : null);
   return [
     ['Tinggi bendungan', fmt(GEO.H, 1) + ' m'],
     ['Panjang puncak', fmt0(S.damLen) + ' m'],
     ['Volume tubuh', fmt(zv.total * S.damLen / 1e6, 2) + ' juta m³'],
     ['FK minimum', fmt(RES.gov.F, 2) + ' (' + RES.gov.res.short + ')'],
-    ['Rembesan', fmt(STAT.seep.qL, 2) + ' m³/hari/m'],
-    ['Status', STAT.status]
+    ['Rembesan Normal / Aktif', `${fmt(STAT.seep.qL, 2)} / ${hz ? fmt(hz.cur.qLEff, 2) : fmt(STAT.seep.qL, 2)} m³/hr/m`],
+    ['Status & Bahaya', `${STAT.status}${hz ? ' · Rembesan: ' + hz.cur.riskLevel : ''}`]
   ];
 }
 function updateWordInfo() {
@@ -5308,7 +5486,7 @@ function updateWordInfo() {
   $('wordInfo').innerHTML = wordInfoData().map(d => `<div class="sub" style="padding:5px 7px"><div class="hint" style="font-size:calc(8px*var(--ts))">${d[0]}</div><div class="mono" style="font-weight:800;color:#6ee7b7;font-size:calc(9.5px*var(--ts))">${d[1]}</div></div>`).join('');
   const pk = $('wordPkg');
   if (pk) {
-    pk.innerHTML = CHAPTERS.map((c, i) => `<button class="btn btn-s" onclick="wordChapter(${i})" style="justify-content:flex-start;text-align:left"><i class="fa-solid fa-file-lines" style="color:#67e8f9"></i><span style="flex:1">${c.t}</span><span class="hint">${c.n}</span></button>`).join('');
+    pk.innerHTML = CHAPTERS.map((c, i) => `<button class="btn btn-s" onclick="wordChapter(${i})" style="justify-content:flex-start;text-align:left"><i class="fa-solid fa-file-word" style="color:#67e8f9"></i><span style="flex:1">${c.t}</span><span class="badge b-cy" style="font-size:calc(7.5px*var(--ts))">.docx</span></button>`).join('');
   }
 }
 
@@ -5316,44 +5494,57 @@ const CHAPTERS = [
   { t: 'Bab 1 · Pendahuluan dan ruang lingkup', n: '1' },
   { t: 'Bab 2 · Data, geometri, dan elevasi', n: '2' },
   { t: 'Bab 3 · Zonasi dan material', n: '3' },
-  { t: 'Bab 4 · Analisis rembesan dan piping', n: '4' },
-  { t: 'Bab 5 · Stabilitas lereng statik', n: '5' },
-  { t: 'Bab 6 · Penurunan cepat dan gempa', n: '6' },
-  { t: 'Bab 7 · Freeboard dan proteksi', n: '7' },
-  { t: 'Bab 8 · Kesimpulan dan saran', n: '8' }
+  { t: 'Bab 4 · Rembesan 2D Normal vs Berbahaya & Daerah Rentan', n: '4' },
+  { t: 'Bab 5 · Bacaan Instrumen Geoteknik & Hidrometri', n: '5' },
+  { t: 'Bab 6 · Stabilitas lereng statik', n: '6' },
+  { t: 'Bab 7 · Penurunan cepat dan gempa', n: '7' },
+  { t: 'Bab 8 · Freeboard dan proteksi', n: '8' },
+  { t: 'Bab 9 · Risalah, Saran Teknis & Kesimpulan', n: '9' }
 ];
-
-function docCSS() {
-  return `body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;line-height:1.5;margin:28px}
-  h1{font-size:19pt;color:#065f46;border-bottom:2px solid #10b981;padding-bottom:6px;margin:0 0 12px}
-  h2{font-size:14pt;color:#0f766e;margin:16px 0 6px}
-  h3{font-size:12pt;color:#334155;margin:12px 0 4px}
-  p{margin:5px 0;text-align:justify}
-  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt}
-  th{background:#d1fae5;border:1px solid #94a3b8;padding:4px 6px;text-align:left}
-  td{border:1px solid #94a3b8;padding:4px 6px}
-  .meta{font-size:9pt;color:#475569}
-  .box{border-left:4px solid #10b981;background:#f0fdf4;padding:8px 10px;margin:8px 0}
-  .warn{border-left:4px solid #f59e0b;background:#fffbeb}
-  img{max-width:100%;border:1px solid #cbd5e1;margin:6px 0}
-  .cover{text-align:center;margin-top:40px}
-  .cover h1{border:none;font-size:24pt;color:#065f46}
-  .sig{margin-top:36px;font-size:10pt}`;
-}
 
 function tblHTML(head, rows) {
   return `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function _captureCanvasPng(id, paintFn) {
+  try {
+    const cv = $(id);
+    if (!cv) return '';
+    if (paintFn) paintFn();
+    return cv.toDataURL('image/png');
+  } catch (e) { return ''; }
+}
+
+function _captureFloodHazardPng() {
+  try {
+    if (typeof AN === 'undefined' || !AN.geo) return '';
+    const prevReg = AN.regime, prevWl = AN.wl, prevPm = AN.poreMult;
+    const hzParams = _regimeStateParams('highpore');
+    AN.regime = 'highpore'; AN.wl = hzParams.wl; AN.poreMult = hzParams.poreMult;
+    flowRebuild();
+    flowDraw();
+    const url = $('cvFlow') ? $('cvFlow').toDataURL('image/png') : '';
+    AN.regime = prevReg; AN.wl = prevWl; AN.poreMult = prevPm;
+    flowRebuild();
+    flowDraw();
+    return url;
+  } catch (e) { return ''; }
 }
 
 function chapterHTML(i) {
   const g = RES.gov.res, sp = STAT.seep, fr = STAT.free, zv = zoneVolumes(GEO);
   const vol = zv.total * S.damLen / 1e6;
   const H = GEO.H;
+  const hz = window.LAST_HAZ_REPORT || computeSeepHazardAndInstruments();
+
   if (i === 0) return `<h1>Bab 1 · Pendahuluan dan Ruang Lingkup</h1>
-    <p>Laporan ini menyajikan analisis teknis bendungan tipe urugan yang mencakup geometri, zonasi material, rembesan, stabilitas lereng, pengaruh gempa, dan freeboard. Analisis dilakukan dengan metode kesetimbangan batas dan pendekatan rembesan satu dimensi melalui inti.</p>
-    <p>Ruang lingkup meliputi penampang melintang di STA 0+${fmt0(S.damLen)}, material inti lempung, filter halus dan kasar, shell random batu, serta fondasi berlapis residu, saprolit, dan andesit. Kriteria yang dipakai mengacu pada SNI 8460:2017 dan praktik USACE EM 1110-2-1902.</p>
-    <div class="box"><b>Ringkasan hasil.</b> FK minimum ${fmt(g.F, 2)} pada ${g.label}; rembesan ${fmt(sp.qL, 2)} m³/hari/m; FS piping ${fmt(sp.fsPip, 2)}; freeboard efektif ${fmt(fr.fb, 2)} m; status ${STAT.status}.</div>`;
-  if (i === 1) return `<h1>Bab 2 · Data, Geometri, dan Elevasi</h1>
+    <p>Laporan ini menyajikan analisis teknis bendungan tipe urugan yang mencakup geometri, zonasi material, analisis rembesan beda hingga 2D (FDM-SOR) untuk kondisi Normal dan Berbahaya (banjir &amp; tekanan pori tinggi), pemetaan daerah rentan bahaya, evaluasi bacaan instrumen geoteknik, stabilitas lereng kesetimbangan batas, pengaruh gempa, dan freeboard.</p>
+    <p>Ruang lingkup meliputi penampang melintang di STA 0+${fmt0(S.damLen)}, material inti lempung, filter halus dan kasar, shell random batu, serta fondasi berlapis residu (F1), saprolit (F2), dan andesit (F3). Kriteria desain mengacu pada SNI 8460:2017, Pedoman KemenPUPR, ICOLD, dan praktik USACE EM 1110-2-1901/1902.</p>
+    <div class="box"><b>Ringkasan Metrik Teknis Utama.</b> FK minimum ${fmt(g.F, 2)} pada ${g.label}; rembesan normal ${fmt(hz.norm.qLEff, 2)} m³/hari/m (FS piping ${fmt(hz.norm.fsPipEff, 2)}); rembesan simulasi aktif/berbahaya ${fmt(hz.cur.qLEff, 2)} m³/hari/m (FS piping ${fmt(hz.cur.fsPipEff, 2)}, r_u maks ${fmt(hz.cur.ruMax, 2)}, Indeks Bahaya ${hz.cur.hazIdx}% · ${hz.cur.riskLevel}); freeboard efektif ${fmt(fr.fb, 2)} m; status desain keseluruhan: <b>${STAT.status}</b>.</div>`;
+
+  if (i === 1) {
+    const imgZone = _captureCanvasPng('cvZone', paintZone);
+    return `<h1>Bab 2 · Data, Geometri, dan Elevasi</h1>
     <p>Bendungan memiliki tinggi ${fmt(H, 1)} m dari elevasi dasar EL ${fmt(S.ELf, 1)} sampai puncak EL ${fmt(S.ELc, 1)}, panjang puncak ${fmt0(S.damLen)} m, dan lebar puncak ${fmt(S.crestW, 1)} m. Lebar dasar total ${fmt(GEO.toeX, 1)} m.</p>
     ${tblHTML(['Parameter', 'Nilai', 'Satuan'], [
       ['Elevasi dasar', fmt(S.ELf, 1), 'm'], ['Elevasi puncak', fmt(S.ELc, 1), 'm'],
@@ -5364,48 +5555,69 @@ function chapterHTML(i) {
       ['Jumlah berm hulu', S.nBenchU || 0, 'buah'], ['Lebar berm hulu', fmt(S.benchWU || 0, 1), 'm'],
       ['Elevasi berm hulu', (S.benchUElev || []).length ? S.benchUElev.map(v => fmt(v, 2)).join(' / ') : '-', 'm'],
       ['Lebar dasar', fmt(GEO.toeX, 1), 'm'], ['Panjang bendungan', fmt0(S.damLen), 'm'],
-      ['NWL', fmt(S.ELnwl, 1), 'm'], ['Muka air banjir', fmt(S.ELfld, 1), 'm'],
-      ['Muka air hilir', fmt(S.ELtw, 1), 'm'], ['Target penurunan', fmt(S.ELdd, 1), 'm']
+      ['NWL (Normal)', fmt(S.ELnwl, 1), 'm'], ['Muka air banjir (Q1000)', fmt(S.ELfld, 1), 'm'],
+      ['Muka air hilir (TW)', fmt(S.ELtw, 1), 'm'], ['Target penurunan cepat', fmt(S.ELdd, 1), 'm']
     ])}
-    <img src="${$('cvZone').toDataURL()}">
-    <p class="meta">Gambar 2.1 Penampang melintang dan zonasi material.</p>`;
+    ${imgZone ? `<img src="${imgZone}">` : ''}
+    <p class="meta">Gambar 2.1 Penampang melintang dan zonasi material bendungan.</p>`;
+  }
+
   if (i === 2) return `<h1>Bab 3 · Zonasi dan Material</h1>
     <p>Tubuh bendungan terdiri dari inti lempung kedap di tengah, filter halus dan filter kasar sebagai transisi, serta random batu sebagai penopang. Inti memiliki lebar ${fmt(S.coreTopW, 1)} m di puncak dan melebar dengan kemiringan 1:${fmt(S.coreSlope, 2)}, dengan luas ${fmt(zv.area.inti || 0, 0)} m² atau ${fmt((zv.area.inti || 0) / Math.max(1, zv.total) * 100, 1)}% dari luas tubuh.</p>
     ${tblHTML(['Zona', 'γ (kN/m³)', 'c′ (kPa)', 'φ′ (°)', 'k (m/s)', 'Volume (m³)'], ZONE_ORDER.map(k => [S.mats[k].name, fmt(S.mats[k].g, 1), fmt(S.mats[k].c, 0), fmt(S.mats[k].phi, 1), S.mats[k].k.toExponential(1), fmt0(zv.vol[k] || 0)]))}
     <p>Total volume tubuh ${fmt(vol, 2)} juta m³. Inti berfungsi menahan rembesan, filter mencegah migrasi butiran, dan shell menopang stabilitas. Kriteria filter Terzaghi D15 filter / D85 inti = ${fmt(sp.ratio, 1)}.</p>`;
+
   if (i === 3) {
     const _fw = sp.spec || getFoundSpec(S);
-    return `<h1>Bab 4 · Analisis Rembesan 2D, Cut-Off &amp; Grouting Pondasi</h1>
-    <p>Analisis rembesan dilakukan menggunakan solver beda hingga 2D heterogen anisotropik (FDM-SOR) yang memodelkan tubuh bendungan, pondasi berlapis (F1 residu ${fmt(_fw.f1T, 1)} m, F2 saprolit ${fmt(_fw.f2T, 1)} m, F3 andesit terkekar hingga kedalaman ${fmt(_fw.depth, 1)} m), cut-off trench/wall, serta tirai grouting dan grouting kontak.</p>
-    ${tblHTML(['Parameter', 'Nilai', 'Keterangan'], [
-      ['Tipe / Kedalaman Cut-off', _fw.cutOn ? `${_fw.cutType === 'wall' ? 'Cut-off wall' : 'Cut-off trench'} · ${fmt(_fw.cutDepth, 1)} m` : 'Tanpa cut-off', _fw.cutOn ? `${_fw.keyedF3 ? 'Mengunci di F3' : 'Berhenti di ' + _fw.cutBottomLayer} · k=${_fw.cutK.toExponential(1)} m/s` : '-'],
-      ['Tirai Grouting', _fw.groutOn ? `${fmt(_fw.groutDepth, 1)} m · ${_fw.groutRows} baris · ${fmt(_fw.groutLu, 1)} Lu` : 'Non-aktif', _fw.groutOn ? `k=${_fw.groutK.toExponential(1)} m/s · ${fmt0(sp.groutHoles)} lubang (${fmt0(sp.groutMeters)} m)` : '-'],
-      ['Grouting Kontak', _fw.cgOn ? `${fmt(_fw.cgDepth, 1)} × ${fmt(_fw.cgWidth, 1)} m · ${fmt(_fw.cgLu, 1)} Lu` : 'Non-aktif', _fw.cgOn ? `${fmt0(sp.cgHoles)} lubang (${fmt0(sp.cgMeters)} m)` : '-'],
-      ['Debit q tubuh / q pondasi', `${fmt(sp.qBodyL, 3)} / ${fmt(sp.qFoundL, 3)} m³/hari/m`, `Total q = ${fmt(sp.qL, 3)} m³/hari/m (${fmt0(sp.Q)} m³/hari)`],
-      ['Reduksi Rembesan Pondasi', sp.noTreat ? `−${fmt(sp.redFoundPct, 1)}%` : '-', sp.noTreat ? `Tanpa treatment: ${fmt(sp.noTreat.qFoundL, 2)} m³/hari/m` : '-'],
-      ['Gradien Keluar / FS Piping', `${fmt(sp.iExit, 3)} / ${fmt(sp.fsPip, 2)}`, `Kriteria FS ≥ ${fmt(S.fsMin, 1)} (i_kritis ${fmt(sp.iCrit, 2)})`],
-      ['Lane Weighted Creep Cw', fmt(sp.laneCw, 2), `Kriteria ≥ ${fmt(sp.laneCrit, 1)}`],
-      ['Uplift Maks Hilir Inti', fmt(sp.uMaxDn, 1) + ' kPa', `Δh cut-off ${fmt(sp.dhCut, 1)} m · Δh grouting ${fmt(sp.dhGrout, 1)} m`]
+    const imgSeep = _captureCanvasPng('cvSeep', paintSeep);
+    const imgFlow = _captureFloodHazardPng();
+    return `<h1>Bab 4 · Rembesan 2D Normal vs Berbahaya &amp; Daerah Rentan Bahaya</h1>
+    <p>Analisis rembesan menggunakan solver beda hingga 2D heterogen anisotropik (FDM-SOR) untuk tubuh bendungan dan pondasi berlapis (F1 residu ${fmt(_fw.f1T, 1)} m, F2 saprolit ${fmt(_fw.f2T, 1)} m, F3 andesit hingga kedalaman ${fmt(_fw.depth, 1)} m) dengan cut-off ${_fw.cutOn ? fmt(_fw.cutDepth, 1) + ' m' : 'non-aktif'} dan tirai grouting ${_fw.groutOn ? fmt(_fw.groutDepth, 1) + ' m' : 'non-aktif'}.</p>
+    <h2>4.1 Perbandingan Metrik Teknis: Kondisi Normal vs Berbahaya (Banjir &amp; Tekanan Pori Tinggi)</h2>
+    ${tblHTML(['Metrik Teknis', 'Normal (NWL)', 'Simulasi Aktif / Berbahaya', 'Ambang / Status'], [
+      ['Elevasi Waduk', `EL ${fmt(S.ELf + hz.norm.wl, 2)} m`, `EL ${fmt(S.ELf + hz.cur.wl, 2)} m`, `Pori ${fmt(hz.cur.poreMult, 2)}×`],
+      ['Beda Tinggi Tekan Δh', `${fmt(hz.norm.dh, 2)} m`, `${fmt(hz.cur.dh, 2)} m`, `${hz.cur.riskLevel}`],
+      ['Debit Spesifik q', `${fmt(hz.norm.qLEff, 3)} m³/hr/m`, `${fmt(hz.cur.qLEff, 3)} m³/hr/m`, `Target < 5,0`],
+      ['Debit Total Q', `${fmt0(hz.norm.QEff)} m³/hr (${fmt(hz.qLsN, 2)} L/s)`, `${fmt0(hz.cur.QEff)} m³/hr (${fmt(hz.qLsC, 2)} L/s)`, `${hz.turbidC}`],
+      ['Gradien Keluar i_exit', fmt(hz.norm.iExitEff, 3), fmt(hz.cur.iExitEff, 3), `i_kritis ${fmt(hz.cur.iCrit, 2)}`],
+      ['FS Piping / FS Heave', `${fmt(hz.norm.fsPipEff, 2)} / ${fmt(hz.norm.fsHeave, 2)}`, `${fmt(hz.cur.fsPipEff, 2)} / ${fmt(hz.cur.fsHeave, 2)}`, `FS_pip ≥ ${fmt(S.fsMin, 1)}`],
+      ['Uplift Maks Hilir / r_u Maks', `${fmt(hz.norm.uMaxDnEff, 1)} kPa / ${fmt(hz.norm.ruMax, 2)}`, `${fmt(hz.cur.uMaxDnEff, 1)} kPa / ${fmt(hz.cur.ruMax, 2)}`, `r_u kritis ≥ 0,55`],
+      ['Tinggi Keluar Freatik h_exit', `${fmt(hz.norm.hExitEff, 2)} m`, `${fmt(hz.cur.hExitEff, 2)} m`, `Indeks Bahaya ${hz.cur.hazIdx}%`]
     ])}
-    <img src="${$('cvSeep').toDataURL()}">
-    <p class="meta">Gambar 4.1 Jaringan aliran 2D FDM, garis freatik, cut-off, tirai grouting, dan diagram uplift dasar pondasi.</p>
-    ${tblHTML(['Titik', 'Zona', 'x (m)', 'EL (m)'], GEO.phreatic.filter((p, k) => k % 3 === 0).map((p, k) => [k + 1, p.z, fmt(p.x, 1), fmt(p.y + S.ELf, 2)]))}`;
+    ${imgSeep ? `<img src="${imgSeep}"><p class="meta">Gambar 4.1 Jaringan aliran 2D FDM, garis freatik, cut-off, grouting, dan diagram uplift dasar pondasi.</p>` : ''}
+    ${imgFlow ? `<img src="${imgFlow}"><p class="meta">Gambar 4.2 Simulasi animasi rembesan kondisi berbahaya (banjir &amp; tekanan pori tinggi), zona rentan bahaya, dan pin instrumen.</p>` : ''}
+    <h2>4.2 Identifikasi Daerah Rentan Bahaya (5 Zona Kritis)</h2>
+    ${tblHTML(['Zona', 'Lokasi', 'Parameter Terukur', 'Status', 'Mekanisme & Mitigasi'], hz.zones.map(z => [z.id + ' · ' + z.name, z.loc, z.metric, z.status, z.mech + ' Mitigasi: ' + z.action]))}
+    <h2>4.3 Analisis Teknis Mekanisme Rembesan</h2>
+    ${hz.analisisHTML}`;
   }
-  if (i === 4) return `<h1>Bab 5 · Stabilitas Lereng Statik</h1>
-    <p>Analisis stabilitas dilakukan dengan metode Bishop disederhanakan, Fellenius, dan Janbu pada bidang gelincir lingkaran yang dicari otomatis dengan grid dan refinement. Skenario statik meliputi hilir rembesan tunak, hulu muka air normal, dan akhir konstruksi.</p>
+
+  if (i === 4) {
+    return `<h1>Bab 5 · Bacaan Instrumen Geoteknik &amp; Hidrometri</h1>
+    <p>Pemantauan instrumen dilakukan untuk memvalidasi perilaku rembesan dan tekanan pori pada kondisi Normal (NWL) maupun saat terjadi beban banjir dan tekanan pori tinggi. Ringkasan status sensor: <b>${hz.nAwas} AWAS</b>, <b>${hz.nSiaga} SIAGA</b>, dan <b>${hz.nNorm} NORMAL</b>.</p>
+    ${tblHTML(['Kode', 'Instrumen & Lokasi', 'Bacaan Normal (NWL)', 'Bacaan Aktif / Banjir', 'Ambang Siaga / Awas', 'Status'], hz.instruments.map(ins => [ins.code, `${ins.name} (${ins.loc})`, ins.dispN, ins.dispC, ins.thText, ins.status]))}
+    <div class="box ${hz.nAwas > 0 ? 'warn' : ''}"><b>Catatan Instrumen:</b> V-Notch Weir VN-1 mencatat debit ${fmt(hz.qLsC, 2)} L/detik (tinggi pelimpahan H = ${fmt(hz.hWeirC, 1)} cm, kondisi air: ${hz.turbidC}). Kenaikan pembacaan piezometer VW-P2 / VW-P3 atau SP-1 / SP-2 melebihi ambang Siaga mengindikasikan akumulasi tekanan pori berlebih atau berkurangnya efektivitas cut-off/drainase.</div>`;
+  }
+
+  if (i === 5) {
+    const imgStab = _captureCanvasPng('cvStab', paintStab);
+    return `<h1>Bab 6 · Stabilitas Lereng Statik</h1>
+    <p>Analisis stabilitas dilakukan dengan metode Bishop disederhanakan, Fellenius, dan Janbu pada bidang gelincir lingkaran yang dicari otomatis dengan grid dan refinement.</p>
     ${tblHTML(['Skenario', 'Metode', 'FK', 'Kriteria', 'Status'], Object.keys(SCEN).filter(k => k !== 'quake').map(k => { const a = RES.all[k]; return [a.label, 'Bishop', fmt(a.F, 2), fmt(a.crit, 2), a.F >= a.crit ? 'OK' : 'GAGAL']; }))}
     <p>Bidang kritis penentu: pusat (${fmt(g.xc, 1)}; ${fmt(g.yc, 1)}) m, R ${fmt(g.R, 1)} m, kedalaman ${fmt(g.m.maxDepth, 1)} m, tali busur ${fmt(g.m.chord, 1)} m. FK Bishop ${fmt(g.Fb, 2)}, Fellenius ${fmt(g.Ff, 2)}, Janbu ${fmt(g.Fj, 2)}.</p>
-    <img src="${$('cvStab').toDataURL()}">
-    <p class="meta">Gambar 5.1 Bidang gelincir kritis pada skenario terpilih.</p>`;
-  if (i === 5) return `<h1>Bab 6 · Penurunan Cepat dan Gempa</h1>
-    <p>Penurunan cepat dianalisis dengan menurunkan muka air reservoir dari EL ${fmt(S.ELnwl, 1)} ke EL ${fmt(S.ELdd, 1)} sementara tekanan pori di tubuh masih mengikuti muka air lama. Faktor disipasi diterapkan per zona: inti 1,0, filter halus 0,8, filter kasar 0,5, random batu 0,15. Hasil FK ${fmt(RES.all.rapid.F, 2)} (kriteria ${fmt(RES.all.rapid.crit, 2)}).</p>
-    <p>Gempa dianalisis dengan metode pseudo-statik, koefisien kh ${fmt(S.kh, 2)}. Gaya horizontal bekerja pada pusat massa irisan, mengurangi gaya normal dan menambah gaya penggerak. Hasil FK ${fmt(RES.all.quake.F, 2)} (kriteria ${fmt(RES.all.quake.crit, 2)}).</p>
+    ${imgStab ? `<img src="${imgStab}"><p class="meta">Gambar 6.1 Bidang gelincir kritis pada skenario terpilih.</p>` : ''}`;
+  }
+
+  if (i === 6) return `<h1>Bab 7 · Penurunan Cepat dan Gempa</h1>
+    <p>Penurunan cepat dianalisis dengan menurunkan muka air reservoir dari EL ${fmt(S.ELnwl, 1)} ke EL ${fmt(S.ELdd, 1)} sementara tekanan pori di tubuh masih mengikuti muka air lama. Hasil FK ${fmt(RES.all.rapid.F, 2)} (kriteria ${fmt(RES.all.rapid.crit, 2)}).</p>
+    <p>Gempa dianalisis dengan metode pseudo-statik, koefisien kh ${fmt(S.kh, 2)}. Hasil FK ${fmt(RES.all.quake.F, 2)} (kriteria ${fmt(RES.all.quake.crit, 2)}).</p>
     ${tblHTML(['Kondisi', 'FK', 'Kriteria', 'Status'], [
       ['Penurunan cepat', fmt(RES.all.rapid.F, 2), fmt(RES.all.rapid.crit, 2), RES.all.rapid.F >= RES.all.rapid.crit ? 'OK' : 'GAGAL'],
       ['Gempa pseudo-statik', fmt(RES.all.quake.F, 2), fmt(RES.all.quake.crit, 2), RES.all.quake.F >= RES.all.quake.crit ? 'OK' : 'GAGAL'],
       ['Akhir konstruksi', fmt(RES.all.eoc.F, 2), fmt(RES.all.eoc.crit, 2), RES.all.eoc.F >= RES.all.eoc.crit ? 'OK' : 'GAGAL']
     ])}`;
-  if (i === 6) return `<h1>Bab 7 · Freeboard dan Proteksi</h1>
+
+  if (i === 7) return `<h1>Bab 8 · Freeboard dan Proteksi</h1>
     <p>Freeboard dihitung dari selisih elevasi puncak dan muka air banjir, dikurangi runup gelombang, penurunan konsolidasi, dan cadangan gempa.</p>
     ${tblHTML(['Komponen', 'Nilai', 'Satuan'], [
       ['Selisih puncak ke banjir', fmt(fr.gross, 2), 'm'],
@@ -5415,40 +5627,329 @@ function chapterHTML(i) {
       ['Cadangan gempa', fmt(S.eqAllow, 2), 'm'],
       ['Freeboard efektif', fmt(fr.fb, 2), 'm']
     ])}
-    <p>Freeboard efektif ${fmt(fr.fb, 2)} m ${fr.ok ? 'memenuhi syarat minimum 1,0 m' : 'belum memenuhi syarat minimum 1,0 m'}. Proteksi lereng hulu disarankan riprap dengan berat butir sesuai kecepatan gelombang, dan lereng hilir ditanami vegetasi rendah untuk mengurangi erosi.</p>`;
-  return `<h1>Bab 8 · Kesimpulan dan Saran</h1>
-    <p>Status keseluruhan bendungan: <b>${STAT.status}</b>. FK minimum ${fmt(g.F, 2)} pada ${g.label} (kriteria ${fmt(g.crit, 2)}). Rembesan ${fmt(sp.qL, 2)} m³/hari/m dengan FS piping ${fmt(sp.fsPip, 2)}. Freeboard efektif ${fmt(fr.fb, 2)} m.</p>
-    <h3>Saran</h3>
-    <ul>${$('risAdvice').textContent.split('.').filter(x => x.trim().length > 20).slice(0, 6).map(x => `<li>${x.trim()}.</li>`).join('')}</ul>
-    <div class="box ${STAT.status === 'AMAN' ? '' : 'warn'}"><b>Kesimpulan.</b> ${STAT.status === 'AMAN' ? 'Desain memenuhi kriteria stabilitas, rembesan, dan freeboard untuk kondisi yang ditinjau. Fokus berikutnya adalah kendali mutu pelaksanaan dan instrumentasi.' : 'Terdapat kriteria yang belum terpenuhi. Perbaikan geometri, drainase, atau material perlu dilakukan sebelum konstruksi dilanjutkan.'}</div>`;
+    <p>Freeboard efektif ${fmt(fr.fb, 2)} m ${fr.ok ? 'memenuhi syarat minimum 1,0 m' : 'belum memenuhi syarat minimum 1,0 m'}.</p>`;
+
+  return `<h1>Bab 9 · Risalah Teknis, Saran Teknis &amp; Kesimpulan</h1>
+    <h2>9.1 Risalah Teknis</h2>
+    ${hz.risalahHTML}
+    <h2>9.2 Saran Teknis Prioritas (P1 / P2 / P3)</h2>
+    ${tblHTML(['Prioritas', 'Tindakan', 'Rekomendasi Teknis'], hz.saranList.map(s => [s[0], s[1], s[2].replace(/<[^>]+>/g, '')]))}
+    <h2>9.3 Kesimpulan</h2>
+    <div class="box ${STAT.status === 'AMAN' && hz.cur.riskCls === 'norm' ? '' : 'warn'}">${hz.conclHTML}<p><b>Kesimpulan Desain Umum:</b> Status keseluruhan desain ${STAT.status} dengan FK penentu ${fmt(g.F, 2)} (${g.label}) dan freeboard efektif ${fmt(fr.fb, 2)} m.</p></div>`;
+}
+
+/* ---------- PURE-JS OOXML (.DOCX) ZIP & XML GENERATOR ---------- */
+const _CRC32_TBL = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function _crc32(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) c = _CRC32_TBL[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function _buildZip(entries) {
+  const enc = new TextEncoder();
+  const locals = [], centrals = [];
+  let offset = 0;
+  for (const ent of entries) {
+    const nameB = enc.encode(ent.name);
+    const dataB = (ent.data instanceof Uint8Array) ? ent.data : enc.encode(String(ent.data));
+    const crc = _crc32(dataB);
+    const lh = new Uint8Array(30 + nameB.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034B50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); // UTF-8
+    lv.setUint16(8, 0, true);      // STORE
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, dataB.length, true);
+    lv.setUint32(22, dataB.length, true);
+    lv.setUint16(26, nameB.length, true);
+    lv.setUint16(28, 0, true);
+    lh.set(nameB, 30);
+    locals.push(lh, dataB);
+
+    const ch = new Uint8Array(46 + nameB.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014B50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, dataB.length, true);
+    cv.setUint32(24, dataB.length, true);
+    cv.setUint16(28, nameB.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameB, 46);
+    centrals.push(ch);
+
+    offset += lh.length + dataB.length;
+  }
+  let cdSize = 0;
+  for (const c of centrals) cdSize += c.length;
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054B50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  return new Blob([...locals, ...centrals, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+
+function _xmlEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function _b64ToU8(dataUrl) {
+  const idx = dataUrl.indexOf(',');
+  const b64 = idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+
+function _pngDims(u8) {
+  if (u8.length > 24 && u8[0] === 0x89 && u8[1] === 0x50) {
+    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    return { w: dv.getUint32(16, false), h: dv.getUint32(20, false) };
+  }
+  return { w: 1200, h: 520 };
+}
+
+function _htmlRunsToXml(el) {
+  let xml = '';
+  const walk = (node, bold, italic) => {
+    if (node.nodeType === 3) {
+      const txt = node.nodeValue.replace(/\s+/g, ' ');
+      if (!txt) return;
+      const rPr = (bold || italic) ? `<w:rPr>${bold ? '<w:b/>' : ''}${italic ? '<w:i/>' : ''}</w:rPr>` : '';
+      xml += `<w:r>${rPr}<w:t xml:space="preserve">${_xmlEsc(txt)}</w:t></w:r>`;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'br') { xml += '<w:r><w:br/></w:r>'; return; }
+    const b2 = bold || tag === 'b' || tag === 'strong';
+    const i2 = italic || tag === 'i' || tag === 'em';
+    for (const ch of node.childNodes) walk(ch, b2, i2);
+  };
+  walk(el, false, false);
+  return xml || '<w:r><w:t></w:t></w:r>';
+}
+
+function _htmlToDocxParts(htmlBody) {
+  const doc = new DOMParser().parseFromString(`<div>${htmlBody}</div>`, 'text/html');
+  const root = doc.body.firstChild;
+  const media = [];
+  let bodyXml = '';
+  let imgCounter = 0;
+
+  const addPara = (innerXml, pStyle, extraPPr) => {
+    const pPr = (pStyle || extraPPr) ? `<w:pPr>${pStyle ? `<w:pStyle w:val="${pStyle}"/>` : ''}${extraPPr || ''}</w:pPr>` : '';
+    bodyXml += `<w:p>${pPr}${innerXml}</w:p>`;
+  };
+
+  const addImg = (dataUrl) => {
+    if (!dataUrl || !dataUrl.startsWith('data:image/png')) return;
+    imgCounter++;
+    const rId = `rImg${imgCounter}`;
+    const bytes = _b64ToU8(dataUrl);
+    const dim = _pngDims(bytes);
+    const maxW_emu = 5760000; // ~16 cm = 6.3 inch
+    const cx = maxW_emu;
+    const cy = Math.round(maxW_emu * (dim.h / Math.max(1, dim.w)));
+    media.push({ rId, name: `word/media/img${imgCounter}.png`, data: bytes });
+    bodyXml += `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="100" w:after="60"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${imgCounter}" name="Img${imgCounter}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${imgCounter}" name="img${imgCounter}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+  };
+
+  const emitNode = (node) => {
+    if (node.nodeType === 3) {
+      const t = node.nodeValue.trim();
+      if (t) addPara(`<w:r><w:t>${_xmlEsc(t)}</w:t></w:r>`);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    const cls = node.className || '';
+    const stAttr = node.getAttribute('style') || '';
+
+    if (stAttr.includes('page-break-before')) {
+      bodyXml += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      return;
+    }
+    if (tag === 'img') { addImg(node.getAttribute('src')); return; }
+    if (tag === 'h1') { addPara(_htmlRunsToXml(node), 'Heading1'); return; }
+    if (tag === 'h2') { addPara(_htmlRunsToXml(node), 'Heading2'); return; }
+    if (tag === 'h3') { addPara(_htmlRunsToXml(node), 'Heading3'); return; }
+    if (tag === 'p') {
+      const extra = cls.includes('meta') ? '<w:spacing w:after="100"/><w:rPr><w:color w:val="475569"/><w:sz w:val="18"/></w:rPr>' : '';
+      addPara(_htmlRunsToXml(node), cls.includes('meta') ? 'Caption' : 'Normal', cls.includes('cover') ? '<w:jc w:val="center"/>' : '');
+      return;
+    }
+    if (tag === 'ul' || tag === 'ol') {
+      for (const li of node.children) {
+        if (li.tagName.toLowerCase() === 'li') {
+          addPara(`<w:r><w:t xml:space="preserve">• </w:t></w:r>${_htmlRunsToXml(li)}`, 'Normal', '<w:ind w:left="360"/>');
+        }
+      }
+      return;
+    }
+    if (tag === 'table') {
+      const rows = Array.from(node.querySelectorAll('tr'));
+      if (!rows.length) return;
+      const nCols = Math.max(1, rows[0].children.length);
+      const colW = Math.floor(9200 / nCols);
+      bodyXml += `<w:tbl><w:tblPr><w:tblW w:w="9200" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:color="94A3B8"/><w:left w:val="single" w:sz="4" w:color="94A3B8"/><w:bottom w:val="single" w:sz="4" w:color="94A3B8"/><w:right w:val="single" w:sz="4" w:color="94A3B8"/><w:insideH w:val="single" w:sz="4" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:color="CBD5E1"/></w:tblBorders></w:tblPr>`;
+      rows.forEach((tr, rIdx) => {
+        const isHead = tr.parentElement && tr.parentElement.tagName.toLowerCase() === 'thead' || rIdx === 0 && tr.querySelector('th');
+        bodyXml += `<w:tr>${Array.from(tr.children).map(cell => {
+          const txt = (cell.textContent || '').trim();
+          const isWarn = /WASPADA|SIAGA/i.test(txt);
+          const isBad = /BAHAYA|AWAS|GAGAL|TIDAK AMAN/i.test(txt);
+          const isOk = /^(AMAN|OK|NORMAL)$/i.test(txt);
+          const fill = isHead ? 'D1FAE5' : isBad ? 'FFE4E6' : isWarn ? 'FEF3C7' : (rIdx % 2 === 1 ? 'F8FAFC' : 'FFFFFF');
+          const txtCol = isBad ? 'BE123C' : isWarn ? 'B45309' : isOk ? '047857' : (isHead ? '065F46' : '0F172A');
+          const boldXml = (isHead || isBad || isWarn || isOk) ? '<w:b/>' : '';
+          return `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${fill}"/><w:tcMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tcMar></w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr><w:r><w:rPr>${boldXml}<w:color w:val="${txtCol}"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">${_xmlEsc(txt)}</w:t></w:r></w:p></w:tc>`;
+        }).join('')}</w:tr>`;
+      });
+      bodyXml += '</w:tbl><w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr></w:p>';
+      return;
+    }
+    if (tag === 'div' && cls.includes('box')) {
+      const isW = cls.includes('warn');
+      const fill = isW ? 'FFFBEB' : 'F0FDF4';
+      const brd = isW ? 'F59E0B' : '10B981';
+      const boxPPr = `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/><w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="${brd}"/></w:pBdr><w:ind w:left="140" w:right="100"/><w:spacing w:before="60" w:after="60"/>`;
+      const pKids = Array.from(node.children).filter(c => c.tagName && c.tagName.toLowerCase() === 'p');
+      if (pKids.length) {
+        pKids.forEach(pk => addPara(_htmlRunsToXml(pk), 'Normal', boxPPr));
+      } else {
+        addPara(_htmlRunsToXml(node), 'Normal', boxPPr);
+      }
+      return;
+    }
+    if (tag === 'div' && cls.includes('cover')) {
+      for (const ch of node.children) {
+        if (ch.tagName.toLowerCase() === 'h1') addPara(_htmlRunsToXml(ch), 'Heading1', '<w:jc w:val="center"/>');
+        else if (ch.tagName.toLowerCase() === 'div') {
+          for (const gch of ch.children) addPara(_htmlRunsToXml(gch), 'Normal', '<w:jc w:val="center"/>');
+        } else addPara(_htmlRunsToXml(ch), 'Normal', '<w:jc w:val="center"/>');
+      }
+      return;
+    }
+    for (const ch of node.childNodes) emitNode(ch);
+  };
+
+  for (const ch of root.childNodes) emitNode(ch);
+  return { bodyXml, media };
+}
+
+function buildDocxBlob(htmlBody) {
+  const { bodyXml, media } = _htmlToDocxParts(htmlBody);
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+  const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rStyle1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  ${media.map(m => `<Relationship Id="${m.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name.split('/').pop()}"/>`).join('\n  ')}
+</Relationships>`;
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="21"/><w:color w:val="1E293B"/></w:rPr></w:rPrDefault></w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr></w:style>
+  <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="200" w:after="100"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="10B981"/></w:pBdr></w:pPr><w:rPr><w:b/><w:color w:val="065F46"/><w:sz w:val="32"/></w:rPr></w:style>
+  <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="160" w:after="60"/></w:pPr><w:rPr><w:b/><w:color w:val="0F766E"/><w:sz w:val="26"/></w:rPr></w:style>
+  <w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="120" w:after="40"/></w:pPr><w:rPr><w:b/><w:color w:val="334155"/><w:sz w:val="23"/></w:rPr></w:style>
+  <w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/><w:pPr><w:jc w:val="center"/><w:spacing w:after="120"/></w:pPr><w:rPr><w:i/><w:color w:val="475569"/><w:sz w:val="18"/></w:rPr></w:style>
+</w:styles>`;
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+  <w:body>
+    ${bodyXml}
+    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+  const entries = [
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rootRels },
+    { name: 'word/_rels/document.xml.rels', data: docRels },
+    { name: 'word/styles.xml', data: stylesXml },
+    { name: 'word/document.xml', data: documentXml },
+    ...media.map(m => ({ name: m.name, data: m.data }))
+  ];
+  return _buildZip(entries);
 }
 
 function wordDoc(title, body) {
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${title}</title><style>${docCSS()}</style></head><body>${body}</body></html>`;
-  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const blob = buildDocxBlob(body);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = title.replace(/[^\w\-]+/g, '_') + '.doc';
+  a.download = title.replace(/[^\w\-]+/g, '_') + '.docx';
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
 function wordFull() {
   if (!RES) return;
-  const zv = zoneVolumes(GEO);
   const cover = `<div class="cover"><h1>LAPORAN TEKNIS BENDUNGAN TIPE URUGAN</h1>
-    <p style="font-size:14pt;color:#0f766e"><b>${S.project}</b></p>
-    <p style="font-size:13pt">Analisis Rembesan, Stabilitas Lereng, dan Freeboard</p>
+    <p><b>${S.project}</b></p>
+    <p>Analisis Rembesan Normal vs Berbahaya, Daerah Rentan, Instrumentasi, Stabilitas &amp; Freeboard</p>
     <p class="meta">${S.project} · STA 0+${fmt0(S.damLen)} · Tinggi ${fmt(GEO.H, 1)} m · Panjang ${fmt0(S.damLen)} m</p>
-    <p class="meta">Status: ${STAT.status} · FK minimum ${fmt(RES.gov.F, 2)}</p>
-    <div class="sig"><p>Disusun oleh:</p><p><b>Ir. Mohamad Hartadi</b></p><p class="meta">Civil · Geotechnical · AI Developer</p>
+    <p class="meta">Status Desain: ${STAT.status} · FK minimum ${fmt(RES.gov.F, 2)}</p>
+    <div class="sig"><p>Disusun oleh:</p><p><b>Bendungan Urugan Command Centre Pro</b></p>
     <p class="meta">${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p></div></div>
     <br clear="all" style="page-break-before:always">`;
   let body = cover;
-  for (let i = 0; i < 8; i++) body += chapterHTML(i) + '<br clear="all" style="page-break-before:always">';
-  body += `<h1>Lampiran · Data Perhitungan</h1>${tblHTML(['Parameter', 'Nilai'], wordInfoData())}
-    <p class="meta">Dokumen dihasilkan otomatis oleh Bendungan Urugan Command Centre Pro v1.0 pada ${new Date().toLocaleString('id-ID')}. Seluruh angka mengikuti model aktif saat unduhan.</p>`;
+  for (let i = 0; i < CHAPTERS.length; i++) body += chapterHTML(i) + '<br clear="all" style="page-break-before:always">';
+  body += `<h1>Lampiran · Ringkasan Data Model</h1>${tblHTML(['Parameter', 'Nilai'], wordInfoData())}
+    <p class="meta">Dokumen .docx dihasilkan otomatis oleh Bendungan Urugan Command Centre Pro pada ${new Date().toLocaleString('id-ID')}.</p>`;
   wordDoc('Laporan_Teknis_Bendungan_Urugan', body);
+}
+
+function wordSeepageHazard() {
+  if (!RES) return;
+  const cover = `<div class="cover"><h1>LAPORAN ANALISIS REMBESAN NORMAL VS BERBAHAYA &amp; INSTRUMENTASI</h1>
+    <p><b>${S.project} · STA 0+${fmt0(S.damLen)}</b></p>
+    <p class="meta">Simulasi Banjir, Tekanan Pori Tinggi, Daerah Rentan Bahaya &amp; Bacaan Sensor Geoteknik</p>
+    <p class="meta">${new Date().toLocaleString('id-ID')}</p></div>
+    <br clear="all" style="page-break-before:always">`;
+  const body = cover + chapterHTML(3) + '<br clear="all" style="page-break-before:always">' + chapterHTML(4) + '<br clear="all" style="page-break-before:always">' + chapterHTML(8);
+  wordDoc('Laporan_Rembesan_Bahaya_dan_Instrumen', body);
 }
 
 function wordChapter(i) {
@@ -6483,8 +6984,9 @@ else initApp();
 function dockToggle() {
   const d = $('fabDock'); if (!d) return;
   const mini = d.classList.toggle('mini');
-  const ic = $('fabTogIcon');
+  const ic = $('fabTogIcon'), lb = $('fabTogLbl');
   if (ic) ic.className = mini ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+  if (lb) lb.textContent = mini ? 'MENU' : 'TUTUP';
   try { localStorage.setItem('dam_dock_mini', mini ? '1' : '0'); } catch (e) {}
 }
 
@@ -6921,39 +7423,634 @@ function floatInit() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', floatInit);
 else floatInit();
 /* ============================================================
-   ANIMASI POLA REMBESAN 2D (dye tracing berbasis medan kecepatan Darcy FDM)
+   ANIMASI POLA REMBESAN 2D (NORMAL VS BERBAHAYA) + ZONA RENTAN + INSTRUMEN
    ============================================================ */
-const AN = { wl: null, geo: null, sp: null, bg: null, f: null, parts: [], playing: true, speed: 1, last: 0, raf: null, cssW: 0 };
+const AN = {
+  wl: null, regime: 'normal', poreMult: 1.0,
+  showPore: true, showHaz: true, showInst: true,
+  geo: null, sp: null, normGeo: null, normSp: null,
+  bg: null, f: null, parts: [], boilParts: [],
+  playing: true, speed: 1, last: 0, raf: null, cssW: 0,
+  floodTimer: null, report: null
+};
 
-function flowSpawn(geo) {
-  const isFound = Math.random() < 0.62;
-  const spec = (geo && geo.found) ? geo.found : getFoundSpec(S);
+function _regimeStateParams(regime, customWl, customPore) {
+  const H = Math.max(3, S.ELc - S.ELf);
+  const wlNorm = clamp(S.ELnwl, S.ELf + 1, S.ELc - 0.15);
+  const wlFlood = clamp(Math.max(S.ELfld, wlNorm + Math.min(2.0, H * 0.08)), S.ELf + 1, S.ELc - 0.15);
+  const wlCrit = clamp(Math.max(S.ELfld + 1.2, wlNorm + Math.min(3.5, H * 0.14)), S.ELf + 1, S.ELc - 0.12);
+  let wl = customWl != null ? clamp(customWl, S.ELf + 1, S.ELc - 0.1) : wlNorm;
+  let poreMult = customPore != null ? clamp(customPore, 1.0, 2.4) : 1.0;
+  const stMod = JSON.parse(JSON.stringify(S));
+  if (regime === 'normal') {
+    wl = wlNorm; poreMult = 1.0;
+  } else if (regime === 'flood') {
+    wl = wlFlood; poreMult = 1.25;
+    stMod.upSeepFactor = Math.max(stMod.upSeepFactor || 1, 1.15);
+  } else if (regime === 'highpore') {
+    wl = wlCrit; poreMult = 1.75;
+    stMod.drain = 'none'; // simulasi drainase kaki hilir tersumbat / terbebani saat banjir
+    stMod.upSeepFactor = Math.max(stMod.upSeepFactor || 1, 1.55);
+  } else if (regime === 'piping') {
+    wl = wlCrit; poreMult = 2.05;
+    stMod.drain = 'none';
+    stMod.cutType = 'none'; stMod.cutDepth = 0;
+    stMod.groutOn = false; stMod.contactGroutOn = false;
+    stMod.upSeepFactor = Math.max(stMod.upSeepFactor || 1, 1.65);
+  } else {
+    if (poreMult >= 1.55) {
+      stMod.drain = 'none';
+      stMod.upSeepFactor = Math.max(stMod.upSeepFactor || 1, 1.4);
+    } else if (poreMult >= 1.25) {
+      stMod.upSeepFactor = Math.max(stMod.upSeepFactor || 1, 1.15);
+    }
+  }
+  stMod.ELnwl = wl;
+  return { wl, poreMult, stMod };
+}
+
+function _enrichSeepMetrics(geo, sp, poreMult, stUsed) {
+  const s2 = geo.seep2d;
+  const spec = sp.spec || getFoundSpec(stUsed);
+  const gSat = (stUsed.mats && stUsed.mats.batu ? stUsed.mats.batu.g : 20.5);
+  const gSub = Math.max(8.5, gSat - GW);
+  const wlRel = s2 ? s2.wl : clamp(stUsed.ELnwl - S.ELf, 0, geo.H);
+  const twRel = s2 ? s2.tw : clamp(stUsed.ELtw - S.ELf, 0, geo.H);
+
+  // Hitung tekanan pori aktual & rasio r_u efektif di inti bawah dan zona hilir
+  let uCoreBase = 0, sigVCore = Math.max(30, geo.H * 18.5);
+  let uMaxSat = 0, ruMax = 0, xRuMax = geo.xc0, yRuMax = 0;
+  if (s2 && s2.head) {
+    const hCore = headAt2D(geo.xc0, 0.5, s2);
+    uCoreBase = GW * Math.max(0, hCore - 0.5) * poreMult;
+    for (let j = 0; j < s2.ny; j++) {
+      const y = s2.yc[j];
+      for (let i = 0; i < s2.nx; i++) {
+        const p = j * s2.nx + i;
+        if (!s2.active[p]) continue;
+        const x = s2.xc[i];
+        const h = s2.head[p];
+        const uRaw = GW * Math.max(0, h - y);
+        const uEff = uRaw * poreMult;
+        if (uEff > uMaxSat && x >= 0 && x <= geo.toeX) uMaxSat = uEff;
+        const gy = (x >= 0 && x <= geo.toeX) ? groundY(x, geo) : 0;
+        const depthSoil = Math.max(1.5, gy - y);
+        const hExt = x < geo.xc0 ? Math.max(0, wlRel - gy) : Math.max(0, twRel - gy);
+        const sigV = Math.max(25, depthSoil * (y >= 0 ? 19.5 : 20.0) + hExt * GW);
+        const uNet = Math.max(0, uEff - hExt * GW);
+        const ru = uNet / sigV;
+        if (x >= geo.xc0 - 0.08 * geo.toeX && x <= geo.toeX && y >= -spec.f1T - spec.f2T && depthSoil >= 1.5 && ru > ruMax) {
+          ruMax = ru; xRuMax = x; yRuMax = y;
+        }
+      }
+    }
+  }
+  const ruCoreBase = uCoreBase / sigVCore;
+  const uMaxDnEff = sp.uMaxDn * poreMult;
+  const iExitEff = sp.iExit * (1 + 0.45 * (poreMult - 1));
+  const fsPipEff = sp.iCrit / Math.max(1e-4, iExitEff);
+  const fsHeave = gSub / Math.max(1e-4, GW * iExitEff);
+  const qLEff = sp.qL * (1 + 0.28 * (poreMult - 1));
+  const QEff = qLEff * stUsed.damLen;
+  const hExitEff = sp.hExit + (poreMult > 1.3 ? Math.min(geo.H * 0.28, (poreMult - 1.2) * 2.4) : 0);
+  const fbRem = stUsed.ELc - (S.ELf + wlRel);
+
+  // Indeks Bahaya Rembesan (0 - 100%)
+  let haz = 0;
+  haz += clamp((S.fsMin - fsPipEff) / Math.max(1, S.fsMin), 0, 1) * 35;
+  haz += clamp((2.0 - fsHeave) / 1.5, 0, 1) * 20;
+  haz += clamp((ruMax - 0.36) / 0.36, 0, 1) * 25;
+  haz += clamp((hExitEff - Math.max(0.5, twRel + 0.4)) / Math.max(2, geo.H * 0.2), 0, 1) * 12;
+  haz += clamp((1.5 - fbRem) / 1.5, 0, 1) * 8;
+  const hazIdx = clamp(Math.round(haz), 0, 100);
+
+  let riskLevel = 'AMAN', riskCls = 'norm';
+  if (hazIdx >= 42 || fsPipEff < 2.2 || fsHeave < 1.3 || ruMax >= 0.60 || fbRem < 0.6) {
+    riskLevel = 'BERBAHAYA'; riskCls = 'crit';
+  } else if (hazIdx >= 16 || fsPipEff < S.fsMin || fsHeave < 2.0 || ruMax >= 0.44 || fbRem < 1.2) {
+    riskLevel = 'WASPADA'; riskCls = 'warn';
+  }
+
+  return {
+    ...sp, wl: wlRel, tw: twRel, poreMult, stUsed, spec,
+    qLEff, QEff, iExitEff, fsPipEff, fsHeave,
+    uMaxDnEff, uMaxSat, uCoreBase, ruCoreBase, ruMax, xRuMax, yRuMax,
+    hExitEff, fbRem, hazIdx, riskLevel, riskCls
+  };
+}
+
+function computeSeepHazardAndInstruments() {
+  if (!GEO) return null;
+  // 1. Baseline Normal (NWL, desain aktif, poreMult=1)
+  const normParams = _regimeStateParams('normal');
+  const normGeo = buildDam(normParams.stMod);
+  const normSpRaw = seepageCalc(normGeo);
+  const norm = _enrichSeepMetrics(normGeo, normSpRaw, 1.0, normParams.stMod);
+
+  // 2. Active Simulation State (Normal / Banjir / Tekanan Pori Tinggi / Piping)
+  const curParams = _regimeStateParams(AN.regime, AN.wl, AN.poreMult);
+  const curGeo = buildDam(curParams.stMod);
+  const curSpRaw = seepageCalc(curGeo);
+  const cur = _enrichSeepMetrics(curGeo, curSpRaw, curParams.poreMult, curParams.stMod);
+
+  // 3. Evaluasi 5 Daerah Rentan Bahaya
+  const twRel = Math.max(0, cur.tw);
+  const spec = cur.spec;
+  const f12Bot = -(spec.f1T + spec.f2T);
+  const xToe = curGeo.toeX;
+  const coreDnX = curGeo.xc0 + coreHalf(0, curParams.stMod, curGeo);
+
+  const z1Crit = cur.fsPipEff < 2.5 || cur.fsHeave < 1.4;
+  const z1Warn = !z1Crit && (cur.fsPipEff < S.fsMin || cur.fsHeave < 2.0);
+  const z2Breakout = cur.hExitEff - twRel;
+  const z2Crit = z2Breakout > 2.2;
+  const z2Warn = !z2Crit && z2Breakout > 0.6;
+  const z3Crit = cur.uMaxDnEff > 115 || !spec.keyedF3 && cur.iExitEff > 0.30 || !cur.laneOk && cur.laneCw < cur.laneCrit * 0.85;
+  const z3Warn = !z3Crit && (cur.uMaxDnEff > 70 || !spec.keyedF3 || !cur.laneOk);
+  const z4Crit = cur.ruCoreBase > 0.55 || cur.ratio < 3.0 || cur.ratio > 8.0;
+  const z4Warn = !z4Crit && (cur.ruCoreBase > 0.38 || cur.ratio < 4.0 || cur.ratio > 5.0);
+  const z5Crit = cur.fbRem < 0.8;
+  const z5Warn = !z5Crit && cur.fbRem < 1.5;
+
+  const zones = [
+    {
+      id: 'Z1', name: 'Kaki Hilir & Dasar Sungai (Exit Zone)',
+      x0: xToe - 10, x1: xToe + 12, y0: -4, y1: 3,
+      loc: `x = ${fmt(cur.xExitCrit, 1)} m · EL ${fmt(S.ELf, 1)} m`,
+      metric: `i_keluar = ${fmt(cur.iExitEff, 3)} | FS_piping = ${fmt(cur.fsPipEff, 2)} | FS_heave = ${fmt(cur.fsHeave, 2)}`,
+      status: z1Crit ? 'BAHAYA' : z1Warn ? 'WASPADA' : 'AMAN',
+      cls: z1Crit ? 'crit' : z1Warn ? 'warn' : 'norm',
+      mech: 'Konsentrasi gradien hidraulik ke atas (upward seepage) memicu sand boiling, heave, dan backward erosion piping.',
+      action: z1Crit || z1Warn ? 'Pasang relief well / counterweight berm berfilter (loaded inverted filter) di kaki hilir & bersihkan toe drain.' : 'Pertahankan toe drain bebas sedimen & pantau titik SP-2 dan V-Notch.'
+    },
+    {
+      id: 'Z2', name: 'Lereng Hilir & Muka Keluar Freatik',
+      x0: Math.max(curGeo.xcd + 4, xToe - 26), x1: xToe - 1, y0: 0, y1: Math.max(3, cur.hExitEff + 2),
+      loc: `x = ${fmt(xToe - 12, 1)}..${fmt(xToe, 1)} m · h_exit = ${fmt(cur.hExitEff, 2)} m`,
+      metric: `Kenaikan freatik di atas TW = +${fmt(Math.max(0, z2Breakout), 2)} m`,
+      status: z2Crit ? 'BAHAYA' : z2Warn ? 'WASPADA' : 'AMAN',
+      cls: z2Crit ? 'crit' : z2Warn ? 'warn' : 'norm',
+      mech: 'Garis freatik keluar ke permukaan lereng hilir (daylighting) menyebabkan pelunakan tanah, raveling, dan longsor dangkal (sloughing).',
+      action: z2Crit || z2Warn ? 'Aktifkan/perbaiki horizontal drainage blanket atau chimney filter; pasang riprap berfilter pada kaki lereng basah.' : 'Garis freatik tertarik turun oleh filter/drain; jaga vegetasi penutup lereng.'
+    },
+    {
+      id: 'Z3', name: 'Lapisan F2 Saprolit & Ujung Cut-Off',
+      x0: curGeo.xc0 - 12, x1: coreDnX + 26, y0: f12Bot, y1: 0,
+      loc: `x = ${fmt(coreDnX, 1)} m · EL ${fmt(S.ELf + f12Bot * 0.5, 1)} m (F2)`,
+      metric: `Uplift hilir = ${fmt(cur.uMaxDnEff, 1)} kPa | Lane Cw = ${fmt(cur.laneCw, 2)} (≥ ${fmt(cur.laneCrit, 1)})`,
+      status: z3Crit ? 'BAHAYA' : z3Warn ? 'WASPADA' : 'AMAN',
+      cls: z3Crit ? 'crit' : z3Warn ? 'warn' : 'norm',
+      mech: 'Lapisan F2 saprolit lebih permeabel (10× F1/F3); bila cut-off menggantung atau bocor terjadi aliran pintas (underseepage) & uplift tinggi.',
+      action: z3Crit || z3Warn ? 'Kunci cut-off minimal 1–2 m ke batuan dasar F3 andesit & tambah tirai grouting (target ≤ 3 Lu).' : 'Cut-off & grouting efektif memotong jalur rembesan di F2.'
+    },
+    {
+      id: 'Z4', name: 'Zona Inti & Antarmuka Inti–Filter Hilir',
+      x0: curGeo.xc0 - coreHalf(curGeo.H * 0.25, S, curGeo), x1: coreDnX + S.fF + S.fC, y0: 0, y1: curGeo.H * 0.55,
+      loc: `x = ${fmt(curGeo.xc0, 1)}..${fmt(coreDnX + S.fF, 1)} m · Dasar Inti`,
+      metric: `r_u inti = ${fmt(cur.ruCoreBase, 2)} | u_inti = ${fmt(cur.uCoreBase, 1)} kPa | D15f/D85s = ${fmt(cur.ratio, 1)}`,
+      status: z4Crit ? 'BAHAYA' : z4Warn ? 'WASPADA' : 'AMAN',
+      cls: z4Crit ? 'crit' : z4Warn ? 'warn' : 'norm',
+      mech: 'Tekanan pori berlebih menurunkan tegangan efektif σ′v (risiko hydraulic fracturing); rasio filter di luar 4–5 memicu migrasi butiran halus (suffusion).',
+      action: z4Crit || z4Warn ? 'Turunkan elevasi waduk secara terkendali (drawdown bertahap), evaluasi gradasi filter Terzaghi, & cek bacaan VW-P2/TPC-1.' : 'Inti kedap & filter Terzaghi menahan migrasi butiran dengan baik.'
+    },
+    {
+      id: 'Z5', name: 'Puncak Bendungan & Sisa Freeboard',
+      x0: curGeo.xcu, x1: curGeo.xcd, y0: curGeo.H - 2, y1: curGeo.H + 1,
+      loc: `EL Puncak ${fmt(S.ELc, 1)} m · Waduk EL ${fmt(S.ELf + cur.wl, 2)} m`,
+      metric: `Sisa Freeboard = ${fmt(cur.fbRem, 2)} m (gelombang runup ${fmt(STAT ? STAT.free.R : 1.1, 2)} m)`,
+      status: z5Crit ? 'BAHAYA' : z5Warn ? 'WASPADA' : 'AMAN',
+      cls: z5Crit ? 'crit' : z5Warn ? 'warn' : 'norm',
+      mech: 'Muka air banjir mendekati puncak meningkatkan gradien hidraulik maksimum dan risiko peluapan (overtopping) akibat runup gelombang angin.',
+      action: z5Crit || z5Warn ? 'Buka pintu pelimpah/bottom outlet untuk menahan elevasi waduk ≤ EL banjir desain; siapkan sandbag/parapet darurat.' : 'Freeboard mencukupi terhadap banjir desain & runup gelombang.'
+    }
+  ];
+
+  // 4. Hitung Bacaan 9 Instrumen Geoteknik & Hidrometri (Normal vs Aktif/Berbahaya)
+  const readPoint = (gObj, spObj, x, y, pMult) => {
+    const h = headAt2D(x, y, gObj.seep2d);
+    const u = GW * Math.max(0, h - y) * pMult;
+    const elH = S.ELf + h;
+    return { h, elH, u };
+  };
+  const xP1 = curGeo.xc0 - 0.45 * coreHalf(curGeo.H * 0.25, S, curGeo), yP1 = curGeo.H * 0.25;
+  const xP2 = curGeo.xc0, yP2 = curGeo.H * 0.14;
+  const xP3 = coreDnX + 1.5, yP3 = curGeo.H * 0.10;
+  const xSP1 = curGeo.xc0 + 0.45 * (xToe - curGeo.xc0), ySP1 = -(spec.f1T + 0.5 * spec.f2T);
+  const xSP2 = xToe - 2.0, ySP2 = -2.2;
+  const xTPC = curGeo.xc0, yTPC = 0.2;
+  const xVN = xToe + 4.0, yVN = 0.0;
+
+  const p1N = readPoint(normGeo, norm, xP1, yP1, 1.0), p1C = readPoint(curGeo, cur, xP1, yP1, cur.poreMult);
+  const p2N = readPoint(normGeo, norm, xP2, yP2, 1.0), p2C = readPoint(curGeo, cur, xP2, yP2, cur.poreMult);
+  const p3N = readPoint(normGeo, norm, xP3, yP3, 1.0), p3C = readPoint(curGeo, cur, xP3, yP3, cur.poreMult);
+  const s1N = readPoint(normGeo, norm, xSP1, ySP1, 1.0), s1C = readPoint(curGeo, cur, xSP1, ySP1, cur.poreMult);
+  const s2N = readPoint(normGeo, norm, xSP2, ySP2, 1.0), s2C = readPoint(curGeo, cur, xSP2, ySP2, cur.poreMult);
+
+  const sigV_TPC = Math.max(40, curGeo.H * 18.8);
+  const tpcN = readPoint(normGeo, norm, xTPC, yTPC, 1.0);
+  const tpcC = readPoint(curGeo, cur, xTPC, yTPC, cur.poreMult);
+  const ruTpcN = tpcN.u / sigV_TPC, ruTpcC = tpcC.u / sigV_TPC;
+
+  // V-Notch 90 deg: Q (m3/s) = 1.38 * H^(2.5) -> H_weir (cm) = 100 * (Q / 1.38)^0.4
+  const qLsN = norm.Q / 86.4, qLsC = cur.QEff / 86.4;
+  const hWeirN = 100 * Math.pow(Math.max(1e-5, (qLsN / 1000) / 1.38), 0.4);
+  const hWeirC = 100 * Math.pow(Math.max(1e-5, (qLsC / 1000) / 1.38), 0.4);
+  const turbidC = (cur.fsPipEff < 2.8 || cur.ratio > 5.5) ? 'Keruh (migrasi halus!)' : (cur.fsPipEff < S.fsMin ? 'Agak keruh' : 'Jernih');
+
+  // Inclinometer & Settlement (berdasarkan deformasi plastis terhadap FK & tekanan pori)
+  const fkRef = (RES && RES.all && RES.all.down) ? RES.all.down.F : 1.6;
+  const fkEff = Math.max(0.85, fkRef / (1 + 0.24 * (cur.poreMult - 1) + 0.08 * Math.max(0, cur.wl - norm.wl) / Math.max(1, curGeo.H) * 5));
+  const incN = 4.2 + Math.max(0, 1.8 - fkRef) * 8;
+  const incC = incN * (1 + 1.6 * Math.max(0, cur.poreMult - 1) + (fkEff < 1.3 ? (1.35 - fkEff) * 25 : 0));
+  const smN = Math.round(curGeo.H * 2.0); // ~0.2% H mm
+  const smC = Math.round(smN * (1 + 0.18 * Math.max(0, cur.poreMult - 1)));
+
+  const statusOf = (val, warnTh, critTh) => val >= critTh ? 'AWAS' : val >= warnTh ? 'SIAGA' : 'NORMAL';
+
+  const instruments = [
+    {
+      code: 'VW-P1', name: 'Piezometer Inti Hulu', x: xP1, y: yP1,
+      loc: `x=${fmt(xP1,1)}m, EL ${fmt(S.ELf+yP1,1)}m`,
+      valN: p1N.u, valC: p1C.u, unit: 'kPa',
+      dispN: `${fmt(p1N.u,1)} kPa (EL ${fmt(p1N.elH,1)})`,
+      dispC: `${fmt(p1C.u,1)} kPa (EL ${fmt(p1C.elH,1)})`,
+      warnTh: Math.max(p1N.u * 1.22, p1N.u + 18),
+      critTh: Math.max(p1N.u * 1.48, p1N.u + 42),
+      thText: `${fmt(Math.max(p1N.u * 1.22, p1N.u + 18),0)} / ${fmt(Math.max(p1N.u * 1.48, p1N.u + 42),0)} kPa`,
+      status: statusOf(p1C.u, Math.max(p1N.u * 1.22, p1N.u + 18), Math.max(p1N.u * 1.48, p1N.u + 42))
+    },
+    {
+      code: 'VW-P2', name: 'Piezometer Inti Tengah', x: xP2, y: yP2,
+      loc: `x=${fmt(xP2,1)}m, EL ${fmt(S.ELf+yP2,1)}m`,
+      valN: p2N.u, valC: p2C.u, unit: 'kPa',
+      dispN: `${fmt(p2N.u,1)} kPa (EL ${fmt(p2N.elH,1)})`,
+      dispC: `${fmt(p2C.u,1)} kPa (EL ${fmt(p2C.elH,1)})`,
+      warnTh: Math.max(p2N.u * 1.25, p2N.u + 18),
+      critTh: Math.max(p2N.u * 1.55, p2N.u + 40),
+      thText: `${fmt(Math.max(p2N.u * 1.25, p2N.u + 18),0)} / ${fmt(Math.max(p2N.u * 1.55, p2N.u + 40),0)} kPa`,
+      status: statusOf(p2C.u, Math.max(p2N.u * 1.25, p2N.u + 18), Math.max(p2N.u * 1.55, p2N.u + 40))
+    },
+    {
+      code: 'VW-P3', name: 'Piezometer Hilir Inti', x: xP3, y: yP3,
+      loc: `x=${fmt(xP3,1)}m, EL ${fmt(S.ELf+yP3,1)}m`,
+      valN: p3N.u, valC: p3C.u, unit: 'kPa',
+      dispN: `${fmt(p3N.u,1)} kPa (EL ${fmt(p3N.elH,1)})`,
+      dispC: `${fmt(p3C.u,1)} kPa (EL ${fmt(p3C.elH,1)})`,
+      warnTh: Math.max(p3N.u * 1.35, 35),
+      critTh: Math.max(p3N.u * 1.75, 65),
+      thText: `${fmt(Math.max(p3N.u * 1.35, 35),0)} / ${fmt(Math.max(p3N.u * 1.75, 65),0)} kPa`,
+      status: statusOf(p3C.u, Math.max(p3N.u * 1.35, 35), Math.max(p3N.u * 1.75, 65))
+    },
+    {
+      code: 'SP-1', name: 'Standpipe F2 Saprolit', x: xSP1, y: ySP1,
+      loc: `x=${fmt(xSP1,1)}m, EL ${fmt(S.ELf+ySP1,1)}m`,
+      valN: s1N.u, valC: s1C.u, unit: 'kPa',
+      dispN: `${fmt(s1N.u,1)} kPa (EL ${fmt(s1N.elH,1)})`,
+      dispC: `${fmt(s1C.u,1)} kPa (EL ${fmt(s1C.elH,1)})`,
+      warnTh: Math.max(s1N.u * 1.25, 85),
+      critTh: Math.max(s1N.u * 1.50, 115),
+      thText: `${fmt(Math.max(s1N.u * 1.25, 85),0)} / ${fmt(Math.max(s1N.u * 1.50, 115),0)} kPa`,
+      status: statusOf(s1C.u, Math.max(s1N.u * 1.25, 85), Math.max(s1N.u * 1.50, 115))
+    },
+    {
+      code: 'SP-2', name: 'Standpipe Kaki Hilir', x: xSP2, y: ySP2,
+      loc: `x=${fmt(xSP2,1)}m, EL ${fmt(S.ELf+ySP2,1)}m`,
+      valN: s2N.u, valC: s2C.u, unit: 'kPa',
+      dispN: `${fmt(s2N.u,1)} kPa (EL ${fmt(s2N.elH,1)})`,
+      dispC: `${fmt(s2C.u,1)} kPa (EL ${fmt(s2C.elH,1)})`,
+      warnTh: Math.max(s2N.u * 1.25, 42),
+      critTh: Math.max(s2N.u * 1.55, 60),
+      thText: `${fmt(Math.max(s2N.u * 1.25, 42),0)} / ${fmt(Math.max(s2N.u * 1.55, 60),0)} kPa`,
+      status: statusOf(s2C.u, Math.max(s2N.u * 1.25, 42), Math.max(s2N.u * 1.55, 60))
+    },
+    {
+      code: 'TPC-1', name: 'Total Pressure Cell Dasar Inti', x: xTPC, y: yTPC,
+      loc: `x=${fmt(xTPC,1)}m, EL ${fmt(S.ELf+yTPC,1)}m`,
+      valN: ruTpcN, valC: ruTpcC, unit: 'r_u',
+      dispN: `r_u ${fmt(ruTpcN,2)} (σ'v ${fmt(sigV_TPC - tpcN.u,0)} kPa)`,
+      dispC: `r_u ${fmt(ruTpcC,2)} (σ'v ${fmt(Math.max(0, sigV_TPC - tpcC.u),0)} kPa)`,
+      warnTh: 0.42, critTh: 0.58,
+      thText: `r_u 0,42 / 0,58`,
+      status: statusOf(ruTpcC, 0.42, 0.58)
+    },
+    {
+      code: 'VN-1', name: 'V-Notch Weir 90° Hilir', x: xVN, y: yVN,
+      loc: `Kolektor Hilir STA 0+${fmt0(S.damLen/2)}`,
+      valN: qLsN, valC: qLsC, unit: 'L/s',
+      dispN: `${fmt(qLsN,2)} L/s (H=${fmt(hWeirN,1)} cm · Jernih)`,
+      dispC: `${fmt(qLsC,2)} L/s (H=${fmt(hWeirC,1)} cm · ${turbidC})`,
+      warnTh: Math.max(qLsN * 1.45, 8.0),
+      critTh: Math.max(qLsN * 2.10, 15.0),
+      thText: `${fmt(Math.max(qLsN * 1.45, 8.0),1)} / ${fmt(Math.max(qLsN * 2.10, 15.0),1)} L/s`,
+      status: (cur.fsPipEff < 2.8 ? 'AWAS' : statusOf(qLsC, Math.max(qLsN * 1.45, 8.0), Math.max(qLsN * 2.10, 15.0)))
+    },
+    {
+      code: 'INC-1', name: 'Inclinometer Lereng Hilir', x: xToe - 18, y: curGeo.H * 0.25,
+      loc: `Berm Hilir x=${fmt(xToe-18,1)}m`,
+      valN: incN, valC: incC, unit: 'mm',
+      dispN: `${fmt(incN,1)} mm (stabil)`,
+      dispC: `${fmt(incC,1)} mm (FK eff ${fmt(fkEff,2)})`,
+      warnTh: 15, critTh: 30,
+      thText: `15 / 30 mm`,
+      status: statusOf(incC, 15, 30)
+    },
+    {
+      code: 'SM-1', name: 'Patok Penurunan Puncak', x: curGeo.xc0, y: curGeo.H,
+      loc: `Puncak EL ${fmt(S.ELc,1)}m`,
+      valN: smN, valC: smC, unit: 'mm',
+      dispN: `${fmt0(smN)} mm (FB ${fmt(norm.fbRem,2)} m)`,
+      dispC: `${fmt0(smC)} mm (FB ${fmt(cur.fbRem,2)} m)`,
+      warnTh: Math.max(smN * 1.3, 90),
+      critTh: Math.max(smN * 1.6, 140),
+      thText: `${fmt0(Math.max(smN * 1.3, 90))} / ${fmt0(Math.max(smN * 1.6, 140))} mm`,
+      status: cur.fbRem < 0.8 ? 'AWAS' : statusOf(smC, Math.max(smN * 1.3, 90), Math.max(smN * 1.6, 140))
+    }
+  ];
+
+  const nAwas = instruments.filter(x => x.status === 'AWAS').length;
+  const nSiaga = instruments.filter(x => x.status === 'SIAGA').length;
+  const nNorm = instruments.length - nAwas - nSiaga;
+
+  // 5. Susun Analisis Teknis, Risalah, Saran Teknis & Kesimpulan
+  const dQpct = (cur.qLEff / Math.max(1e-9, norm.qLEff) - 1) * 100;
+  const dUpct = (cur.uMaxDnEff / Math.max(1e-9, norm.uMaxDnEff) - 1) * 100;
+  const critZones = zones.filter(z => z.cls === 'crit');
+  const warnZones = zones.filter(z => z.cls === 'warn');
+
+  const analisisHTML = `
+    <p><b>1. Kondisi Normal (EL ${fmt(S.ELf + norm.wl, 2)} m, Δh = ${fmt(norm.dh, 1)} m):</b> Aliran rembesan 2D FDM menunjukkan debit spesifik <b>${fmt(norm.qLEff, 2)} m³/hari/m</b> (${fmt(qLsN, 2)} L/detik total). Gradien keluar di kaki hilir sebesar <b>i = ${fmt(norm.iExitEff, 3)}</b> memberi <b>FS piping = ${fmt(norm.fsPipEff, 2)}</b> dan <b>FS heave = ${fmt(norm.fsHeave, 2)}</b> dengan tekanan pori rasio maksimum r_u = <b>${fmt(norm.ruMax, 2)}</b>.</p>
+    <p><b>2. Kondisi Simulasi Aktif / Banjir &amp; Tekanan Pori (${cur.riskLevel} · EL ${fmt(S.ELf + cur.wl, 2)} m, Faktor Pori ${fmt(cur.poreMult, 2)}×):</b> Kenaikan muka air banjir dan akumulasi tekanan pori meningkatkan beda tinggi tekan menjadi <b>Δh = ${fmt(cur.dh, 1)} m</b>. Debit melonjak <b>${dQpct >= 0 ? '+' : ''}${fmt(dQpct, 1)}%</b> menjadi <b>${fmt(cur.qLEff, 2)} m³/hari/m</b> (${fmt(qLsC, 2)} L/s), sedangkan uplift hilir inti meningkat <b>${dUpct >= 0 ? '+' : ''}${fmt(dUpct, 1)}%</b> menjadi <b>${fmt(cur.uMaxDnEff, 1)} kPa</b> dan rasio tekanan pori mencapai <b>r_u = ${fmt(cur.ruMax, 2)}</b>.</p>
+    <p><b>3. Mekanisme Kegagalan Dominan:</b> ${cur.fsPipEff < S.fsMin ? `Gradien keluar i = ${fmt(cur.iExitEff, 3)} melebihi batas aman (FS piping ${fmt(cur.fsPipEff, 2)} < ${fmt(S.fsMin, 1)}), sehingga berisiko memicu <i>sand boiling</i> dan <i>backward erosion piping</i> di kaki hilir.` : 'Gradien keluar masih di bawah batas kritis piping namun perlu kewaspadaan terhadap konsentrasi aliran di F2 saprolit.'} ${cur.ruMax >= 0.50 ? `Tekanan pori tinggi (r_u = ${fmt(cur.ruMax, 2)}) menurunkan tegangan efektif σ′v secara signifikan dan berpotensi memicu <i>hydraulic fracturing</i> serta penurunan stabilitas lereng hilir.` : ''}</p>`;
+
+  const risalahHTML = `
+    <p>Simulasi membandingkan kondisi operasi <b>Normal (NWL EL ${fmt(S.ELf + norm.wl, 1)} m)</b> terhadap kondisi <b>${AN.regime === 'normal' ? 'Aktif' : AN.regime === 'flood' ? 'Banjir Q1000' : AN.regime === 'highpore' ? 'Banjir + Tekanan Pori Tinggi' : AN.regime === 'piping' ? 'Piping / Kegagalan Proteksi' : 'Simulasi Kustom'} (EL ${fmt(S.ELf + cur.wl, 1)} m, Pori ${fmt(cur.poreMult, 2)}×)</b>.</p>
+    <ul class="ai-ul">
+      <li><b>Indeks Bahaya Rembesan:</b> <b>${cur.hazIdx}%</b> — Status: <b style="color:${cur.riskCls === 'norm' ? '#6ee7b7' : cur.riskCls === 'warn' ? '#fcd34d' : '#fda4af'}">${cur.riskLevel}</b>.</li>
+      <li><b>Zona Paling Rentan:</b> ${critZones.length ? critZones.map(z => z.id + ' (' + z.name + ')').join('; ') : warnZones.length ? warnZones.map(z => z.id + ' (' + z.name + ')').join('; ') : 'Tidak ada zona kritis; seluruh zona aman.'}</li>
+      <li><b>Status Instrumen (9 Sensor):</b> <b>${nAwas} AWAS</b> · <b>${nSiaga} SIAGA</b> · <b>${nNorm} NORMAL</b> (V-Notch ${fmt(qLsC, 2)} L/s · ${turbidC}).</li>
+    </ul>`;
+
+  const saranList = [];
+  if (z1Crit || z1Warn) saranList.push(['P1', 'Pengamanan Kaki Hilir (Z1)', `Pasang <i>loaded inverted filter</i> / berm pemberat di kaki hilir (x=${fmt(cur.xExitCrit,1)} m) dan relief well untuk menurunkan gradien keluar dari ${fmt(cur.iExitEff,3)} agar FS piping ≥ ${fmt(S.fsMin,1)}.`]);
+  if (z2Crit || z2Warn) saranList.push(['P1', 'Kontrol Breakout Lereng Hilir (Z2)', `Bersihkan/rehabilitasi toe drain & horizontal blanket; tambahkan drainase selimut berfilter agar garis freatik tidak keluar di permukaan lereng (saat ini +${fmt(Math.max(0, z2Breakout),2)} m).`]);
+  if (z3Crit || z3Warn) saranList.push(['P1', 'Perbaikan Cut-Off & Grouting F2 (Z3)', `Pastikan cut-off mengunci ≥ 1 m ke lapisan andesit F3 dan lakukan grouting tambahan pada F2 saprolit untuk menekan uplift hilir (${fmt(cur.uMaxDnEff,1)} kPa).`]);
+  if (z4Crit || z4Warn) saranList.push(['P2', 'Mitigasi Tekanan Pori Tinggi Inti (Z4)', `Bila bacaan piezometer VW-P2/TPC-1 melewati r_u ≥ 0,42 saat banjir, operasikan pelimpah/outlet untuk drawdown bertahap dan verifikasi filter Terzaghi (4 ≤ D15f/D85s ≤ 5).`]);
+  if (z5Crit || z5Warn) saranList.push(['P1', 'Manajemen Banjir & Freeboard (Z5)', `Sisa freeboard ${fmt(cur.fbRem,2)} m menipis; lakukan pelepasan terkendali melalui spillway sebelum elevasi mencapai EL ${fmt(S.ELfld,1)} m.`]);
+  saranList.push(['P2', 'Protokol Pemantauan Instrumen', `Tingkatkan frekuensi pembacaan VW-P1..P3, SP-1..2, dan V-Notch VN-1 menjadi tiap 2–4 jam saat muka air ≥ EL ${fmt(S.ELfld,1)} m; cek kekeruhan air rembesan secara visual & turbidimeter.`]);
+  saranList.push(['P3', 'Kesiapsiagaan Darurat (RTD)', `Siapkan material sandbag, geotekstil non-woven, dan agregat filter di gudang dekat kaki bendungan untuk penanganan cepat bila terjadi <i>sand boil</i>.`]);
+
+  const saranHTML = saranList.map(a => `<div style="display:flex;gap:6px;margin-bottom:5px"><span class="badge ${a[0]==='P1'?'b-rs':a[0]==='P2'?'b-am':'b-cy'}" style="flex:0 0 auto">${a[0]}</span><div><b>${a[1]}:</b> ${a[2]}</div></div>`).join('');
+
+  const conclHTML = `
+    <p>Pada kondisi <b>Normal (EL ${fmt(S.ELf + norm.wl, 1)} m)</b>, sistem rembesan bekerja ${norm.riskLevel === 'AMAN' ? 'efektif dan aman' : 'perlu perhatian'} dengan FS piping ${fmt(norm.fsPipEff, 2)} dan q = ${fmt(norm.qLEff, 2)} m³/hari/m.</p>
+    <p>Namun pada kondisi <b>${AN.regime === 'normal' ? 'simulasi aktif' : 'banjir & tekanan pori tinggi'} (EL ${fmt(S.ELf + cur.wl, 1)} m, pori ${fmt(cur.poreMult, 2)}×)</b>, status rembesan berada pada tingkat <b style="color:${cur.riskCls === 'norm' ? '#6ee7b7' : cur.riskCls === 'warn' ? '#fcd34d' : '#fda4af'}">${cur.riskLevel} (Indeks Bahaya ${cur.hazIdx}%)</b> dengan <b>${critZones.length} zona bahaya kritis</b> dan <b>${nAwas} instrumen berstatus AWAS</b>. ${cur.riskCls === 'norm' ? 'Desain saat ini mampu menahan beban banjir dengan catatan pemantauan rutin tetap dijalankan.' : 'Tindakan mitigasi prioritas P1 (pengendalian gradien keluar kaki hilir, pemulihan fungsi drainase, penguncian cut-off di F3, serta operasi pelimpah) wajib segera dilakukan untuk mencegah kegagalan piping dan kelongsoran.'}</p>`;
+
+  const report = { norm, cur, zones, instruments, nAwas, nSiaga, nNorm, qLsN, qLsC, hWeirN, hWeirC, turbidC, fkEff, analisisHTML, risalahHTML, saranList, saranHTML, conclHTML };
+  AN.report = report;
+  window.LAST_HAZ_REPORT = report;
+  return report;
+}
+
+function renderSeepHazardAndInstruments(report) {
+  if (!report) return;
+  const { norm, cur, zones, instruments, nAwas, nSiaga, nNorm, qLsN, qLsC, turbidC, analisisHTML, risalahHTML, saranHTML, conclHTML } = report;
+
+  // 1. Update Banner & Badges
+  const ban = $('flRegBanner'), ic = $('flRegIcon'), tt = $('flRegTitle'), dd = $('flRegDesc'), rb = $('flRegRiskBadge');
+  if (ban) {
+    ban.className = 'regBanner ' + cur.riskCls;
+    if (ic) ic.className = 'fa-solid ' + (cur.riskCls === 'norm' ? 'fa-circle-check' : cur.riskCls === 'warn' ? 'fa-triangle-exclamation' : 'fa-skull-crossbones');
+    const regNames = {
+      normal: 'KONDISI NORMAL (TUNAK · NWL)',
+      flood: 'KONDISI WASPADA · BANJIR DESAIN (Q1000)',
+      highpore: 'KONDISI BERBAHAYA · BANJIR + TEKANAN PORI TINGGI',
+      piping: 'KONDISI KRITIS · PIPING & KEGAGALAN PROTEKSI',
+      custom: `SIMULASI KUSTOM · EL ${fmt(S.ELf + cur.wl, 2)} m (Pori ${fmt(cur.poreMult, 2)}×)`
+    };
+    if (tt) tt.textContent = regNames[AN.regime] || regNames.custom;
+    if (dd) dd.textContent = cur.riskCls === 'norm'
+      ? `Aliran laminar terkendali; FS piping ${fmt(cur.fsPipEff, 2)} ≥ ${fmt(S.fsMin, 1)}, r_u maks ${fmt(cur.ruMax, 2)}, semua daerah rentan aman.`
+      : cur.riskCls === 'warn'
+      ? `Debit & tekanan pori meningkat akibat banjir; FS piping ${fmt(cur.fsPipEff, 2)}, r_u ${fmt(cur.ruMax, 2)} — aktifkan pemantauan Siaga.`
+      : `BAHAYA! Tekanan pori kritis (r_u=${fmt(cur.ruMax, 2)}, u=${fmt(cur.uMaxDnEff, 1)} kPa), FS piping=${fmt(cur.fsPipEff, 2)}, potensi sand boiling & hydraulic fracturing!`;
+    if (rb) {
+      rb.textContent = `${cur.riskLevel} · INDEKS ${cur.hazIdx}%`;
+      rb.className = 'badge ' + (cur.riskCls === 'norm' ? 'b-em' : cur.riskCls === 'warn' ? 'b-am' : 'b-rs');
+    }
+  }
+  const hb = $('hzOverallBadge');
+  if (hb) {
+    hb.textContent = `STATUS: ${cur.riskLevel} (${cur.hazIdx}%)`;
+    hb.className = 'badge ' + (cur.riskCls === 'norm' ? 'b-em' : cur.riskCls === 'warn' ? 'b-am' : 'b-rs');
+  }
+
+  // 2. Tabel Perbandingan Normal vs Berbahaya
+  const tbCmp = $('tblNormalVsHazard') ? $('tblNormalVsHazard').querySelector('tbody') : null;
+  if (tbCmp) {
+    const mkRow = (lbl, vN, vC, delta, ok, warnCond) => {
+      const cls = ok ? '#6ee7b7' : warnCond ? '#fcd34d' : '#fda4af';
+      const stTxt = ok ? 'AMAN' : warnCond ? 'WASPADA' : 'BAHAYA';
+      return `<tr><td><b>${lbl}</b></td><td style="color:#6ee7b7">${vN}</td><td style="color:${cls};font-weight:800">${vC}</td><td style="color:#94a3b8">${delta}</td><td style="color:${cls};font-weight:800">${stTxt}</td></tr>`;
+    };
+    const dQ = (cur.qLEff / Math.max(1e-9, norm.qLEff) - 1) * 100;
+    const dI = (cur.iExitEff / Math.max(1e-9, norm.iExitEff) - 1) * 100;
+    const dU = (cur.uMaxDnEff / Math.max(1e-9, norm.uMaxDnEff) - 1) * 100;
+    tbCmp.innerHTML = [
+      mkRow('Elevasi Muka Air Waduk', `EL ${fmt(S.ELf + norm.wl, 2)} m`, `EL ${fmt(S.ELf + cur.wl, 2)} m`, `ΔWL ${cur.wl - norm.wl >= 0 ? '+' : ''}${fmt(cur.wl - norm.wl, 2)} m`, cur.fbRem >= 1.5, cur.fbRem >= 0.8),
+      mkRow('Beda Tinggi Tekan (Δh)', `${fmt(norm.dh, 2)} m`, `${fmt(cur.dh, 2)} m`, `${cur.dh - norm.dh >= 0 ? '+' : ''}${fmt(cur.dh - norm.dh, 2)} m`, cur.dh <= norm.dh * 1.1, cur.dh <= norm.dh * 1.25),
+      mkRow('Debit Rembesan Spesifik (q)', `${fmt(norm.qLEff, 3)} m³/hr/m`, `${fmt(cur.qLEff, 3)} m³/hr/m`, `${dQ >= 0 ? '+' : ''}${fmt(dQ, 1)}% (< 5,0)`, cur.qLEff < 5, cur.qLEff < 12),
+      mkRow('Debit Total Bendungan (Q)', `${fmt0(norm.QEff)} m³/hr (${fmt(qLsN, 2)} L/s)`, `${fmt0(cur.QEff)} m³/hr (${fmt(qLsC, 2)} L/s)`, `Q banjir ${fmt(qLsC / Math.max(0.01, qLsN), 2)}× normal`, qLsC < qLsN * 1.5, qLsC < qLsN * 2.2),
+      mkRow('Gradien Keluar (i_exit)', `${fmt(norm.iExitEff, 3)}`, `${fmt(cur.iExitEff, 3)}`, `${dI >= 0 ? '+' : ''}${fmt(dI, 1)}% (i_crit=${fmt(cur.iCrit, 2)})`, cur.fsPipEff >= S.fsMin, cur.fsPipEff >= 2.5),
+      mkRow('Faktor Keamanan Piping', `${fmt(norm.fsPipEff, 2)}`, `${fmt(cur.fsPipEff, 2)}`, `Target ≥ ${fmt(S.fsMin, 1)}`, cur.fsPipEff >= S.fsMin, cur.fsPipEff >= 2.5),
+      mkRow('Faktor Keamanan Heave', `${fmt(norm.fsHeave, 2)}`, `${fmt(cur.fsHeave, 2)}`, `Target ≥ 2,00`, cur.fsHeave >= 2.0, cur.fsHeave >= 1.35),
+      mkRow('Tekanan Pori Hilir / Uplift Maks', `${fmt(norm.uMaxDnEff, 1)} kPa`, `${fmt(cur.uMaxDnEff, 1)} kPa`, `${dU >= 0 ? '+' : ''}${fmt(dU, 1)}%`, cur.uMaxDnEff <= 75, cur.uMaxDnEff <= 115),
+      mkRow('Rasio Tekanan Pori Maks (r_u)', `${fmt(norm.ruMax, 2)}`, `${fmt(cur.ruMax, 2)}`, `Kritis ≥ 0,55`, cur.ruMax < 0.42, cur.ruMax < 0.58),
+      mkRow('Tinggi Keluar Freatik (h_exit)', `${fmt(norm.hExitEff, 2)} m`, `${fmt(cur.hExitEff, 2)} m`, `TW rel = ${fmt(Math.max(0, cur.tw), 2)} m`, cur.hExitEff <= cur.tw + 0.6, cur.hExitEff <= cur.tw + 2.0),
+      mkRow('Sisa Freeboard (FB)', `${fmt(norm.fbRem, 2)} m`, `${fmt(cur.fbRem, 2)} m`, `Minimum ≥ 1,00 m`, cur.fbRem >= 1.5, cur.fbRem >= 0.8)
+    ].join('');
+  }
+
+  // 3. 5 Daerah Rentan Bahaya
+  const hzg = $('hazardZoneGrid');
+  if (hzg) {
+    hzg.innerHTML = zones.map(z => `
+      <div class="hzCard ${z.cls}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+          <span class="font-tech" style="font-size:calc(9px*var(--ts));font-weight:900;color:${z.cls==='norm'?'#6ee7b7':z.cls==='warn'?'#fcd34d':'#fda4af'}">${z.id} · ${z.name}</span>
+          <span class="badge ${z.cls==='norm'?'b-em':z.cls==='warn'?'b-am':'b-rs'}">${z.status}</span>
+        </div>
+        <div class="mono" style="font-size:calc(8.2px*var(--ts));color:#7dd3fc">${z.loc}</div>
+        <div class="mono" style="font-size:calc(8.5px*var(--ts));font-weight:800;color:#f8fafc">${z.metric}</div>
+        <div class="hint" style="line-height:1.4"><b>Mekanisme:</b> ${z.mech}</div>
+        <div class="hint" style="line-height:1.4;color:#a7f3d0"><b>Mitigasi:</b> ${z.action}</div>
+      </div>`).join('');
+  }
+
+  // 4. Instrumen KPI & Tabel & SVG Chart
+  const ib = $('instrAlertBadge');
+  if (ib) {
+    ib.textContent = nAwas > 0 ? `${nAwas} AWAS · ${nSiaga} SIAGA` : nSiaga > 0 ? `${nSiaga} SIAGA · ${nNorm} NORMAL` : 'SEMUA INSTRUMEN NORMAL';
+    ib.className = 'badge ' + (nAwas > 0 ? 'b-rs' : nSiaga > 0 ? 'b-am' : 'b-em');
+  }
+  const ikg = $('instrKpiGrid');
+  if (ikg) {
+    ikg.innerHTML = [
+      ['TOTAL SENSOR AKTIF', `${instruments.length} Unit`, 'VW · SP · TPC · VN · INC · SM', ''],
+      ['STATUS NORMAL', `${nNorm} Unit`, 'Dalam batas operasi desain', ''],
+      ['STATUS SIAGA / AWAS', `${nSiaga} Siaga · ${nAwas} Awas`, nAwas > 0 ? 'Perlu inspeksi & mitigasi segera' : 'Pantau berkala', nAwas > 0 ? 'crit' : nSiaga > 0 ? 'warn' : ''],
+      ['V-NOTCH WEIR (VN-1)', `${fmt(qLsC, 2)} L/detik`, `Air: ${turbidC}`, nAwas > 0 ? 'crit' : '']
+    ].map(([k, v, sub, c]) => `<div class="instBox ${c}"><div class="hint" style="font-size:calc(7.8px*var(--ts));font-weight:800">${k}</div><div class="font-tech" style="font-size:calc(12px*var(--ts));font-weight:900;color:${c==='crit'?'#fda4af':c==='warn'?'#fcd34d':'#6ee7b7'}">${v}</div><div class="hint" style="font-size:calc(8px*var(--ts))">${sub}</div></div>`).join('');
+  }
+  const tbInst = $('tblInstr') ? $('tblInstr').querySelector('tbody') : null;
+  if (tbInst) {
+    tbInst.innerHTML = instruments.map(ins => {
+      const col = ins.status === 'AWAS' ? '#fda4af' : ins.status === 'SIAGA' ? '#fcd34d' : '#6ee7b7';
+      const bdg = ins.status === 'AWAS' ? 'b-rs' : ins.status === 'SIAGA' ? 'b-am' : 'b-em';
+      return `<tr>
+        <td style="font-weight:900;color:#7dd3fc">${ins.code}</td>
+        <td style="white-space:normal"><b>${ins.name}</b><br><span class="hint">${ins.loc}</span></td>
+        <td style="color:#6ee7b7">${ins.dispN}</td>
+        <td style="color:${col};font-weight:800">${ins.dispC}</td>
+        <td style="color:#94a3b8">${ins.thText}</td>
+        <td><span class="badge ${bdg}">${ins.status}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // SVG Chart untuk Piezometer VW-P1, VW-P2, VW-P3, SP-1, SP-2
+  const svgInst = $('chInstr');
+  if (svgInst) {
+    const pSensors = instruments.slice(0, 5);
+    const W = 540, H = 230, x0 = 46, x1 = W - 16, y0 = H - 34, y1 = 18;
+    const maxU = Math.max(80, ...pSensors.map(s => Math.max(s.valN, s.valC, s.critTh))) * 1.15;
+    let g = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = y1 + (y0 - y1) * i / 4;
+      const val = maxU * (1 - i / 4);
+      g += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,.15)"/>`;
+      g += `<text x="${x0 - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#7c8ea6" font-size="8.5" font-family="JetBrains Mono,monospace">${val.toFixed(0)} kPa</text>`;
+    }
+    g += `<line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" stroke="rgba(148,163,184,.45)"/>`;
+    g += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="rgba(148,163,184,.45)"/>`;
+    const slot = (x1 - x0) / pSensors.length;
+    pSensors.forEach((s, idx) => {
+      const cx = x0 + slot * (idx + 0.5);
+      const bw = Math.min(26, slot * 0.28);
+      const hN = (s.valN / maxU) * (y0 - y1);
+      const hC = (s.valC / maxU) * (y0 - y1);
+      const yTh = y0 - (s.critTh / maxU) * (y0 - y1);
+      const cCol = s.status === 'AWAS' ? '#fb7185' : s.status === 'SIAGA' ? '#fbbf24' : '#38bdf8';
+      g += `<rect x="${(cx - bw - 2).toFixed(1)}" y="${(y0 - hN).toFixed(1)}" width="${bw}" height="${hN.toFixed(1)}" rx="3" fill="#10b981" opacity=".88"/>`;
+      g += `<rect x="${(cx + 2).toFixed(1)}" y="${(y0 - hC).toFixed(1)}" width="${bw}" height="${hC.toFixed(1)}" rx="3" fill="${cCol}" opacity=".94"/>`;
+      g += `<line x1="${(cx - bw - 5).toFixed(1)}" y1="${yTh.toFixed(1)}" x2="${(cx + bw + 5).toFixed(1)}" y2="${yTh.toFixed(1)}" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.3"/>`;
+      g += `<text x="${(cx - bw/2 - 2).toFixed(1)}" y="${Math.max(12, y0 - hN - 3).toFixed(1)}" text-anchor="middle" fill="#6ee7b7" font-size="7.5" font-family="JetBrains Mono,monospace">${s.valN.toFixed(0)}</text>`;
+      g += `<text x="${(cx + bw/2 + 2).toFixed(1)}" y="${Math.max(12, y0 - hC - 3).toFixed(1)}" text-anchor="middle" fill="${cCol}" font-size="7.5" font-weight="bold" font-family="JetBrains Mono,monospace">${s.valC.toFixed(0)}</text>`;
+      g += `<text x="${cx.toFixed(1)}" y="${(y0 + 13).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="JetBrains Mono,monospace">${s.code}</text>`;
+      g += `<text x="${cx.toFixed(1)}" y="${(y0 + 23).toFixed(1)}" text-anchor="middle" fill="#7c8ea6" font-size="7" font-family="JetBrains Mono,monospace">${s.status}</text>`;
+    });
+    svgInst.innerHTML = g;
+  }
+
+  // 5. Analisis Teknis, Risalah, Saran & Kesimpulan
+  if ($('seepTechAnal')) $('seepTechAnal').innerHTML = analisisHTML;
+  if ($('seepTechRisalah')) $('seepTechRisalah').innerHTML = risalahHTML;
+  if ($('seepTechSaran')) $('seepTechSaran').innerHTML = saranHTML;
+  if ($('seepTechConcl')) $('seepTechConcl').innerHTML = conclHTML;
+  if ($('risSeepHazBox')) {
+    $('risSeepHazBox').innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin-bottom:8px">
+        <div class="sub" style="padding:6px 8px"><div class="hint">NORMAL (NWL)</div><b style="color:#6ee7b7">q=${fmt(norm.qLEff,2)} m³/hr/m · FS=${fmt(norm.fsPipEff,2)}</b></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint">SIMULASI AKTIF</div><b style="color:${cur.riskCls==='norm'?'#6ee7b7':cur.riskCls==='warn'?'#fcd34d':'#fda4af'}">q=${fmt(cur.qLEff,2)} m³/hr/m · FS=${fmt(cur.fsPipEff,2)}</b></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint">TEKANAN PORI MAKS</div><b style="color:#f472b6">r_u=${fmt(cur.ruMax,2)} · u_dn=${fmt(cur.uMaxDnEff,1)} kPa</b></div>
+        <div class="sub" style="padding:6px 8px"><div class="hint">INSTRUMEN &amp; RISIKO</div><b style="color:#fcd34d">${nAwas} AWAS / ${nSiaga} SIAGA · ${cur.riskLevel}</b></div>
+      </div>
+      ${risalahHTML}
+      <div style="margin-top:6px"><b>Ringkasan Daerah Rentan:</b> ${zones.map(z => `<span class="badge ${z.cls==='norm'?'b-em':z.cls==='warn'?'b-am':'b-rs'}" style="margin:2px 3px 2px 0">${z.id}: ${z.status}</span>`).join('')}</div>`;
+  }
+}
+
+function flowSpawn(geo, isHazard) {
+  const isFound = Math.random() < 0.60;
+  const spec = (geo && geo.found) ? geo.found : getFoundSpec(geo ? geo.st : S);
   const wl = geo ? clamp((AN.wl ?? S.ELnwl) - S.ELf, 1, geo.H) : 18;
   if (isFound) {
-    const x = -0.18 * (geo ? geo.toeX : 140) + Math.random() * 0.14 * (geo ? geo.toeX : 140);
-    const y = -0.5 - Math.random() * (spec.depth - 1.5);
-    return { x, y, type: 'found', age: Math.random() * 8, r: 0.9 + Math.random() * 1.2, trail: [] };
+    // Spawn di zona masuk pondasi hulu (F1 & F2 lebih dominan agar partikel bergerak lancar)
+    const x = -0.14 * (geo ? geo.toeX : 140) + Math.random() * 0.12 * (geo ? geo.toeX : 140);
+    const maxY = isHazard ? (spec.f1T + spec.f2T + 2.5) : (spec.depth - 2.0);
+    const y = -0.4 - Math.random() * Math.max(3, maxY);
+    return { x, y, type: 'found', age: Math.random() * 6, r: 1.0 + Math.random() * 1.2, trail: [] };
   }
-  const y = 0.8 + Math.random() * Math.max(1, wl - 1.5);
-  const x = geo ? (xUpAt(y, geo) + 0.5) : 15;
-  return { x, y, type: 'body', age: Math.random() * 8, r: 0.9 + Math.random() * 1.2, trail: [] };
+  const y = 0.6 + Math.random() * Math.max(1, wl - 1.0);
+  const x = geo ? (xUpAt(y, geo) + 0.6) : 15;
+  return { x, y, type: 'body', age: Math.random() * 6, r: 1.0 + Math.random() * 1.2, trail: [] };
+}
+
+function _drawPoreHeatmap(ctx, f, geo, poreMult) {
+  const s2 = geo.seep2d;
+  if (!s2 || !s2.head) return;
+  const spec = geo.found || getFoundSpec(geo.st);
+  ctx.save();
+  for (let j = 0; j < s2.ny; j++) {
+    const y = s2.yc[j];
+    const dy = j < s2.nf ? s2.dyF : s2.dyB;
+    const y0 = y - dy * 0.5, y1 = y + dy * 0.5;
+    const Y0 = f.Y(y1), Hpx = Math.max(1, f.Y(y0) - Y0 + 0.7);
+    for (let i = 0; i < s2.nx; i++) {
+      const p = j * s2.nx + i;
+      if (!s2.active[p]) continue;
+      const x = s2.xc[i];
+      const x0 = x - s2.dx * 0.5, x1 = x + s2.dx * 0.5;
+      if (x1 < f.xmin || x0 > f.xmax) continue;
+      const h = s2.head[p];
+      if (y > 0 && h < y - 0.1) continue; // zona tak jenuh
+      const u = GW * Math.max(0, h - y) * poreMult;
+      if (u < 2) continue;
+      const gy = (x >= 0 && x <= geo.toeX) ? groundY(x, geo) : 0;
+      const sigV = Math.max(15, (gy - y) * (y >= 0 ? 19.5 : 20.0));
+      const ru = u / sigV;
+      let fill;
+      if (ru >= 0.52 || (poreMult >= 1.5 && u > 130 && x > geo.xc0 - 6)) {
+        const a = clamp(0.28 + (ru - 0.45) * 0.55, 0.28, 0.56);
+        fill = `rgba(239,68,68,${a.toFixed(3)})`;
+      } else if (ru >= 0.32 || u > 95) {
+        const a = clamp(0.16 + (ru - 0.25) * 0.35, 0.16, 0.34);
+        fill = `rgba(245,158,11,${a.toFixed(3)})`;
+      } else {
+        const a = clamp(0.06 + ru * 0.25, 0.06, 0.18);
+        fill = `rgba(34,211,238,${a.toFixed(3)})`;
+      }
+      ctx.fillStyle = fill;
+      ctx.fillRect(f.X(x0), Y0, Math.max(1, f.X(x1) - f.X(x0) + 0.6), Hpx);
+    }
+  }
+  ctx.restore();
 }
 
 function flowRebuild() {
   const cv = $('cvFlow'); if (!cv) return;
   const sync = $('flSync') ? $('flSync').checked : true;
-  if (AN.wl === null || sync) AN.wl = S.ELnwl;
-  AN.wl = clamp(AN.wl, S.ELf + 1, S.ELc - 0.2);
-  const wl = $('flWl');
-  if (wl) { wl.min = (S.ELf + 1).toFixed(1); wl.max = (S.ELc - 0.2).toFixed(1); wl.value = AN.wl.toFixed(1); }
+  if (AN.wl === null || (sync && AN.regime === 'normal')) AN.wl = S.ELnwl;
+  const rp = _regimeStateParams(AN.regime, AN.wl, AN.poreMult);
+  AN.wl = rp.wl;
+  AN.poreMult = rp.poreMult;
+
+  const wlEl = $('flWl');
+  if (wlEl) { wlEl.min = (S.ELf + 1).toFixed(1); wlEl.max = (S.ELc - 0.1).toFixed(1); wlEl.value = AN.wl.toFixed(1); }
   const lbl = $('flWlLbl'); if (lbl) lbl.textContent = fmt(AN.wl, 2) + ' m';
-  const stAn = { ...S, ELnwl: AN.wl };
-  AN.geo = buildDam(stAn);
-  AN.sp = seepageCalc(AN.geo);
+  const pmEl = $('flPoreMult'); if (pmEl) pmEl.value = AN.poreMult.toFixed(2);
+  const plbl = $('flPoreLbl');
+  if (plbl) plbl.textContent = `${fmt(AN.poreMult, 2)}× (${AN.poreMult >= 1.55 ? 'Tinggi/Bahaya' : AN.poreMult >= 1.2 ? 'Meningkat' : 'Normal'})`;
+
+  const report = computeSeepHazardAndInstruments();
+  AN.geo = buildDam(rp.stMod);
+  AN.sp = report ? report.cur : _enrichSeepMetrics(AN.geo, seepageCalc(AN.geo), AN.poreMult, rp.stMod);
+  AN.normGeo = report ? buildDam(_regimeStateParams('normal').stMod) : AN.geo;
+  AN.normSp = report ? report.norm : AN.sp;
+
   AN.cssW = cv.parentElement ? cv.parentElement.clientWidth : 0;
-  const cssW = cv.clientWidth || 800;
-  const W = Math.round(clamp(cssW, 560, 1500));
-  const Hc = Math.round(clamp(W * 0.40, 260, 520));
+  const cssW = cv.clientWidth || 960;
+  const W = Math.round(clamp(cssW, 640, 1500));
+  const Hc = Math.round(clamp(W * 0.42, 290, 540));
   cv.width = W; cv.height = Hc;
   cv.style.aspectRatio = W + ' / ' + Hc;
   const f = frameOf(cv, AN.geo, 1, 0, 0);
@@ -6966,29 +8063,37 @@ function flowRebuild() {
   drawFoundation(bctx, bf, AN.geo);
   drawBody(bctx, bf, AN.geo);
   drawWater(bctx, bf, AN.geo);
+  if (AN.showPore) _drawPoreHeatmap(bctx, bf, AN.geo, AN.poreMult);
   drawFlowNet(bctx, bf, AN.geo, { showEq: true, showStr: false });
-  drawPhreatic(bctx, bf, AN.geo);
+  drawPhreatic(bctx, bf, AN.geo, AN.sp.riskCls === 'crit' ? '#fb7185' : '#fbbf24');
   drawDims(bctx, bf, AN.geo);
+
+  // Label bersih tanpa tumpang tindih
   bctx.save();
   bctx.font = 'bold 9px JetBrains Mono,monospace';
   bctx.textAlign = 'left';
-  bctx.fillStyle = 'rgba(167,243,208,.9)';
-  bctx.fillText('WADUK', bf.X(bf.xmin) + 8, bf.Y(AN.geo.H * 0.72));
+  bctx.fillStyle = 'rgba(167,243,208,.92)';
+  bctx.fillText('WADUK', bf.X(bf.xmin) + 10, bf.Y(AN.geo.H * 0.42));
   bctx.textAlign = 'center';
   bctx.fillStyle = 'rgba(251,191,36,.95)';
-  bctx.fillText('INTI', bf.X(AN.geo.xc0), bf.Y(AN.geo.H * 0.30));
+  bctx.fillText('INTI KEDAP', bf.X(AN.geo.xc0), bf.Y(AN.geo.H * 0.62));
   bctx.fillStyle = 'rgba(103,232,249,.9)';
-  bctx.fillText('FILTER', bf.X(AN.geo.xc0 + coreHalf(AN.geo.H * 0.3, S, AN.geo) + S.fF + S.fC * 0.5), bf.Y(AN.geo.H * 0.14));
-  bctx.fillStyle = 'rgba(226,232,240,.8)';
-  bctx.fillText('HILIR', bf.X(AN.geo.toeX * 0.93), bf.Y(AN.geo.H * 0.2));
+  bctx.fillText('FILTER', bf.X(AN.geo.xc0 + coreHalf(AN.geo.H * 0.35, rp.stMod, AN.geo) + rp.stMod.fF + rp.stMod.fC * 0.5), bf.Y(AN.geo.H * 0.35));
+  bctx.fillStyle = 'rgba(226,232,240,.85)';
+  bctx.fillText('KAKI HILIR', bf.X(AN.geo.toeX * 0.92), bf.Y(AN.geo.H * 0.28));
   bctx.restore();
+
   AN.bg = bg;
-  const dhf = clamp(AN.sp.dh / 24, 0.2, 1.3);
-  const n = Math.round(90 + 70 * dhf);
-  AN.parts = Array.from({ length: n }, () => flowSpawn(AN.geo));
-  // Pre-seed beberapa langkah agar partikel langsung tersebar merata mengikuti streamline
-  for (let w = 0; w < 22; w++) flowStep(35, true);
+  const dhf = clamp(AN.sp.dh / 24, 0.25, 1.5);
+  const isHaz = AN.sp.riskCls !== 'norm';
+  const n = Math.round(95 + 85 * dhf + (isHaz ? 35 : 0));
+  AN.parts = Array.from({ length: n }, () => flowSpawn(AN.geo, isHaz));
+  for (let w = 0; w < 26; w++) flowStep(35, true);
+  AN.boilParts = Array.from({ length: 22 }, () => ({ dx: (Math.random() - 0.5) * 10, y: Math.random() * 5, vy: 0.6 + Math.random() * 1.4, r: 1.5 + Math.random() * 2.2 }));
+
   flowStats();
+  if (report) renderSeepHazardAndInstruments(report);
+  if (typeof buildRisalah === 'function') buildRisalah(true);
 }
 
 function flowEnsure() {
@@ -7002,23 +8107,37 @@ function flowStats() {
   const sp = AN.sp;
   const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
   set('flDh', fmt(sp.dh, 1) + ' m');
-  set('flQ', fmt(sp.qL, 2) + ' m³/hr/m');
-  set('flI', fmt(sp.iExit, 3));
-  set('flFs', fmt(sp.fsPip, 2));
-  set('flRed', sp.noTreat ? '−' + fmt(sp.redFoundPct, 0) + '%' : '—');
-  set('flN', String(AN.parts.length));
-  const fs = $('flFs'); if (fs) fs.style.color = sp.fsPip >= S.fsMin ? '#6ee7b7' : '#fb7185';
-  const rd = $('flRed'); if (rd) rd.style.color = sp.noTreat && sp.redFoundPct >= 40 ? '#6ee7b7' : '#fcd34d';
+  set('flQ', fmt(sp.qLEff, 2) + ' m³/hr/m');
+  set('flI', fmt(sp.iExitEff, 3));
+  set('flFs', fmt(sp.fsPipEff, 2));
+  set('flUmax', fmt(sp.uMaxDnEff, 1) + ' kPa');
+  set('flRu', fmt(sp.ruMax, 2));
+  set('flHeave', fmt(sp.fsHeave, 2));
+  set('flHazIdx', sp.hazIdx + '%');
+
+  const fsEl = $('flFs'); if (fsEl) fsEl.style.color = sp.fsPipEff >= S.fsMin ? '#6ee7b7' : sp.fsPipEff >= 2.5 ? '#fcd34d' : '#fb7185';
+  const ruEl = $('flRu'); if (ruEl) ruEl.style.color = sp.ruMax < 0.42 ? '#6ee7b7' : sp.ruMax < 0.58 ? '#fcd34d' : '#fb7185';
+  const hvEl = $('flHeave'); if (hvEl) hvEl.style.color = sp.fsHeave >= 2.0 ? '#6ee7b7' : sp.fsHeave >= 1.35 ? '#fcd34d' : '#fb7185';
+  const hxEl = $('flHazIdx'); if (hxEl) hxEl.style.color = sp.riskCls === 'norm' ? '#6ee7b7' : sp.riskCls === 'warn' ? '#fcd34d' : '#fb7185';
+
   const b = $('flBadge');
   if (b) {
-    const d = AN.wl - S.ELnwl;
-    if (Math.abs(d) < 0.05) { b.textContent = 'STEADY · NWL'; b.className = 'badge b-cy'; }
-    else if (d > 0) { b.textContent = 'MUKA AIR TINGGI +' + fmt(d, 1) + ' m'; b.className = 'badge b-rs'; }
-    else { b.textContent = 'MUKA AIR RENDAH ' + fmt(d, 1) + ' m'; b.className = 'badge b-am'; }
+    if (sp.riskCls === 'crit') { b.textContent = `BERBAHAYA · PORI ${fmt(sp.poreMult, 2)}×`; b.className = 'badge b-rs'; }
+    else if (sp.riskCls === 'warn') { b.textContent = `WASPADA · BANJIR +${fmt(Math.max(0, AN.wl - S.ELnwl), 1)} m`; b.className = 'badge b-am'; }
+    else { b.textContent = 'NORMAL · NWL'; b.className = 'badge b-em'; }
   }
+  ['normal', 'flood', 'highpore', 'piping'].forEach(k => {
+    const btn = $('regBtn_' + k);
+    if (!btn) return;
+    btn.classList.remove('on-norm', 'on-warn', 'on-crit', 'on-pipe');
+    if (AN.regime === k) {
+      btn.classList.add(k === 'normal' ? 'on-norm' : k === 'flood' ? 'on-warn' : k === 'highpore' ? 'on-crit' : 'on-pipe');
+    }
+  });
 }
 
-function flowZoneCol(zId) {
+function flowZoneCol(zId, isHighPore) {
+  if (isHighPore) return '248,113,113';               // tekanan pori kritis (merah menyala)
   if (zId === 1 || zId === 8) return '251,191,36';   // inti / cut-off (lambat)
   if (zId === 2) return '167,243,208';                // filter halus
   if (zId === 3 || zId === 9 || zId === 10) return '103,232,249'; // filter kasar / grout
@@ -7030,106 +8149,192 @@ function flowStep(dt, silent) {
   const geo = AN.geo, s2 = geo && geo.seep2d;
   if (!s2) return;
   const spec = geo.found || getFoundSpec(geo.st);
-  const dhf = clamp(AN.sp.dh / 22, 0.25, 1.4);
+  const dhf = clamp(AN.sp.dh / 20, 0.35, 1.8) * (1 + 0.35 * (AN.poreMult - 1));
+  const isHaz = AN.sp && AN.sp.riskCls !== 'norm';
   for (let i = 0; i < AN.parts.length; i++) {
     const p = AN.parts[i];
     const v = velAt2D(p.x, p.y, s2);
     const sp = Math.hypot(v.vx, v.vy);
     p.zone = v.zone;
-    if (sp < 1e-13 || p.age > 26 || p.x > geo.toeX * 1.15 || p.x < -0.25 * geo.toeX || p.y < -spec.depth + 0.3 || (p.y > 0.05 && p.y > groundY(p.x, geo)) || (p.type === 'found' && p.y >= -0.05 && p.x > geo.xcu * 0.6)) {
-      const np = flowSpawn(geo);
-      p.x = np.x; p.y = np.y; p.type = np.type; p.age = 0; p.trail = [];
+    // Cek tekanan pori lokal agar partikel di zona bahaya berubah warna
+    const hLoc = headAt2D(p.x, p.y, s2);
+    const uLoc = GW * Math.max(0, hLoc - p.y) * AN.poreMult;
+    const gy = (p.x >= 0 && p.x <= geo.toeX) ? groundY(p.x, geo) : 0;
+    const sigV = Math.max(15, (gy - p.y) * (p.y >= 0 ? 19.5 : 20.0));
+    p.highPore = (uLoc / sigV >= 0.48) || (AN.poreMult >= 1.5 && p.x > geo.xc0 - 4 && uLoc > 95);
+
+    if (sp < 1e-11 || p.age > 20 || p.x > geo.toeX * 1.12 || p.x < -0.20 * geo.toeX || p.y < -spec.depth + 0.5 || (p.y > 0.05 && p.y > groundY(p.x, geo)) || (p.type === 'found' && p.y >= -0.05 && p.x > geo.xcu * 0.55 && p.x < geo.xc0)) {
+      const np = flowSpawn(geo, isHaz);
+      p.x = np.x; p.y = np.y; p.type = np.type; p.age = 0; p.trail = []; p.highPore = false;
       continue;
     }
-    // Kecepatan visual mengikuti arah vektor Darcy + kontras permeabilitas zona
-    const zSpd = (v.zone === 1 || v.zone === 8) ? 0.35 : (v.zone === 9 || v.zone === 10) ? 0.50 : (v.zone === 2) ? 0.72 : (v.zone === 5 || v.zone === 7) ? 0.85 : 1.35;
-    const stepLen = dt * 0.011 * AN.speed * zSpd * dhf;
+    const zSpd = (v.zone === 1 || v.zone === 8) ? 0.38 : (v.zone === 9 || v.zone === 10) ? 0.52 : (v.zone === 2) ? 0.78 : (v.zone === 5 || v.zone === 7) ? 0.92 : 1.45;
+    const stepLen = dt * 0.014 * AN.speed * zSpd * dhf;
     p.x += (v.vx / sp) * stepLen;
     p.y += (v.vy / sp) * stepLen;
     p.age += dt * 0.001;
     if (!silent) {
       p.trail.push([p.x, p.y]);
-      if (p.trail.length > 7) p.trail.shift();
+      if (p.trail.length > 8) p.trail.shift();
     }
+  }
+  if (!silent && AN.boilParts) {
+    AN.boilParts.forEach(b => {
+      b.y += dt * 0.006 * b.vy * AN.speed;
+      if (b.y > 5.5) { b.y = 0; b.dx = (Math.random() - 0.5) * 10; }
+    });
   }
 }
 
 function flowDraw() {
   const cv = $('cvFlow'); if (!cv || !AN.bg || !AN.geo) return;
   const ctx = cv.getContext('2d');
-  const f = AN.f, geo = AN.geo, s2 = geo.seep2d;
+  const f = AN.f, geo = AN.geo, s2 = geo.seep2d, sp = AN.sp;
+  const t = performance.now() / 1000;
   ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.drawImage(AN.bg, 0, 0);
-  // garis aliran latar dari RK2
+
+  // 1. Garis aliran RK2
   ctx.save();
   if (s2 && s2.streamlines) {
     ctx.setLineDash([5, 7]);
-    ctx.lineDashOffset = -(performance.now() / 42) % 12;
+    ctx.lineDashOffset = -(performance.now() / (sp && sp.riskCls === 'crit' ? 24 : 42)) % 12;
     s2.streamlines.forEach(stLine => {
       ctx.beginPath();
       stLine.pts.forEach((pt, i) => {
         const X = f.X(pt[0]), Y = f.Y(pt[1]);
         i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
       });
-      ctx.strokeStyle = stLine.type === 'found' ? 'rgba(167,243,208,.25)' : 'rgba(103,232,249,.25)';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = sp && sp.riskCls === 'crit' ? 'rgba(251,113,133,.36)' : stLine.type === 'found' ? 'rgba(167,243,208,.28)' : 'rgba(103,232,249,.28)';
+      ctx.lineWidth = sp && sp.riskCls === 'crit' ? 1.5 : 1.2;
       ctx.stroke();
     });
     ctx.setLineDash([]);
   }
-  // partikel
+
+  // 2. Highlight Daerah Rentan Bahaya
+  if (AN.showHaz && AN.report && AN.report.zones) {
+    AN.report.zones.forEach(z => {
+      if (z.cls === 'norm') return;
+      const X0 = f.X(z.x0), X1 = f.X(z.x1);
+      const Y0 = f.Y(z.y1), Y1 = f.Y(z.y0);
+      const w = Math.max(24, X1 - X0), h = Math.max(18, Y1 - Y0);
+      const pulse = 0.22 + 0.14 * Math.sin(t * 3.5);
+      ctx.fillStyle = z.cls === 'crit' ? `rgba(239,68,68,${pulse.toFixed(3)})` : `rgba(245,158,11,${(pulse*0.85).toFixed(3)})`;
+      ctx.strokeStyle = z.cls === 'crit' ? 'rgba(251,113,133,.9)' : 'rgba(251,191,36,.85)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      roundRect(ctx, X0, Y0, w, h, 5); ctx.fill(); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = 'bold 8px JetBrains Mono,monospace';
+      const tag = `${z.id}:${z.status}`;
+      const tw = ctx.measureText(tag).width + 8;
+      ctx.fillStyle = z.cls === 'crit' ? 'rgba(159,18,57,.94)' : 'rgba(146,64,14,.94)';
+      roundRect(ctx, X0 + 2, Y0 - 13, tw, 12, 3); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
+      ctx.fillText(tag, X0 + 6, Y0 - 4);
+    });
+  }
+
+  // 3. Partikel rembesan
   AN.parts.forEach(p => {
-    const col = flowZoneCol(p.zone || 0);
+    const col = flowZoneCol(p.zone || 0, p.highPore);
     if (p.trail.length > 1) {
       for (let i = 1; i < p.trail.length; i++) {
         const a = p.trail[i - 1], b = p.trail[i];
-        ctx.strokeStyle = `rgba(${col},${(0.06 + 0.10 * i / p.trail.length).toFixed(3)})`;
-        ctx.lineWidth = p.r * 1.15;
+        ctx.strokeStyle = `rgba(${col},${(0.08 + 0.14 * i / p.trail.length).toFixed(3)})`;
+        ctx.lineWidth = p.r * 1.25;
         ctx.beginPath(); ctx.moveTo(f.X(a[0]), f.Y(a[1])); ctx.lineTo(f.X(b[0]), f.Y(b[1])); ctx.stroke();
       }
     }
     const X = f.X(p.x), Y = f.Y(p.y);
-    ctx.fillStyle = `rgba(${col},.20)`;
+    ctx.fillStyle = `rgba(${col},.24)`;
     ctx.beginPath(); ctx.arc(X, Y, p.r * 2.6, 0, 7); ctx.fill();
-    ctx.fillStyle = `rgba(${col},.96)`;
+    ctx.fillStyle = `rgba(${col},.98)`;
     ctx.beginPath(); ctx.arc(X, Y, p.r, 0, 7); ctx.fill();
   });
   ctx.restore();
-  // denyut zona keluar kritis
-  const t = performance.now() / 1000;
-  const xEx = (AN.sp && isFinite(AN.sp.xExitCrit)) ? AN.sp.xExitCrit : geo.toeX;
+
+  // 4. Efek Sand Boiling / Heave & Phreatic Breakout di Zona Keluar Kaki Hilir
+  const xEx = (sp && isFinite(sp.xExitCrit)) ? sp.xExitCrit : geo.toeX;
   const gx = f.X(xEx), gy = f.Y(0);
-  const g = ctx.createRadialGradient(gx, gy, 1, gx, gy, 28);
-  g.addColorStop(0, `rgba(251,113,133,${(0.32 + 0.18 * Math.sin(t * 2)).toFixed(3)})`);
+  const isBoil = sp && (sp.fsPipEff < S.fsMin || sp.fsHeave < 2.0);
+  const rad = isBoil ? 36 : 24;
+  const g = ctx.createRadialGradient(gx, gy, 1, gx, gy, rad);
+  g.addColorStop(0, `rgba(251,113,133,${(isBoil ? 0.55 + 0.25 * Math.sin(t * 4) : 0.25 + 0.12 * Math.sin(t * 2)).toFixed(3)})`);
   g.addColorStop(1, 'rgba(251,113,133,0)');
   ctx.fillStyle = g;
-  ctx.beginPath(); ctx.arc(gx, gy, 28, 0, 7); ctx.fill();
-  // kilau muka air (gunakan xUpAt akurat untuk berm hulu)
+  ctx.beginPath(); ctx.arc(gx, gy, rad, 0, 7); ctx.fill();
+
+  if (isBoil && AN.boilParts) {
+    ctx.save();
+    AN.boilParts.forEach(b => {
+      const bx = f.X(xEx + b.dx), by = f.Y(b.y);
+      ctx.fillStyle = `rgba(251,113,133,${clamp(1 - b.y / 5.5, 0.1, 0.9).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(bx, by, b.r, 0, 7); ctx.fill();
+    });
+    ctx.font = 'bold 8.5px JetBrains Mono,monospace';
+    ctx.fillStyle = '#fecdd3'; ctx.textAlign = 'center';
+    ctx.fillText('▲ SAND BOILING / PIPING!', gx, gy - 26);
+    ctx.restore();
+  }
+
+  // 5. Pin Instrumen Geoteknik & Hidrometri di atas Penampang
+  if (AN.showInst && AN.report && AN.report.instruments) {
+    ctx.save();
+    AN.report.instruments.slice(0, 7).forEach(ins => {
+      const ix = f.X(ins.x), iy = f.Y(ins.y);
+      const col = ins.status === 'AWAS' ? '#f43f5e' : ins.status === 'SIAGA' ? '#fbbf24' : '#10b981';
+      if (ins.status !== 'NORMAL') {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(ix, iy, 7 + 3 * Math.sin(t * 4), 0, 7); ctx.stroke();
+      }
+      ctx.fillStyle = '#020617';
+      ctx.beginPath(); ctx.arc(ix, iy, 4.5, 0, 7); ctx.fill();
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(ix, iy, 3.2, 0, 7); ctx.fill();
+      ctx.font = 'bold 7.5px JetBrains Mono,monospace';
+      ctx.textAlign = 'left';
+      const lbl = ins.code;
+      const lw = ctx.measureText(lbl).width + 6;
+      ctx.fillStyle = 'rgba(2,6,23,.85)';
+      roundRect(ctx, ix + 6, iy - 6, lw, 12, 3); ctx.fill();
+      ctx.fillStyle = col;
+      ctx.fillText(lbl, ix + 9, iy + 2.5);
+    });
+    ctx.restore();
+  }
+
+  // 6. Kilau muka air
   const wl = clamp(AN.wl - S.ELf, 0, geo.H);
   const xIn = xUpAt(wl, geo);
   ctx.save();
-  ctx.strokeStyle = `rgba(165,243,252,${(0.35 + 0.25 * Math.sin(t * 1.6)).toFixed(3)})`;
-  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = sp && sp.riskCls === 'crit' ? `rgba(252,165,165,${(0.45 + 0.3 * Math.sin(t * 2.5)).toFixed(3)})` : `rgba(165,243,252,${(0.35 + 0.25 * Math.sin(t * 1.6)).toFixed(3)})`;
+  ctx.lineWidth = 1.8;
   ctx.beginPath();
   for (let i = 0; i <= 30; i++) {
     const x = f.xmin + (xIn - f.xmin) * i / 30;
-    const Y = f.Y(wl) + Math.sin(i * 0.7 + t * 2) * 1.1;
+    const Y = f.Y(wl) + Math.sin(i * 0.7 + t * 2) * (sp && sp.riskCls === 'crit' ? 1.8 : 1.1);
     i ? ctx.lineTo(f.X(x), Y) : ctx.moveTo(f.X(x), Y);
   }
   ctx.stroke();
   ctx.restore();
-  // label elevasi mengikuti slider
+
+  // 7. HUD Status Pojok Kiri Atas
   ctx.save();
-  const elTxt = `WADUK EL ${fmt(AN.wl, 2)} m · Δh ${fmt(AN.sp ? AN.sp.dh : 0, 1)} m`;
+  const elTxt = `WADUK EL ${fmt(AN.wl, 2)} m · Δh ${fmt(sp ? sp.dh : 0, 1)} m · PORI ${fmt(AN.poreMult, 2)}× · ${sp ? sp.riskLevel : 'NORMAL'}`;
   ctx.font = 'bold 9.5px JetBrains Mono,monospace';
   const elW = ctx.measureText(elTxt).width + 14;
-  ctx.fillStyle = 'rgba(2,10,22,.85)'; roundRect(ctx, 10, 10, elW, 20, 6); ctx.fill();
-  ctx.strokeStyle = 'rgba(34,211,238,.5)'; ctx.lineWidth = 1; ctx.stroke();
-  ctx.fillStyle = '#a5f3fc'; ctx.textAlign = 'left';
+  ctx.fillStyle = sp && sp.riskCls === 'crit' ? 'rgba(76,5,25,.92)' : sp && sp.riskCls === 'warn' ? 'rgba(69,26,3,.92)' : 'rgba(2,10,22,.88)';
+  roundRect(ctx, 10, 10, elW, 20, 6); ctx.fill();
+  ctx.strokeStyle = sp && sp.riskCls === 'crit' ? 'rgba(244,63,94,.75)' : sp && sp.riskCls === 'warn' ? 'rgba(245,158,11,.7)' : 'rgba(34,211,238,.5)';
+  ctx.lineWidth = 1.1; ctx.stroke();
+  ctx.fillStyle = sp && sp.riskCls === 'crit' ? '#fecdd3' : sp && sp.riskCls === 'warn' ? '#fde68a' : '#a5f3fc';
+  ctx.textAlign = 'left';
   ctx.fillText(elTxt, 17, 23.5);
-  ctx.fillStyle = 'rgba(124,142,166,.88)';
+  ctx.fillStyle = 'rgba(148,163,184,.88)';
   ctx.font = '8px JetBrains Mono,monospace';
-  ctx.fillText('dye tracing 2D FDM · partikel mengikuti vektor Darcy melewati cut-off & grouting', f.X(f.xmin) + 8, f.Hc - 8);
+  ctx.fillText('Simulasi 2D FDM · Peta Tekanan Pori u · Zona Rentan Bahaya · Pin Instrumen VW/SP/TPC', f.X(f.xmin) + 8, f.Hc - 8);
   ctx.restore();
 }
 
@@ -7145,14 +8350,62 @@ function flowLoop(ts) {
 }
 
 /* ------------------------------ KONTROL ------------------------------ */
+function flowStopFloodAnim() {
+  if (AN.floodTimer) { clearInterval(AN.floodTimer); AN.floodTimer = null; }
+  const b = $('flFloodAnimBtn');
+  if (b) b.innerHTML = '<i class="fa-solid fa-wave-square"></i> Simulasi Banjir';
+}
+function flowSetRegime(reg) {
+  flowStopFloodAnim();
+  AN.regime = reg || 'normal';
+  const c = $('flSync'); if (c) c.checked = (reg === 'normal');
+  const rp = _regimeStateParams(AN.regime);
+  AN.wl = rp.wl; AN.poreMult = rp.poreMult;
+  flowRebuild();
+}
+function flowAnimateFlood() {
+  if (AN.floodTimer) { flowStopFloodAnim(); return; }
+  AN.regime = 'custom';
+  const c = $('flSync'); if (c) c.checked = false;
+  const startWl = S.ELnwl, targetWl = clamp(Math.max(S.ELfld + 1.2, S.ELnwl + 2.8), S.ELf + 1, S.ELc - 0.15);
+  let step = 0, total = 18;
+  const b = $('flFloodAnimBtn');
+  if (b) b.innerHTML = '<i class="fa-solid fa-stop"></i> Hentikan Banjir';
+  AN.wl = startWl; AN.poreMult = 1.0; flowRebuild();
+  AN.floodTimer = setInterval(() => {
+    step++;
+    const p = step / total;
+    AN.wl = startWl + (targetWl - startWl) * p;
+    AN.poreMult = 1.0 + 0.85 * Math.pow(p, 1.2);
+    if (step >= total) {
+      AN.regime = 'highpore';
+      flowStopFloodAnim();
+    }
+    flowRebuild();
+  }, 240);
+}
 function flowSetWl(v) {
+  flowStopFloodAnim();
+  AN.regime = 'custom';
   AN.wl = +v;
   const c = $('flSync'); if (c) c.checked = false;
   flowRebuild();
 }
+function flowSetPoreMult(v) {
+  flowStopFloodAnim();
+  AN.regime = 'custom';
+  AN.poreMult = clamp(+v, 1.0, 2.4);
+  flowRebuild();
+}
+function flowVisToggle() {
+  AN.showPore = $('flChkPore') ? $('flChkPore').checked : true;
+  AN.showHaz = $('flChkHaz') ? $('flChkHaz').checked : true;
+  AN.showInst = $('flChkInst') ? $('flChkInst').checked : true;
+  flowRebuild();
+}
 function flowSyncToggle() {
   const c = $('flSync');
-  if (c && c.checked) { AN.wl = S.ELnwl; flowRebuild(); }
+  if (c && c.checked) { AN.regime = 'normal'; AN.wl = S.ELnwl; AN.poreMult = 1.0; flowRebuild(); }
 }
 function flowSpeed(v) {
   AN.speed = +v;
@@ -7164,9 +8417,7 @@ function flowToggle() {
   if (b) b.innerHTML = AN.playing ? '<i class="fa-solid fa-pause"></i> Jeda' : '<i class="fa-solid fa-play"></i> Main';
 }
 function flowReset() {
-  AN.wl = S.ELnwl;
-  const c = $('flSync'); if (c) c.checked = true;
-  flowRebuild();
+  flowSetRegime('normal');
 }
 function flowApply() {
   S.ELnwl = AN.wl;
@@ -9009,7 +10260,7 @@ async function aiAnswer(q, box, small) {
   const tid = aiTyping(box, 'JARVIS AI menganalisis pertanyaan...');
   let card = null;
   const local = aiAnswerLocal(q);
-  let kb = (typeof answerFor === 'function') ? answerFor(q) : null;
+  let kb = (typeof kbMatch === 'function') ? kbMatch(q) : null;
   const broadQ = /^(apa itu|apa yang dimaksud|jelaskan|pengertian|sejarah|penyebab|jenis|macam)/i.test(String(q).trim());
   if (kb && broadQ && AIBROAD.indexOf(kb.id) >= 0) kb = null;   // kata kunci umum -> cari di Wikipedia dulu
   if (local) card = local;
