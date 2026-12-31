@@ -642,6 +642,8 @@ html:not(.dark) .benchEdRow{color:#475569}
   #seepBottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
   #stabGrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;align-items:start}
   #stabBottom{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important}
+  #consolGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;align-items:start}
+  #consolBottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
   #a3dGrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;align-items:start}
 }
 @media(min-width:1024px){#dashGrid > .card:nth-child(2){position:sticky;top:58px}}
@@ -686,8 +688,35 @@ html:not(.dark) .benchEdRow{color:#475569}
 .instBox.warn{border-color:rgba(245,158,11,.6);background:rgba(69,26,3,.26)}
 .instBox.crit{border-color:rgba(244,63,94,.65);background:rgba(76,5,25,.32)}
 .fabDock.mini .fabTog{width:auto;padding:4px 10px;gap:5px;color:#a7f3d0;border-color:rgba(16,185,129,.55);background:rgba(4,15,28,.94);box-shadow:0 6px 18px rgba(0,0,0,.55)}
-html:not(.dark) .regBar,html:not(.dark) .hzCard,html:not(.dark) .instBox{background:rgba(248,250,252,.95);border-color:#cbd5e1;color:#1e293b}
-html:not(.dark) .regBtn{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
+html:not(.dark) .regBar,html:not(.dark) .hzCard,html:not(.dark) .instBox{background:rgba(248,250,252,.98);border-color:#cbd5e1;color:#1e293b}
+html:not(.dark) .regBtn{background:#f1f5f9;color:#1e293b;border-color:#cbd5e1}
+html:not(.dark) body{background:radial-gradient(1100px 520px at 15% -8%,rgba(16,185,129,.10),transparent 60%),radial-gradient(900px 480px at 88% 0%,rgba(14,165,233,.09),transparent 60%),#f1f5f9;color:#0f172a}
+html:not(.dark) .card,html:not(.dark) .kpi,html:not(.dark) .card-flat{background:rgba(255,255,255,.98);border-color:#cbd5e1;box-shadow:0 8px 24px -14px rgba(15,23,42,.18)}
+html:not(.dark) .treatBox,html:not(.dark) .flStat,html:not(.dark) .flCtl,html:not(.dark) .seepChk,html:not(.dark) .seepMiniTab{background:#f8fafc;border-color:#cbd5e1;color:#1e293b}
+html:not(.dark) .flStat span{color:#475569}
+html:not(.dark) .flStat b{color:#0f172a}
+html:not(.dark) .flRow label{color:#334155}
+html:not(.dark) .flRow b{color:#0e7490}
+html:not(.dark) .cvwrap{background:#f8fafc;border-color:#cbd5e1}
+html:not(.dark) .note{background:#ecfdf5;border-color:#a7f3d0;color:#064e3b}
+html:not(.dark) .hint{color:#475569}
+html:not(.dark) .legend{color:#334155}
+html:not(.dark) .slTip{background:rgba(255,255,255,.98);color:#0f172a;border-color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.18)}
+html:not(.dark) .slTip b{color:#065f46}
+html:not(.dark) .slTip .tt{color:#0e7490}
+html:not(.dark) .presetChip{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+html:not(.dark) .seepMiniTab.on{background:#cffafe;color:#0e7490;border-color:#06b6d4}
+html:not(.dark) .regBanner.norm{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+html:not(.dark) .regBanner.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+html:not(.dark) .regBanner.crit{background:#fff1f2;border-color:#fda4af;color:#9f1239}
+html:not(.dark) .dock button{background:rgba(255,255,255,.96);color:#065f46;border-color:#cbd5e1;box-shadow:0 6px 18px rgba(15,23,42,.12)}
+html:not(.dark) header{background:rgba(255,255,255,.97)!important;border-color:#cbd5e1!important}
+html:not(.dark) [style*="color:#6ee7b7"],html:not(.dark) [style*="color:#a7f3d0"],html:not(.dark) [style*="color:#34d399"]{color:#047857!important}
+html:not(.dark) [style*="color:#67e8f9"],html:not(.dark) [style*="color:#a5f3fc"],html:not(.dark) [style*="color:#7dd3fc"],html:not(.dark) [style*="color:#22d3ee"]{color:#0369a1!important}
+html:not(.dark) [style*="color:#fcd34d"],html:not(.dark) [style*="color:#fbbf24"]{color:#b45309!important}
+html:not(.dark) [style*="color:#c4b5fd"],html:not(.dark) [style*="color:#a78bfa"]{color:#6d28d9!important}
+html:not(.dark) [style*="color:#e2e8f0"],html:not(.dark) [style*="color:#cbd5e1"]{color:#1e293b!important}
+html:not(.dark) .btn-p [style],html:not(.dark) .btn-i [style],html:not(.dark) .btn-w [style],html:not(.dark) .btn-v [style],html:not(.dark) .nb.on [style],html:not(.dark) .regBtn.on-norm [style],html:not(.dark) .regBtn.on-warn [style],html:not(.dark) .regBtn.on-crit [style],html:not(.dark) .regBtn.on-pipe [style]{color:inherit!important}
 </style>
 </head>
 <body>
@@ -836,6 +865,7 @@ html:not(.dark) .regBtn{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
     <button class="nb" data-tab="geom" onclick="goTab('geom')"><i class="fa-solid fa-layer-group"></i> 02 GEOMETRI &amp; ZONASI</button>
     <button class="nb" data-tab="seep" onclick="goTab('seep')"><i class="fa-solid fa-droplet"></i> 03 REMBESAN</button>
     <button class="nb" data-tab="stab" onclick="goTab('stab')"><i class="fa-solid fa-circle-notch"></i> 04 STABILITAS 2D</button>
+    <button class="nb" data-tab="consol" onclick="goTab('consol')"><i class="fa-solid fa-compress-arrows-alt"></i> KONSOLIDASI &amp; SETTLEMENT</button>
     <button class="nb" data-tab="a3d" onclick="goTab('a3d')"><i class="fa-solid fa-cube"></i> 05 MODEL 3D</button>
     <button class="nb" data-tab="teori" onclick="goTab('teori')"><i class="fa-solid fa-square-root-variable"></i> 06 TEORI &amp; RUMUS</button>
     <button class="nb" data-tab="risalah" onclick="goTab('risalah')"><i class="fa-solid fa-file-signature"></i> 07 RISALAH &amp; SARAN</button>
@@ -1763,6 +1793,79 @@ html:not(.dark) .regBtn{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
     </div>
   </div>
   <div id="flowHost-stab" style="margin-top:10px"></div>
+</section>
+<!-- ======================= KONSOLIDASI & SETTLEMENT (GEO5 / PLAXIS) ======================= -->
+<section id="sec-consol" class="sec">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:10px" id="consolKpiGrid">
+    <div class="kpi" style="border-left-color:#22d3ee"><div class="lbl"><span>Total Settlement S_tot</span><i class="fa-solid fa-arrows-down-to-line" style="color:#22d3ee"></i></div><div class="val" id="cKpiTot" style="color:#67e8f9">--</div><div class="sub" id="cKpiTotSub">Se + Sc + Ss</div></div>
+    <div class="kpi" style="border-left-color:#10b981"><div class="lbl"><span>Seketika (Elastik S_e)</span><i class="fa-solid fa-bolt" style="color:#34d399"></i></div><div class="val" id="cKpiSe" style="color:#6ee7b7">--</div><div class="sub">Janbu / Steinbrenner</div></div>
+    <div class="kpi" style="border-left-color:#a78bfa"><div class="lbl"><span>Konsolidasi Primer S_c</span><i class="fa-solid fa-layer-group" style="color:#a78bfa"></i></div><div class="val" id="cKpiSc" style="color:#c4b5fd">--</div><div class="sub" id="cKpiScSub">Terzaghi 1D (Cc / Cr)</div></div>
+    <div class="kpi" style="border-left-color:#fbbf24"><div class="lbl"><span>Sekunder / Creep S_s</span><i class="fa-solid fa-clock" style="color:#fbbf24"></i></div><div class="val" id="cKpiSs" style="color:#fcd34d">--</div><div class="sub">Kompresi C_α</div></div>
+    <div class="kpi" style="border-left-color:#38bdf8"><div class="lbl"><span>Waktu t₉₀ &amp; U(t)</span><i class="fa-solid fa-hourglass-half" style="color:#38bdf8"></i></div><div class="val" id="cKpiT90" style="color:#7dd3fc">--</div><div class="sub" id="cKpiU">U(t) = -- %</div></div>
+    <div class="kpi" style="border-left-color:#fb7185"><div class="lbl"><span>Camber &amp; Freeboard</span><i class="fa-solid fa-shield-halved" style="color:#fb7185"></i></div><div class="val" id="cKpiCamb" style="color:#fda4af">--</div><div class="sub" id="cKpiCambSub">Sisa jagaan aman</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr;gap:10px" id="consolGrid">
+    <div class="card" style="padding:11px;min-width:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px">
+        <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#67e8f9;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-draw-polygon"></i> Kontur Penurunan &amp; Deformasi 2D (Gaya PLAXIS / Geo5)</h2>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <span class="badge b-cy" id="consolBadge">t = 50 thn</span>
+          <button class="btn btn-i" onclick="pngConsol()" style="padding:3px 9px"><i class="fa-solid fa-download"></i> PNG</button>
+        </div>
+      </div>
+      <div class="cvwrap"><canvas id="cvConsol" width="1200" height="540" style="aspect-ratio:1200/540"></canvas></div>
+      <div class="legend" style="margin-top:6px">
+        <span><i style="background:#38bdf8"></i>Penurunan kecil</span>
+        <span><i style="background:#fbbf24"></i>Penurunan sedang</span>
+        <span><i style="background:#ef4444"></i>Penurunan maksimum (puncak/inti)</span>
+        <span><i style="background:#a7f3d0;border:1px dashed #10b981"></i>Profil awal vs terdeformasi</span>
+      </div>
+    </div>
+
+    <div class="card" style="padding:11px;min-width:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#6ee7b7;text-transform:uppercase;margin:0;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-sliders"></i> Parameter Konsolidasi &amp; Waktu</h2>
+        <button class="btn btn-s" onclick="resetConsol()" style="padding:3px 8px"><i class="fa-solid fa-rotate-left"></i> Reset Default</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-bottom:9px">
+        <div><label class="hint" style="font-weight:800">UMUR RENCANA (tahun)</label><input class="inp" id="cDesignYr" type="number" step="1" min="1" max="200" value="50" oninput="setConsolOpt('tDesignYr',this.value)"></div>
+        <div><label class="hint" style="font-weight:800">MASA KONSTRUKSI (hari)</label><input class="inp" id="cBuildDays" type="number" step="15" min="30" max="1800" value="365" oninput="setConsolOpt('tBuildDays',this.value)"></div>
+        <div><label class="hint" style="font-weight:800">ARAH DRAINASE</label>
+          <select class="inp" id="cDrainMode" onchange="setConsolOpt('drainMode',this.value)">
+            <option value="double">2 Arah (Atas &amp; Bawah · Hdr = H/2)</option>
+            <option value="single">1 Arah (Atas saja · Hdr = H)</option>
+          </select>
+        </div>
+        <div><label class="hint" style="font-weight:800">SKALA DEFORMASI VISUAL</label><input class="inp" id="cDefScale" type="number" step="5" min="5" max="100" value="25" oninput="setConsolOpt('deformScale',this.value)"></div>
+      </div>
+      <div class="scrollbox" style="max-height:280px">
+        <table class="tbl" id="tblConsolParams">
+          <thead><tr><th>Lapisan</th><th>Cc</th><th>Cr</th><th>e₀</th><th>OCR</th><th>cv (m²/s)</th><th>Cα</th><th>Es (kPa)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:8px"><b>Metodologi Geo5 / PLAXIS:</b> Penurunan total \(S_{tot} = S_e + S_c(t) + S_s(t)\) dihitung dengan distribusi tegangan Boussinesq/trapesium di bawah tubuh bendungan, kompresi primer \(C_c/C_r\) memperhitungkan OCR, konsolidasi 1D Terzaghi \(T_v = c_v t / H_{dr}^2\), dan kompresi sekunder \(C_\alpha\).</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px" id="consolBottom">
+    <div class="card" style="padding:11px;min-width:0">
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#c4b5fd;text-transform:uppercase;margin:0 0 7px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-chart-area"></i> Kurva Waktu–Penurunan S(t) &amp; Disipasi Tekanan Pori Δu</h2>
+      <svg id="chConsolTime" class="chart" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+      <div class="hint" style="margin-top:4px">Garis cyan = total penurunan S(t) (cm); garis ungu putus = derajat konsolidasi U(t) (%).</div>
+    </div>
+    <div class="card" style="padding:11px;min-width:0">
+      <h2 class="font-tech" style="font-size:calc(10px*var(--ts));font-weight:900;color:#fcd34d;text-transform:uppercase;margin:0 0 7px;display:flex;gap:6px;align-items:center"><i class="fa-solid fa-table-list"></i> Rincian Penurunan per Lapisan (As Bendungan)</h2>
+      <div class="scrollbox" style="max-height:240px">
+        <table class="tbl" id="tblConsol">
+          <thead><tr><th>Lapisan</th><th>H (m)</th><th>Δσv (kPa)</th><th>Se (cm)</th><th>Sc (cm)</th><th>Ss (cm)</th><th>S_tot (cm)</th><th>t₉₀ (thn)</th><th>U(t)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="flowHost-consol" style="margin-top:10px"></div>
 </section>
 <!-- ======================= 05 MODEL 3D ======================= -->
 <section id="sec-a3d" class="sec">
@@ -2972,22 +3075,47 @@ function refine(geo, best, passes, N, opt, side) {
 function searchCritical(geo, side, opt) {
   const H = geo.H;
   const xLo = -0.25 * H, xHi = geo.toeX + 0.15 * H;
-  const yLo = 0.10 * H, yHi = 2.3 * H;
-  let best = null;
-  const nx = 13, ny = 11, nr = 11;
+  const yLo = 0.10 * H, yHi = 2.35 * H;
+  const pool = [];
+  let evals = 0;
+  const nx = 14, ny = 12, nr = 12;
   for (let i = 0; i < nx; i++) {
     const xc = xLo + (xHi - xLo) * i / (nx - 1);
     for (let j = 0; j < ny; j++) {
       const yc = yLo + (yHi - yLo) * j / (ny - 1);
       for (let k = 0; k < nr; k++) {
-        const R = 0.35 * H + (2.3 * H - 0.35 * H) * k / (nr - 1);
+        const R = 0.35 * H + (2.35 * H - 0.35 * H) * k / (nr - 1);
+        evals++;
         const e = evalCircle(geo, xc, yc, R, 20, opt, side);
-        if (e && (!best || e.F < best.F)) best = e;
+        if (e) pool.push(e);
       }
     }
   }
+  if (!pool.length) return null;
+  pool.sort((a, b) => a.F - b.F);
+  // Pilih hingga 3 kandidat lokal yang cukup terpisah untuk multi-start adaptive refinement
+  const seeds = [];
+  for (let i = 0; i < pool.length && seeds.length < 3; i++) {
+    const c = pool[i];
+    const far = seeds.every(s => Math.hypot(s.xc - c.xc, s.yc - c.yc) > 0.22 * H || Math.abs(s.R - c.R) > 0.18 * H);
+    if (far) seeds.push(c);
+  }
+  let best = null;
+  const refinedCands = [];
+  for (let sIdx = 0; sIdx < seeds.length; sIdx++) {
+    const r = refine(geo, seeds[sIdx], 5, 32, opt, side);
+    if (r) {
+      refinedCands.push(r);
+      if (!best || r.F < best.F) best = r;
+    }
+  }
   if (!best) return null;
-  return refine(geo, best, 5, 32, opt, side);
+  best.searchMeta = {
+    algo: 'Hybrid Grid + Multi-Start Adaptive Search (GeoStudio-style)',
+    evals,
+    candidates: pool.slice(0, 6).concat(refinedCands)
+  };
+  return best;
 }
 
 function effectiveReservoirElev(st, key) {
@@ -4556,6 +4684,34 @@ function applyLayer() {
    ============================================================ */
 let ZOOM = 1, PANX = 0, PANY = 0, HITS = [], CVH = 0, CVW = 0;
 
+function isDark() { return document.documentElement.classList.contains('dark'); }
+function cvPal() {
+  const d = isDark();
+  return {
+    dark: d,
+    skyTop: d ? '#061527' : '#e0f2fe',
+    skyBot: d ? '#020a15' : '#f8fafc',
+    bgPanel: d ? 'rgba(2,10,22,.92)' : 'rgba(255,255,255,.96)',
+    bgPill: d ? 'rgba(2,10,22,.88)' : 'rgba(255,255,255,.94)',
+    grid: d ? 'rgba(148,163,184,.10)' : 'rgba(51,65,85,.12)',
+    gridLbl: d ? 'rgba(124,142,166,.75)' : 'rgba(51,65,85,.82)',
+    txt: d ? '#e2e8f0' : '#0f172a',
+    txtSoft: d ? '#94a3b8' : '#334155',
+    txtMut: d ? '#7c8ea6' : '#475569',
+    em: d ? '#6ee7b7' : '#047857',
+    emSoft: d ? '#a7f3d0' : '#065f46',
+    cy: d ? '#67e8f9' : '#0369a1',
+    am: d ? '#fcd34d' : '#b45309',
+    vi: d ? '#c4b5fd' : '#6d28d9',
+    rs: d ? '#fda4af' : '#be123c',
+    border: d ? 'rgba(34,211,238,.45)' : 'rgba(8,145,178,.55)',
+    borderEm: d ? 'rgba(16,185,129,.45)' : 'rgba(5,150,105,.55)',
+    slice: d ? 'rgba(148,163,184,.28)' : 'rgba(30,41,59,.32)',
+    dashArc: d ? 'rgba(226,232,240,.52)' : 'rgba(15,23,42,.52)',
+    dashRad: d ? 'rgba(148,163,184,.58)' : 'rgba(51,65,85,.58)'
+  };
+}
+
 function fitCanvas(cv, geo, factor) {
   const W = 1200;
   const cssW = (cv.parentElement && cv.parentElement.clientWidth) || 800;
@@ -4628,11 +4784,12 @@ function pat(ctx, key) {
 }
 
 function drawGrid(ctx, f, geo) {
+  const P = cvPal();
   ctx.save();
   const g = ctx.createLinearGradient(0, 0, 0, f.Hc);
-  g.addColorStop(0, '#061527'); g.addColorStop(1, '#020a15');
+  g.addColorStop(0, P.skyTop); g.addColorStop(1, P.skyBot);
   ctx.fillStyle = g; ctx.fillRect(0, 0, f.W, f.Hc);
-  ctx.strokeStyle = 'rgba(148,163,184,.10)'; ctx.lineWidth = 1;
+  ctx.strokeStyle = P.grid; ctx.lineWidth = 1;
   const step = geo.H > 45 ? 20 : 10;
   for (let x = Math.ceil(f.xmin / step) * step; x < f.xmax; x += step) {
     const X = f.X(x);
@@ -4642,7 +4799,7 @@ function drawGrid(ctx, f, geo) {
     const Y = f.Y(y);
     ctx.beginPath(); ctx.moveTo(0, Y); ctx.lineTo(f.W, Y); ctx.stroke();
     if (y % (step * 2) === 0) {
-      ctx.fillStyle = 'rgba(124,142,166,.75)'; ctx.font = '9px JetBrains Mono,monospace'; ctx.textAlign = 'right';
+      ctx.fillStyle = P.gridLbl; ctx.font = '9px JetBrains Mono,monospace'; ctx.textAlign = 'right';
       ctx.fillText((y + S.ELf).toFixed(0), 40, Y + 3);
     }
   }
@@ -4906,9 +5063,9 @@ function drawPhreatic(ctx, f, geo, color) {
 }
 
 function drawDims(ctx, f, geo) {
-  const st = geo.st;
+  const st = geo.st, P = cvPal();
   ctx.save();
-  ctx.strokeStyle = 'rgba(196,181,253,.65)'; ctx.fillStyle = 'rgba(196,181,253,.95)';
+  ctx.strokeStyle = P.vi; ctx.fillStyle = P.vi;
   ctx.lineWidth = 1; ctx.font = '9px JetBrains Mono,monospace'; ctx.textAlign = 'center';
   // tinggi H di kiri
   const xH = f.X(-0.10 * geo.toeX);
@@ -4918,25 +5075,25 @@ function drawDims(ctx, f, geo) {
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(5, -3); ctx.lineTo(5, 3); ctx.closePath(); ctx.fill(); ctx.restore();
   });
   ctx.save(); ctx.translate(xH - 7, f.Y(geo.H / 2)); ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = '#c4b5fd'; ctx.fillText('H = ' + fmt(geo.H, 1) + ' m', 0, 0); ctx.restore();
+  ctx.fillStyle = P.vi; ctx.fillText('H = ' + fmt(geo.H, 1) + ' m', 0, 0); ctx.restore();
   // lebar puncak
   const yC = f.Y(geo.H) - 9;
-  ctx.strokeStyle = 'rgba(251,191,36,.75)'; ctx.fillStyle = '#fcd34d';
+  ctx.strokeStyle = P.am; ctx.fillStyle = P.am;
   ctx.beginPath(); ctx.moveTo(f.X(geo.xcu), yC); ctx.lineTo(f.X(geo.xcd), yC); ctx.stroke();
   ctx.beginPath(); ctx.arc(f.X((geo.xcu + geo.xcd) / 2), yC, 1.6, 0, 7); ctx.fill();
   ctx.fillText(fmt(st.crestW, 1) + ' m', f.X((geo.xcu + geo.xcd) / 2), yC - 4);
   // kemiringan
-  ctx.fillStyle = '#6ee7b7'; ctx.textAlign = 'left';
+  ctx.fillStyle = P.em; ctx.textAlign = 'left';
   ctx.save(); ctx.translate(f.X(geo.xcu * 0.52), f.Y(geo.H * 0.52)); ctx.rotate(-Math.atan2(geo.H, Math.max(0.1, st.mUp * geo.H)));
   ctx.fillText('1 : ' + fmt(st.mUp, 2), 0, -4); ctx.restore();
   ctx.save(); ctx.translate(f.X((geo.xcd + geo.toeX) / 2), f.Y(geo.H * 0.42)); ctx.rotate(Math.atan2(geo.H, geo.toeX - geo.xcd));
   ctx.fillText('1 : ' + fmt(st.mDn, 2), 0, -4); ctx.restore();
   // elevasi puncak
-  ctx.textAlign = 'right'; ctx.fillStyle = '#a7f3d0';
+  ctx.textAlign = 'right'; ctx.fillStyle = P.emSoft;
   ctx.fillText('EL ' + fmt(st.ELc, 2), f.X(geo.xcd) + 10, f.Y(geo.H) - 24);
   // freeboard
   const wl = clamp(st.ELnwl - st.ELf, 0, geo.H);
-  ctx.strokeStyle = 'rgba(251,113,133,.7)'; ctx.fillStyle = '#fda4af'; ctx.textAlign = 'left';
+  ctx.strokeStyle = P.rs; ctx.fillStyle = P.rs; ctx.textAlign = 'left';
   const xF = f.X(geo.xcd + 4);
   ctx.beginPath(); ctx.moveTo(xF, f.Y(geo.H)); ctx.lineTo(xF, f.Y(wl)); ctx.stroke();
   ctx.fillText('freeboard', xF + 4, f.Y((geo.H + wl) / 2));
@@ -4982,13 +5139,14 @@ function drawZoneLabels(ctx, f, geo) {
     if (y >= 0 && Y + h > f.Hc - 18) Y = Math.max(8, f.Y(y) - h * 2.2);
     else if (y < 0) Y = clamp(Y, 8, f.Hc - h - 6);
     placed.push({ x: X, y: Y, w, h });
-    ctx.fillStyle = 'rgba(2,10,22,.88)';
-    ctx.strokeStyle = 'rgba(34,211,238,.45)';
+    const P = cvPal();
+    ctx.fillStyle = P.bgPill;
+    ctx.strokeStyle = P.border;
     ctx.lineWidth = 1;
     roundRect(ctx, X, Y, w, h, 4); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#a7f3d0'; ctx.textAlign = 'left';
+    ctx.fillStyle = P.emSoft; ctx.textAlign = 'left';
     ctx.fillText(txt, X + 5, Y + 10);
-    ctx.fillStyle = 'rgba(251,191,36,.9)';
+    ctx.fillStyle = P.am;
     ctx.beginPath(); ctx.arc(X + w - 3.5, Y + 3.5, 1.5, 0, 7); ctx.fill();
     HITS.push({ x: X, y: Y, w, h, key: k });
   });
@@ -5004,49 +5162,115 @@ function roundRect(ctx, x, y, w, h, r) {
 
 function drawCircle(ctx, f, geo, res, color, big) {
   if (!res || !res.m) return;
+  const P = cvPal();
   const { xc, yc, R } = res;
+  const xEn = res.m.xEntry, yEn = slipY(xEn, xc, yc, R);
+  const xEx = res.m.xExit, yEx = slipY(xEx, xc, yc, R);
+  const CX = f.X(xc), CY = f.Y(yc);
   ctx.save();
-  // busur
+
+  // 0. Kandidat pencarian cerdas (gaya GeoStudio) bila tersedia
+  if (big && res.searchMeta && Array.isArray(res.searchMeta.candidates)) {
+    res.searchMeta.candidates.forEach(cand => {
+      if (!cand || !cand.m) return;
+      ctx.save();
+      ctx.beginPath();
+      let stC = false;
+      for (let x = Math.max(cand.m.xEntry, cand.xc - cand.R); x <= Math.min(cand.m.xExit, cand.xc + cand.R); x += Math.max(0.35, cand.R / 120)) {
+        const y = slipY(x, cand.xc, cand.yc, cand.R);
+        if (y > groundY(x, geo) + 0.02) continue;
+        const X = f.X(x), Y = f.Y(y);
+        if (!stC) { ctx.moveTo(X, Y); stC = true; } else ctx.lineTo(X, Y);
+      }
+      ctx.strokeStyle = P.dark ? 'rgba(148,163,184,.22)' : 'rgba(51,65,85,.20)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  // 1. Tembereng lingkaran putus-putus di luar tubuh bendungan (gaya GeoStudio)
+  ctx.beginPath();
+  let outStarted = false;
+  const N_ANG = 220;
+  for (let i = 0; i <= N_ANG; i++) {
+    const ang = (i / N_ANG) * Math.PI * 2;
+    const x = xc + R * Math.cos(ang);
+    const y = yc + R * Math.sin(ang);
+    const gY = (x >= 0 && x <= geo.toeX) ? groundY(x, geo) : 0;
+    const isOut = y > gY + 0.05;
+    const X = f.X(x), Y = f.Y(y);
+    if (isOut && X >= -40 && X <= f.W + 40 && Y >= -40 && Y <= f.Hc + 40) {
+      if (!outStarted) { ctx.moveTo(X, Y); outStarted = true; } else ctx.lineTo(X, Y);
+    } else {
+      outStarted = false;
+    }
+  }
+  ctx.strokeStyle = P.dashArc;
+  ctx.lineWidth = 1.35;
+  ctx.setLineDash([6, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 2. Garis jari-jari putus-putus dari pusat ke titik masuk & titik keluar (sektor/tembereng lingkaran)
+  ctx.strokeStyle = P.dashRad;
+  ctx.lineWidth = 1.3;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(CX, CY); ctx.lineTo(f.X(xEn), f.Y(yEn));
+  ctx.moveTo(CX, CY); ctx.lineTo(f.X(xEx), f.Y(yEx));
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 3. Busur gelincir utama di dalam tubuh bendungan / pondasi
   ctx.beginPath();
   let started = false;
-  for (let x = Math.max(res.m.xEntry, xc - R); x <= Math.min(res.m.xExit, xc + R); x += Math.max(0.2, R / 220)) {
+  for (let x = Math.max(xEn, xc - R); x <= Math.min(xEx, xc + R); x += Math.max(0.2, R / 220)) {
     const y = slipY(x, xc, yc, R);
     if (y > groundY(x, geo) + 0.02) continue;
     const X = f.X(x), Y = f.Y(y);
     if (!started) { ctx.moveTo(X, Y); started = true; } else ctx.lineTo(X, Y);
   }
   ctx.strokeStyle = color; ctx.lineWidth = big ? 3 : 2.4;
-  ctx.shadowColor = color; ctx.shadowBlur = 10; ctx.stroke();
+  ctx.shadowColor = color; ctx.shadowBlur = P.dark ? 10 : 4; ctx.stroke();
   ctx.shadowBlur = 0;
-  // pusat
-  const CX = f.X(xc), CY = f.Y(yc);
+
+  // 4. Penanda pusat lingkaran & koordinat
   if (CY > 4 && CY < f.Hc - 4) {
-    ctx.strokeStyle = color; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(CX - 5, CY); ctx.lineTo(CX + 5, CY); ctx.moveTo(CX, CY - 5); ctx.lineTo(CX, CY + 5); ctx.stroke();
-    ctx.beginPath(); ctx.arc(CX, CY, 2.2, 0, 7); ctx.fillStyle = color; ctx.fill();
-    ctx.fillStyle = 'rgba(226,232,240,.8)'; ctx.font = '8px JetBrains Mono,monospace'; ctx.textAlign = 'left';
-    ctx.fillText(`R ${fmt(R, 1)} m`, CX + 7, CY - 4);
-    ctx.fillText(`(${fmt(xc, 1)}; ${fmt(yc, 1)})`, CX + 7, CY + 6);
-    // garis bantu ke titik masuk
-    ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(148,163,184,.45)';
-    ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(f.X(res.m.xEntry), f.Y(slipY(res.m.xEntry, xc, yc, R))); ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(CX - 6, CY); ctx.lineTo(CX + 6, CY); ctx.moveTo(CX, CY - 6); ctx.lineTo(CX, CY + 6); ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX, CY, 3.2, 0, 7); ctx.fillStyle = color; ctx.fill();
+    ctx.strokeStyle = P.bgPanel; ctx.lineWidth = 1; ctx.stroke();
+    const cTxt1 = `O (${fmt(xc, 1)}; ${fmt(yc, 1)}) m`;
+    const cTxt2 = `R = ${fmt(R, 1)} m · FK ${fmt(res.F, 2)}`;
+    ctx.font = 'bold 8px JetBrains Mono,monospace';
+    const cw = Math.max(ctx.measureText(cTxt1).width, ctx.measureText(cTxt2).width) + 10;
+    const bxC = clamp(CX + 8, 4, f.W - cw - 4), byC = clamp(CY - 13, 4, f.Hc - 28);
+    ctx.fillStyle = P.bgPill; ctx.strokeStyle = color; ctx.lineWidth = 1;
+    roundRect(ctx, bxC, byC, cw, 23, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = P.txt; ctx.textAlign = 'left';
+    ctx.fillText(cTxt1, bxC + 5, byC + 9.5);
+    ctx.fillStyle = P.cy;
+    ctx.fillText(cTxt2, bxC + 5, byC + 19);
   }
   // penanda pusat di luar kanvas
   if (CY <= 4) {
-    const xa = f.X(xc);
-    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(251,191,36,.55)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(xa, 2); ctx.lineTo(xa, f.Y(Math.min(yc, geo.H * 1.2))); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(251,191,36,.9)'; ctx.font = '8px JetBrains Mono,monospace'; ctx.textAlign = 'left';
-    ctx.fillText('pusat di atas gambar (y = ' + fmt(yc, 1) + ' m)', Math.min(xa + 5, f.W - 150), 11);
+    const xa = clamp(f.X(xc), 12, f.W - 160);
+    ctx.fillStyle = P.bgPill; ctx.strokeStyle = P.am; ctx.lineWidth = 1;
+    const topTxt = `O(${fmt(xc, 1)}; ${fmt(yc, 1)}) · R ${fmt(R, 1)} m`;
+    ctx.font = 'bold 8px JetBrains Mono,monospace';
+    const tw = ctx.measureText(topTxt).width + 10;
+    roundRect(ctx, xa - 4, 3, tw, 15, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = P.am; ctx.textAlign = 'left';
+    ctx.fillText(topTxt, xa + 1, 13);
   }
   // badge FK
-  const bx = f.X(res.m.xEntry) + 8, by = f.Y(slipY(res.m.xEntry, xc, yc, R)) - 26;
+  const bx = f.X(xEn) + 8, by = f.Y(yEn) - 26;
   const label = 'FK ' + fmt(res.F, 2);
   ctx.font = 'bold 10px JetBrains Mono,monospace';
   const w = ctx.measureText(label).width + 14;
-  ctx.fillStyle = 'rgba(2,10,22,.9)'; ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+  ctx.fillStyle = P.bgPanel; ctx.strokeStyle = color; ctx.lineWidth = 1.4;
   roundRect(ctx, bx, by, w, 18, 5); ctx.fill(); ctx.stroke();
   ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.fillText(label, bx + 7, by + 12.5);
   HITS.push({ x: bx, y: by, w, h: 18, tip: `<span class="tt">Bidang gelincir kritis</span>Bishop <b>${fmt(res.F, 2)}</b> · kriteria ${fmt(res.crit, 2)}<br>Pusat (${fmt(res.xc, 1)}; ${fmt(res.yc, 1)}) m · R ${fmt(res.R, 1)} m<br>Kedalaman ${fmt(res.m.maxDepth, 1)} m · ${res.m.slices.length} irisan` });
@@ -5055,8 +5279,9 @@ function drawCircle(ctx, f, geo, res, color, big) {
 
 function drawSlices(ctx, f, geo, res) {
   if (!res || !res.m || !S.showSlices) return;
+  const P = cvPal();
   ctx.save();
-  ctx.strokeStyle = 'rgba(148,163,184,.28)'; ctx.lineWidth = 1;
+  ctx.strokeStyle = P.slice; ctx.lineWidth = 1;
   res.m.slices.forEach(s => {
     ctx.beginPath(); ctx.moveTo(f.X(s.x - s.b / 2), f.Y(s.yTop)); ctx.lineTo(f.X(s.x - s.b / 2), f.Y(s.yBot)); ctx.stroke();
   });
@@ -5154,21 +5379,22 @@ function drawUpliftDiagram(ctx, f, geo) {
 
 function drawFkPanel(ctx, f, res) {
   if (!res) return;
+  const P = cvPal();
   const ok = res.F >= res.crit;
-  const col = ok ? (res.F < res.crit * 1.12 ? '#fbbf24' : '#34d399') : '#fb7185';
+  const col = ok ? (res.F < res.crit * 1.12 ? (P.dark ? '#fbbf24' : '#d97706') : (P.dark ? '#34d399' : '#059669')) : (P.dark ? '#fb7185' : '#e11d48');
   const w = 150, h = 96, x = f.W - w - 10, y = 10;
   ctx.save();
-  ctx.fillStyle = 'rgba(2,10,22,.9)'; ctx.strokeStyle = 'rgba(16,185,129,.45)'; ctx.lineWidth = 1.2;
+  ctx.fillStyle = P.bgPanel; ctx.strokeStyle = P.borderEm; ctx.lineWidth = 1.2;
   roundRect(ctx, x, y, w, h, 8); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#7c8ea6'; ctx.font = 'bold 7.5px JetBrains Mono,monospace'; ctx.textAlign = 'left';
+  ctx.fillStyle = P.txtMut; ctx.font = 'bold 7.5px JetBrains Mono,monospace'; ctx.textAlign = 'left';
   ctx.fillText('FAKTOR KEAMANAN', x + 8, y + 12);
   ctx.fillStyle = col; ctx.font = 'bold 22px Orbitron,sans-serif';
   ctx.fillText(fmt(res.F, 2), x + 8, y + 36);
   ctx.font = 'bold 8px JetBrains Mono,monospace';
   ctx.fillText(ok ? 'MEMENUHI' : 'TIDAK MEMENUHI', x + 8, y + 48);
-  ctx.fillStyle = '#94a3b8'; ctx.font = '7.5px JetBrains Mono,monospace';
+  ctx.fillStyle = P.txtSoft; ctx.font = '7.5px JetBrains Mono,monospace';
   ctx.fillText('Kriteria ≥ ' + fmt(res.crit, 2), x + 8, y + 59);
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = P.txt;
   ctx.fillText('Fellenius ' + fmt(res.Ff, 2), x + 8, y + 70);
   ctx.fillText('Janbu ' + fmt(res.Fj, 2), x + 8, y + 80);
   ctx.fillText(res.short, x + 8, y + 90);
@@ -5204,10 +5430,11 @@ function paintMain() {
   if (typeof drawGeomHandles === 'function') drawGeomHandles(ctx, f, GEO);
   drawFkPanel(ctx, f, gov);
   // judul
+  const Pm = cvPal();
   ctx.save();
-  ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = 'bold 10px JetBrains Mono,monospace'; ctx.textAlign = 'left';
+  ctx.fillStyle = Pm.txt; ctx.font = 'bold 10px JetBrains Mono,monospace'; ctx.textAlign = 'left';
   ctx.fillText((S.project || 'BENDUNGAN').toUpperCase() + ' · STA 0+' + fmt0(S.damLen), 10, 14);
-  ctx.fillStyle = 'rgba(124,142,166,.85)'; ctx.font = '8px JetBrains Mono,monospace';
+  ctx.fillStyle = Pm.txtMut; ctx.font = '8px JetBrains Mono,monospace';
   ctx.fillText('skala H 1 : ' + fmt0(1 / f.s * 100) + ' · V ×' + fmt(f.ve, 1), 10, 25);
   ctx.restore();
   CVW = f.W; CVH = f.Hc;
@@ -5250,13 +5477,14 @@ function paintZone() {
   const put = (k, x, y) => {
     const m = S.mats[k];
     if (!m) return;
+    const Pz = cvPal();
     ctx.save();
-    ctx.fillStyle = 'rgba(2,10,22,.82)'; ctx.strokeStyle = m.color; ctx.lineWidth = 1.2;
+    ctx.fillStyle = Pz.bgPill; ctx.strokeStyle = m.color; ctx.lineWidth = 1.2;
     const txt = m.name;
     ctx.font = 'bold 9px JetBrains Mono,monospace';
     const w = ctx.measureText(txt).width + 10;
     roundRect(ctx, f.X(x) - w / 2, f.Y(y) - 8, w, 16, 4); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'center'; ctx.fillText(txt, f.X(x), f.Y(y) + 3);
+    ctx.fillStyle = Pz.txt; ctx.textAlign = 'center'; ctx.fillText(txt, f.X(x), f.Y(y) + 3);
     ctx.restore();
   };
   put('inti', GEO.xc0, GEO.H * 0.62);
@@ -5340,14 +5568,15 @@ function paintSeep() {
     ctx.save();
     const bh = sp.noTreat ? 76 : 64;
     roundRect(ctx, 10, 8, 250, bh, 8);
-    ctx.fillStyle = 'rgba(2,10,22,.92)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(34,211,238,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
-    ctx.font = 'bold 9.5px JetBrains Mono,monospace'; ctx.fillStyle = '#67e8f9'; ctx.textAlign = 'left';
+    const Ps = cvPal();
+    ctx.fillStyle = Ps.bgPanel; ctx.fill();
+    ctx.strokeStyle = Ps.border; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.font = 'bold 9.5px JetBrains Mono,monospace'; ctx.fillStyle = Ps.cy; ctx.textAlign = 'left';
     ctx.fillText('RINGKASAN REMBESAN 2D FDM', 18, 23);
-    ctx.fillStyle = '#e2e8f0'; ctx.font = '9.5px JetBrains Mono,monospace';
+    ctx.fillStyle = Ps.txt; ctx.font = '9.5px JetBrains Mono,monospace';
     ctx.fillText(`q total : ${fmt(sp.qL, 2)} m³/hr/m`, 18, 37);
     ctx.fillText(`tubuh ${fmt(sp.qBodyL, 2)} | pondasi ${fmt(sp.qFoundL, 2)}`, 18, 50);
-    ctx.fillStyle = '#fcd34d';
+    ctx.fillStyle = Ps.am;
     ctx.fillText(`Δh cut ${fmt(sp.dhCut, 1)} m | grout ${fmt(sp.dhGrout, 1)} m`, 18, 63);
     if (sp.noTreat) {
       ctx.fillStyle = '#6ee7b7';
@@ -5386,23 +5615,334 @@ function paintStab() {
   // panel hasil
   const ok = cur && cur.F >= cur.crit;
   ctx.save();
+  const Pst = cvPal();
   const w = 176, h = 84, x = f.W - w - 10, y = 10;
-  ctx.fillStyle = 'rgba(2,10,22,.9)'; ctx.strokeStyle = 'rgba(34,211,238,.45)'; ctx.lineWidth = 1.2;
+  ctx.fillStyle = Pst.bgPanel; ctx.strokeStyle = Pst.border; ctx.lineWidth = 1.2;
   roundRect(ctx, x, y, w, h, 8); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#7c8ea6'; ctx.font = 'bold 7.5px JetBrains Mono,monospace'; ctx.textAlign = 'left';
+  ctx.fillStyle = Pst.txtMut; ctx.font = 'bold 7.5px JetBrains Mono,monospace'; ctx.textAlign = 'left';
   ctx.fillText('SKENARIO · ' + (cur ? cur.short.toUpperCase() : ''), x + 8, y + 12);
-  ctx.fillStyle = cur ? statusColor(cur.F, cur.crit) : '#94a3b8';
+  ctx.fillStyle = cur ? statusColor(cur.F, cur.crit) : Pst.txtSoft;
   ctx.font = 'bold 24px Orbitron,sans-serif';
   ctx.fillText(cur ? fmt(cur.F, 2) : '—', x + 8, y + 38);
   ctx.font = 'bold 8px JetBrains Mono,monospace';
   ctx.fillText(cur ? (ok ? 'AMAN terhadap kriteria' : 'BELUM memenuhi kriteria') : '', x + 8, y + 50);
-  ctx.fillStyle = '#94a3b8'; ctx.font = '7.5px JetBrains Mono,monospace';
+  ctx.fillStyle = Pst.txtSoft; ctx.font = '7.5px JetBrains Mono,monospace';
   ctx.fillText('Kriteria ≥ ' + (cur ? fmt(cur.crit, 2) : '—'), x + 8, y + 61);
   ctx.fillText('Fellenius ' + (cur ? fmt(cur.Ff, 2) : '—') + ' · Janbu ' + (cur ? fmt(cur.Fj, 2) : '—'), x + 8, y + 71);
   ctx.fillText('Bidang: R ' + (cur ? fmt(cur.R, 1) : '—') + ' m · ' + (cur ? fmt(cur.m.maxDepth, 1) : '—') + ' m', x + 8, y + 80);
   ctx.restore();
   _saveCanvasBg(cv, f);
 }
+
+/* ------------------------------ KONSOLIDASI & SETTLEMENT (GEO5 / PLAXIS) ------------------------------ */
+const CONSOL_DEF = {
+  tDesignYr: 50,
+  tBuildDays: 365,
+  drainMode: 'double',
+  deformScale: 25,
+  layers: {
+    core: { name: 'Inti lempung', Cc: 0.24, Cr: 0.045, e0: 0.72, ocr: 1.8, cv: 1.5e-7, ca: 0.006, Es: 24000, nu: 0.35 },
+    f1:   { name: 'F1 · Residu',  Cc: 0.28, Cr: 0.055, e0: 0.85, ocr: 1.5, cv: 1.8e-7, ca: 0.008, Es: 18000, nu: 0.32 },
+    f2:   { name: 'F2 · Saprolit',Cc: 0.34, Cr: 0.065, e0: 0.92, ocr: 1.2, cv: 1.2e-7, ca: 0.010, Es: 14000, nu: 0.34 },
+    f3:   { name: 'F3 · Andesit', Cc: 0.04, Cr: 0.010, e0: 0.45, ocr: 3.0, cv: 8.5e-7, ca: 0.001, Es: 65000, nu: 0.26 }
+  }
+};
+
+function ensureConsolState() {
+  if (!S.consol) S.consol = JSON.parse(JSON.stringify(CONSOL_DEF));
+  if (!S.consol.layers) S.consol.layers = JSON.parse(JSON.stringify(CONSOL_DEF.layers));
+  return S.consol;
+}
+
+function terzaghiU(Tv) {
+  if (Tv <= 0) return 0;
+  if (Tv < 0.2827) return clamp(Math.sqrt(4 * Tv / Math.PI), 0, 1);
+  return clamp(1 - (8 / (Math.PI * Math.PI)) * Math.exp(-Math.PI * Math.PI * Tv / 4), 0, 1);
+}
+
+function _consolAtX(geo, x, tYears, cs) {
+  const spec = geo.found || getFoundSpec(geo.st);
+  const hDam = (x >= 0 && x <= geo.toeX) ? Math.max(0, groundY(x, geo)) : 0;
+  const gCore = S.mats.inti.g || 18.0;
+  const gShell = S.mats.batu.g || 21.0;
+  const gAvg = 0.35 * gCore + 0.65 * gShell;
+  const qSurf = gAvg * hDam;
+  const B = Math.max(10, geo.toeX);
+  const tSec = Math.max(1, tYears * 365.25 * 86400 + 0.5 * (cs.tBuildDays || 365) * 86400);
+  const f3T = Math.max(4, spec.depth - spec.f1T - spec.f2T);
+  const layerDefs = [
+    { key: 'core', H: hDam * 0.85, zMid: Math.max(1, hDam * 0.42), gam: gCore, isBody: true },
+    { key: 'f1',   H: spec.f1T, zMid: spec.f1T * 0.5, gam: Math.max(9, (S.mats.f1.g || 19) - 9.81) },
+    { key: 'f2',   H: spec.f2T, zMid: spec.f1T + spec.f2T * 0.5, gam: Math.max(9.5, (S.mats.f2.g || 19.5) - 9.81) },
+    { key: 'f3',   H: f3T, zMid: spec.f1T + spec.f2T + f3T * 0.5, gam: Math.max(11, (S.mats.f3.g || 22) - 9.81) }
+  ];
+
+  let Se = 0, Sc = 0, Ss = 0, ScUlt = 0, duSum = 0, dsSum = 0;
+  const rows = [];
+  for (const ld of layerDefs) {
+    const lp = cs.layers[ld.key] || CONSOL_DEF.layers[ld.key];
+    if (ld.H <= 0.05 || qSurf <= 0.1) {
+      rows.push({ key: ld.key, name: lp.name, H: ld.H, dSig: 0, Se: 0, Sc: 0, Ss: 0, Stot: 0, t90Yr: 0, U: 1, du: 0 });
+      continue;
+    }
+    // Distribusi tegangan vertikal 2:1 / Boussinesq di bawah timbunan
+    const I = ld.isBody ? 0.55 : clamp(B / (B + ld.zMid), 0.15, 1.0);
+    const dSig = qSurf * I;
+    const sig0 = Math.max(15, ld.gam * ld.zMid + (ld.isBody ? 0 : 0.25 * qSurf * 0.15));
+    const sigP = Math.max(sig0, sig0 * (lp.ocr || 1.2));
+    const sigF = sig0 + dSig;
+
+    const SeL = (dSig * ld.H / Math.max(1000, lp.Es || 18000)) * (1 - Math.pow(lp.nu || 0.32, 2));
+    let ScUltL = 0;
+    const e0 = Math.max(0.15, lp.e0 || 0.8);
+    if (sigF <= sigP) {
+      ScUltL = (lp.Cr * ld.H / (1 + e0)) * Math.log10(sigF / sig0);
+    } else {
+      ScUltL = (lp.Cr * ld.H / (1 + e0)) * Math.log10(sigP / sig0) + (lp.Cc * ld.H / (1 + e0)) * Math.log10(sigF / sigP);
+    }
+    const Hdr = (cs.drainMode === 'single') ? ld.H : ld.H * 0.5;
+    const cv = Math.max(1e-9, lp.cv || 1.5e-7);
+    const Tv = cv * tSec / Math.max(0.25, Hdr * Hdr);
+    const U = terzaghiU(Tv);
+    const ScL = ScUltL * U;
+    const t90Sec = 0.848 * Hdr * Hdr / cv;
+    const t90Yr = t90Sec / (365.25 * 86400);
+    const SsL = (tYears > t90Yr && lp.ca > 0) ? (lp.ca * ld.H / (1 + e0)) * Math.log10(Math.max(1.01, tYears / Math.max(0.05, t90Yr))) : 0;
+    const duL = dSig * (1 - U);
+
+    Se += SeL; Sc += ScL; ScUlt += ScUltL; Ss += SsL;
+    duSum += duL; dsSum += dSig;
+    rows.push({
+      key: ld.key, name: lp.name, H: ld.H, dSig,
+      Se: SeL, Sc: ScL, Ss: SsL, Stot: SeL + ScL + SsL,
+      t90Yr, U, du: duL
+    });
+  }
+  const Uavg = ScUlt > 1e-6 ? clamp(Sc / ScUlt, 0, 1) : 1;
+  return { x, hDam, Se, Sc, ScUlt, Ss, Stot: Se + Sc + Ss, Uavg, duAvg: duSum / Math.max(1, rows.length), rows };
+}
+
+function calcConsolidation(geo) {
+  if (!geo) return null;
+  const cs = ensureConsolState();
+  const tY = clamp(+(cs.tDesignYr || 50), 1, 200);
+  const center = _consolAtX(geo, geo.xc0, tY, cs);
+  const prof = [];
+  const nProf = 41;
+  for (let i = 0; i < nProf; i++) {
+    const x = -0.05 * geo.toeX + (1.10 * geo.toeX) * (i / (nProf - 1));
+    prof.push(_consolAtX(geo, x, tY, cs));
+  }
+  const timesYr = [0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 35, 50, 75, 100];
+  if (!timesYr.includes(tY)) timesYr.push(tY);
+  timesYr.sort((a, b) => a - b);
+  const curve = timesYr.map(t => {
+    const r = _consolAtX(geo, geo.xc0, t, cs);
+    return { t, Stot: r.Stot, Se: r.Se, Sc: r.Sc, Ss: r.Ss, U: r.Uavg, du: r.duAvg };
+  });
+  const t90Max = Math.max(...center.rows.map(r => r.t90Yr));
+  const camberRec = Math.max(0.10, center.Stot * 1.15);
+  const freeboardLeft = (S.ELc - S.ELnwl) - center.Stot;
+  return { center, prof, curve, tY, t90Max, camberRec, freeboardLeft };
+}
+
+function paintConsolidation() {
+  const cv = $('cvConsol');
+  if (!cv || !GEO) return;
+  const con = (STAT && STAT.consol) || calcConsolidation(GEO);
+  if (!con) return;
+  const P = cvPal();
+  fitCanvas(cv, GEO, 1.45);
+  const f = frameOf(cv, GEO, 1, 0, 0);
+  const ctx = f.ctx;
+  ctx.clearRect(0, 0, f.W, f.Hc);
+  drawGrid(ctx, f, GEO);
+  drawFoundation(ctx, f, GEO);
+  drawBody(ctx, f, GEO);
+
+  // Shading kontur penurunan (gaya PLAXIS / Geo5) di tubuh & pondasi
+  const maxS = Math.max(0.02, con.center.Stot);
+  const cs = ensureConsolState();
+  const defScale = clamp(+(cs.deformScale || 25), 5, 100);
+  ctx.save();
+  for (let i = 0; i < con.prof.length - 1; i++) {
+    const a = con.prof[i], b = con.prof[i + 1];
+    const sAvg = 0.5 * (a.Stot + b.Stot);
+    const ratio = clamp(sAvg / maxS, 0, 1);
+    const col = ratio > 0.72 ? `rgba(239,68,68,${(0.18 + 0.34 * ratio).toFixed(2)})`
+      : ratio > 0.38 ? `rgba(245,158,11,${(0.14 + 0.28 * ratio).toFixed(2)})`
+      : `rgba(56,189,248,${(0.10 + 0.22 * ratio).toFixed(2)})`;
+    const x0 = Math.max(0, a.x), x1 = Math.min(GEO.toeX, b.x);
+    if (x1 > x0) {
+      const y0 = groundY(0.5 * (x0 + x1), GEO);
+      const spec = GEO.found || getFoundSpec(GEO.st);
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(f.X(x0), f.Y(groundY(x0, GEO)));
+      ctx.lineTo(f.X(x1), f.Y(groundY(x1, GEO)));
+      ctx.lineTo(f.X(x1), f.Y(-spec.f1T - spec.f2T));
+      ctx.lineTo(f.X(x0), f.Y(-spec.f1T - spec.f2T));
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // Profil terdeformasi (skala diperbesar defScale kali)
+  ctx.beginPath();
+  let started = false;
+  con.prof.forEach(p => {
+    if (p.x < 0 || p.x > GEO.toeX) return;
+    const yDef = groundY(p.x, GEO) - p.Stot * defScale;
+    const X = f.X(p.x), Y = f.Y(yDef);
+    if (!started) { ctx.moveTo(X, Y); started = true; } else ctx.lineTo(X, Y);
+  });
+  ctx.strokeStyle = P.dark ? '#34d399' : '#059669';
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([6, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Panah vektor penurunan di puncak & lereng
+  [0.25, 0.42, 0.50, 0.58, 0.75].forEach(frac => {
+    const x = GEO.toeX * frac;
+    const cLoc = _consolAtX(GEO, x, con.tY, cs);
+    const yTop = groundY(x, GEO), yBot = yTop - cLoc.Stot * defScale;
+    const X = f.X(x), Y0 = f.Y(yTop), Y1 = f.Y(yBot);
+    if (Y1 - Y0 > 4) {
+      ctx.strokeStyle = P.am; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(X, Y0); ctx.lineTo(X, Y1); ctx.stroke();
+      ctx.fillStyle = P.am;
+      ctx.beginPath(); ctx.moveTo(X, Y1 + 2); ctx.lineTo(X - 3, Y1 - 4); ctx.lineTo(X + 3, Y1 - 4); ctx.closePath(); ctx.fill();
+    }
+  });
+  ctx.restore();
+
+  drawDims(ctx, f, GEO);
+  // HUD Settlement
+  ctx.save();
+  const w = 225, h = 76, x = 12, y = 10;
+  ctx.fillStyle = P.bgPanel; ctx.strokeStyle = P.border; ctx.lineWidth = 1.2;
+  roundRect(ctx, x, y, w, h, 8); ctx.fill(); ctx.stroke();
+  ctx.font = 'bold 9.5px JetBrains Mono,monospace'; ctx.fillStyle = P.cy; ctx.textAlign = 'left';
+  ctx.fillText(`SETTLEMENT (t = ${fmt(con.tY, 0)} THN)`, x + 8, y + 15);
+  ctx.fillStyle = P.txt; ctx.font = '9px JetBrains Mono,monospace';
+  ctx.fillText(`S_tot puncak : ${fmt(con.center.Stot * 100, 1)} cm`, x + 8, y + 30);
+  ctx.fillText(`Se ${fmt(con.center.Se * 100, 1)} | Sc ${fmt(con.center.Sc * 100, 1)} | Ss ${fmt(con.center.Ss * 100, 1)} cm`, x + 8, y + 44);
+  ctx.fillStyle = P.em;
+  ctx.fillText(`U(t) = ${fmt(con.center.Uavg * 100, 1)}% · Skala ×${defScale}`, x + 8, y + 58);
+  ctx.restore();
+}
+
+function drawConsolTimeChart(con) {
+  const svg = $('chConsolTime');
+  if (!svg || !con || !con.curve.length) return;
+  const P = cvPal();
+  const W = 560, H = 220, pad = { l: 48, r: 46, t: 18, b: 30 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const maxS = Math.max(5, ...con.curve.map(c => c.Stot * 100)) * 1.15;
+  const maxT = Math.max(10, ...con.curve.map(c => c.t));
+  const X = t => pad.l + (Math.log10(Math.max(0.1, t)) - Math.log10(0.1)) / (Math.log10(maxT) - Math.log10(0.1)) * pw;
+  const Ys = cm => pad.t + ph - (cm / maxS) * ph;
+  const Yu = u => pad.t + ph - u * ph;
+
+  const pS = con.curve.map((c, i) => `${i ? 'L' : 'M'}${X(c.t).toFixed(1)},${Ys(c.Stot * 100).toFixed(1)}`).join(' ');
+  const pU = con.curve.map((c, i) => `${i ? 'L' : 'M'}${X(c.t).toFixed(1)},${Yu(c.U).toFixed(1)}`).join(' ');
+  svg.innerHTML = `
+    <rect x="0" y="0" width="${W}" height="${H}" fill="${P.dark ? '#040d1a' : '#f8fafc'}" rx="8"/>
+    ${[0, 0.25, 0.5, 0.75, 1].map(f => {
+      const y = pad.t + ph * (1 - f);
+      return `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${P.grid}" stroke-width="1"/>
+        <text x="${pad.l - 5}" y="${y + 3}" text-anchor="end" font-size="9" fill="${P.txtSoft}" font-family="JetBrains Mono">${fmt(maxS * f, 0)} cm</text>
+        <text x="${W - pad.r + 5}" y="${y + 3}" text-anchor="start" font-size="9" fill="${P.vi}" font-family="JetBrains Mono">${Math.round(f * 100)}%</text>`;
+    }).join('')}
+    ${[0.1, 1, 5, 10, 50, 100].filter(t => t <= maxT).map(t => `<text x="${X(t)}" y="${H - 10}" text-anchor="middle" font-size="9" fill="${P.txtSoft}" font-family="JetBrains Mono">${t} thn</text>`).join('')}
+    <path d="${pS}" fill="none" stroke="${P.cy}" stroke-width="2.5"/>
+    <path d="${pU}" fill="none" stroke="${P.vi}" stroke-width="2" stroke-dasharray="5,4"/>
+    ${con.curve.map(c => `<circle cx="${X(c.t).toFixed(1)}" cy="${Ys(c.Stot * 100).toFixed(1)}" r="2.8" fill="${P.cy}"/>`).join('')}
+  `;
+}
+
+function updateConsolUI() {
+  if (!GEO) return;
+  const cs = ensureConsolState();
+  const con = (STAT && STAT.consol) || calcConsolidation(GEO);
+  if (!con) return;
+  const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+  set('cKpiTot', fmt(con.center.Stot * 100, 1) + ' cm');
+  set('cKpiTotSub', `t = ${fmt(con.tY, 0)} thn · ${fmt(con.center.Stot, 3)} m`);
+  set('cKpiSe', fmt(con.center.Se * 100, 1) + ' cm');
+  set('cKpiSc', fmt(con.center.Sc * 100, 1) + ' cm');
+  set('cKpiScSub', `Ult: ${fmt(con.center.ScUlt * 100, 1)} cm`);
+  set('cKpiSs', fmt(con.center.Ss * 100, 1) + ' cm');
+  set('cKpiT90', fmt(con.t90Max, 1) + ' thn');
+  set('cKpiU', `U(t) = ${fmt(con.center.Uavg * 100, 1)}% · Δu ${fmt(con.center.duAvg, 1)} kPa`);
+  set('cKpiCamb', fmt(con.camberRec * 100, 1) + ' cm');
+  set('cKpiCambSub', `Sisa jagaan: ${fmt(con.freeboardLeft, 2)} m`);
+  set('consolBadge', `t = ${fmt(con.tY, 0)} thn · S = ${fmt(con.center.Stot * 100, 1)} cm`);
+
+  if ($('cDesignYr')) $('cDesignYr').value = cs.tDesignYr;
+  if ($('cBuildDays')) $('cBuildDays').value = cs.tBuildDays;
+  if ($('cDrainMode')) $('cDrainMode').value = cs.drainMode;
+  if ($('cDefScale')) $('cDefScale').value = cs.deformScale;
+
+  const tbP = $('tblConsolParams') ? $('tblConsolParams').querySelector('tbody') : null;
+  if (tbP) {
+    tbP.innerHTML = ['core', 'f1', 'f2', 'f3'].map(k => {
+      const lp = cs.layers[k];
+      return `<tr>
+        <td><b>${lp.name}</b></td>
+        <td><input class="inp" style="padding:2px 4px;width:54px" type="number" step="0.01" value="${lp.Cc}" onchange="setConsolLayer('${k}','Cc',this.value)"></td>
+        <td><input class="inp" style="padding:2px 4px;width:54px" type="number" step="0.005" value="${lp.Cr}" onchange="setConsolLayer('${k}','Cr',this.value)"></td>
+        <td><input class="inp" style="padding:2px 4px;width:50px" type="number" step="0.02" value="${lp.e0}" onchange="setConsolLayer('${k}','e0',this.value)"></td>
+        <td><input class="inp" style="padding:2px 4px;width:48px" type="number" step="0.1" value="${lp.ocr}" onchange="setConsolLayer('${k}','ocr',this.value)"></td>
+        <td><input class="inp" style="padding:2px 4px;width:74px" type="number" step="1e-8" value="${lp.cv}" onchange="setConsolLayer('${k}','cv',this.value)"></td>
+        <td><input class="inp" style="padding:2px 4px;width:56px" type="number" step="0.001" value="${lp.ca}" onchange="setConsolLayer('${k}','ca',this.value)"></td>
+        <td><input class="inp" style="padding:2px 4px;width:64px" type="number" step="500" value="${lp.Es}" onchange="setConsolLayer('${k}','Es',this.value)"></td>
+      </tr>`;
+    }).join('');
+  }
+
+  const tbR = $('tblConsol') ? $('tblConsol').querySelector('tbody') : null;
+  if (tbR) {
+    tbR.innerHTML = con.center.rows.map(r => `<tr>
+      <td><b>${r.name}</b></td>
+      <td>${fmt(r.H, 1)}</td>
+      <td>${fmt(r.dSig, 1)}</td>
+      <td>${fmt(r.Se * 100, 2)}</td>
+      <td>${fmt(r.Sc * 100, 2)}</td>
+      <td>${fmt(r.Ss * 100, 2)}</td>
+      <td><b>${fmt(r.Stot * 100, 2)}</b></td>
+      <td>${fmt(r.t90Yr, 2)}</td>
+      <td>${fmt(r.U * 100, 1)}%</td>
+    </tr>`).join('') + `<tr style="font-weight:900;background:rgba(16,185,129,.12)">
+      <td>TOTAL AS</td><td>—</td><td>—</td>
+      <td>${fmt(con.center.Se * 100, 2)}</td>
+      <td>${fmt(con.center.Sc * 100, 2)}</td>
+      <td>${fmt(con.center.Ss * 100, 2)}</td>
+      <td>${fmt(con.center.Stot * 100, 2)}</td>
+      <td>${fmt(con.t90Max, 2)}</td>
+      <td>${fmt(con.center.Uavg * 100, 1)}%</td>
+    </tr>`;
+  }
+  drawConsolTimeChart(con);
+  paintConsolidation();
+}
+
+function setConsolOpt(key, val) {
+  const cs = ensureConsolState();
+  cs[key] = key === 'drainMode' ? val : N(val);
+  if (STAT && GEO) { STAT.consol = calcConsolidation(GEO); updateConsolUI(); }
+}
+function setConsolLayer(layerKey, prop, val) {
+  const cs = ensureConsolState();
+  if (cs.layers[layerKey]) cs.layers[layerKey][prop] = N(val);
+  if (STAT && GEO) { STAT.consol = calcConsolidation(GEO); updateConsolUI(); }
+}
+function resetConsol() {
+  S.consol = JSON.parse(JSON.stringify(CONSOL_DEF));
+  if (STAT && GEO) { STAT.consol = calcConsolidation(GEO); updateConsolUI(); }
+}
+function pngConsol() { if (GEO) downloadCanvas($('cvConsol'), 'Konsolidasi_Settlement_' + (S.project || 'Dam') + '.png'); }
 
 function drawForces(ctx, f, geo, res) {
   ctx.save();
@@ -7067,6 +7607,9 @@ function themeToggle() {
   const dark = document.documentElement.classList.toggle('dark');
   try { localStorage.setItem('dam_theme', dark ? 'dark' : 'light'); } catch (e) {}
   const i = $('themeIcon'); if (i) i.className = dark ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+  if (typeof paintAll === 'function') paintAll();
+  if (typeof flowRebuild === 'function') flowRebuild();
+  if (typeof paintConsolidation === 'function') paintConsolidation();
 }
 function fsToggle() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
@@ -8449,14 +8992,15 @@ function flowDraw() {
   const elTxt = `WADUK EL ${fmt(AN.wl, 2)} m · Δh ${fmt(sp ? sp.dh : 0, 1)} m · PORI ${fmt(AN.poreMult, 2)}× · ${sp ? sp.riskLevel : 'NORMAL'}`;
   ctx.font = 'bold 9.5px JetBrains Mono,monospace';
   const elW = ctx.measureText(elTxt).width + 14;
-  ctx.fillStyle = sp && sp.riskCls === 'crit' ? 'rgba(76,5,25,.92)' : sp && sp.riskCls === 'warn' ? 'rgba(69,26,3,.92)' : 'rgba(2,10,22,.88)';
+  const Pfl = cvPal();
+  ctx.fillStyle = sp && sp.riskCls === 'crit' ? (Pfl.dark ? 'rgba(76,5,25,.92)' : 'rgba(255,228,230,.95)') : sp && sp.riskCls === 'warn' ? (Pfl.dark ? 'rgba(69,26,3,.92)' : 'rgba(254,243,199,.95)') : Pfl.bgPill;
   roundRect(ctx, 10, 10, elW, 20, 6); ctx.fill();
-  ctx.strokeStyle = sp && sp.riskCls === 'crit' ? 'rgba(244,63,94,.75)' : sp && sp.riskCls === 'warn' ? 'rgba(245,158,11,.7)' : 'rgba(34,211,238,.5)';
+  ctx.strokeStyle = sp && sp.riskCls === 'crit' ? 'rgba(244,63,94,.75)' : sp && sp.riskCls === 'warn' ? 'rgba(245,158,11,.7)' : Pfl.border;
   ctx.lineWidth = 1.1; ctx.stroke();
-  ctx.fillStyle = sp && sp.riskCls === 'crit' ? '#fecdd3' : sp && sp.riskCls === 'warn' ? '#fde68a' : '#a5f3fc';
+  ctx.fillStyle = sp && sp.riskCls === 'crit' ? (Pfl.dark ? '#fecdd3' : '#9f1239') : sp && sp.riskCls === 'warn' ? (Pfl.dark ? '#fde68a' : '#92400e') : Pfl.cy;
   ctx.textAlign = 'left';
   ctx.fillText(elTxt, 17, 23.5);
-  ctx.fillStyle = 'rgba(148,163,184,.88)';
+  ctx.fillStyle = Pfl.txtMut;
   ctx.font = '8px JetBrains Mono,monospace';
   ctx.fillText('Simulasi 2D FDM · Peta Tekanan Pori u · Zona Rentan Bahaya · Pin Instrumen VW/SP/TPC', f.X(f.xmin) + 8, f.Hc - 8);
   ctx.restore();
